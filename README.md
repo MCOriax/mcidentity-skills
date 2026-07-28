@@ -39,8 +39,10 @@ that skill for the player.
 
 - **Java 25** or newer (the Gradle build provisions its own JDK 25 toolchain).
 - A **SpigotMC**, **PaperMC**, or **Folia** server (build `26.2.x` API line).
-- **[MCIdentity](https://github.com/MCOriax/mcidentity)** — a hard dependency.
-  It owns the active profession every skill item is checked against.
+- **[MCIdentity](https://github.com/MCOriax/mcidentity) 3.0.0 or newer** — a hard
+  dependency. It owns the active profession every skill item is checked against.
+  `3.0.0` is the release that removed the core plugin's own ability system, so
+  it is the first version where skills belong here and nowhere else.
 - **[MythicMobs](https://www.mythicmobs.net/)** — a hard dependency. It owns and
   executes every skill behaviour this plugin triggers.
 - No database of any kind. This plugin stores nothing outside the item itself.
@@ -54,6 +56,10 @@ project website: **<https://mcoriax.github.io/>**
 
 - [`wiki/requirements.md`](wiki/requirements.md) — What the plugin must do.
 - [`wiki/system.md`](wiki/system.md) — Module layout and the PDC architecture.
+- [`wiki/pdc.md`](wiki/pdc.md) — Every PDC key written onto a skill item.
+- [`wiki/professions.md`](wiki/professions.md) — How the profession restriction is enforced.
+- [`wiki/mythicmobs.md`](wiki/mythicmobs.md) — How skills reach MythicMobs.
+- [`wiki/commands.md`](wiki/commands.md) — Commands and permissions.
 - [`wiki/api.md`](wiki/api.md) — Developer API for integrating plugins.
 - [`wiki/installation.md`](wiki/installation.md) — Installing and building.
 - [`wiki/environment.md`](wiki/environment.md) — Configuration and environment variables.

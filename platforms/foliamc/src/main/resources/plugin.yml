@@ -8,6 +8,18 @@ description: A skill add-on plugin for Folia
 
 # Both are hard dependencies. MythicMobs owns every skill behaviour and
 # MCIdentity owns the active profession a skill item is checked against.
+# MCIdentity 3.0.0 or newer is expected: that is the release where its own
+# ability system was removed and skills became this add-on's job.
 depend:
   - MCIdentity
   - MythicMobs
+
+commands:
+  skill:
+    description: Inspect and create profession restricted skill items
+    usage: /skill <info|give|clear>
+
+permissions:
+  mcidentityskill.admin:
+    description: Allows creating and editing skill items (skill give, skill clear)
+    default: op

@@ -17,6 +17,29 @@ The library modules are published to the GitHub Maven registry under the
 Declare them `compileOnly` and add `MCIdentitySkill` to your `plugin.yml`
 `depend` or `softdepend` list; the server provides the classes at runtime.
 
+## Contracts
+
+| Type | Module | Purpose |
+|---|---|---|
+| `SkillData` | `api` | What a skill item stores. A record, validated on construction: an instance always has a skill code and a profession. |
+| `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. |
+| `SkillAccessResult` | `api` | The outcome plus the required and active professions, so you can write your own message. |
+| `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
+| `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |
+| `DefaultSkillAccessPolicy` | `common` | The profession restriction itself, in pure Java. |
+| `SkillItemCodec` | `bukkit` | Reads and writes skill data on an `ItemStack`. |
+
+## Events
+
+Both are cancellable and fire **after** the profession check has already passed,
+so a listener never has to repeat it. Cancelling adds a restriction of your own;
+set a cancel reason and the player is told it.
+
+| Event | Fired when |
+|---|---|
+| `MCIdentitySkillEquipEvent` | A player is about to equip an allowed skill item. |
+| `MCIdentitySkillUseEvent` | A player is about to cast an allowed skill item, before MythicMobs is consulted. |
+
 ## Design guarantees
 
 * **Pure Java boundary.** Nothing in `api` imports a Bukkit, Folia, or
