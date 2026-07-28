@@ -39,8 +39,10 @@ that skill for the player.
 
 - **Java 25** or newer (the Gradle build provisions its own JDK 25 toolchain).
 - A **SpigotMC**, **PaperMC**, or **Folia** server (build `26.2.x` API line).
-- **[MCIdentity](https://github.com/MCOriax/mcidentity)** — a hard dependency.
-  It owns the active profession every skill item is checked against.
+- **[MCIdentity](https://github.com/MCOriax/mcidentity) 3.0.0 or newer** — a hard
+  dependency. It owns the active profession every skill item is checked against.
+  `3.0.0` is the release that removed the core plugin's own ability system, so
+  it is the first version where skills belong here and nowhere else.
 - **[MythicMobs](https://www.mythicmobs.net/)** — a hard dependency. It owns and
   executes every skill behaviour this plugin triggers.
 - No database of any kind. This plugin stores nothing outside the item itself.

@@ -4,7 +4,9 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.2.x` API line.
-* **MCIdentity** installed and enabled — a hard dependency.
+* **MCIdentity 3.0.0 or newer** installed and enabled — a hard dependency.
+  `3.0.0` removed the core plugin's own ability system; on an older core the two
+  skill systems would sit side by side, and this plugin logs a warning saying so.
 * **MythicMobs** installed and enabled — a hard dependency.
 
 No database is required, because the plugin has none.

@@ -46,6 +46,18 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     public static final String MYTHICMOBS_PLUGIN_NAME = "MythicMobs";
 
     /**
+     * Lowest core plugin version this add-on is built against.
+     *
+     * <p>MCIdentity 3.0.0 is the release that removed its own ability system,
+     * so it is the first version where skills belong here and nowhere else. An
+     * older core still answers the one lookup this add-on makes, which is why a
+     * mismatch is a warning rather than a refusal to enable — but it also still
+     * ships its own ability commands and GUI, so the two systems would sit side
+     * by side and confuse players.</p>
+     */
+    public static final String MINIMUM_CORE_VERSION = "3.0.0";
+
+    /**
      * The runtime facade shared by the listeners and the command; null until
      * enable has wired it.
      */
@@ -86,6 +98,8 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
             return;
         }
 
+        warnOnOutdatedCore(corePlugin);
+
         Optional<MCIdentityProfessionSource> professionSource =
                 MCIdentityProfessionSource.resolve(this, corePlugin);
         if (professionSource.isEmpty()) {
@@ -105,6 +119,32 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new SkillPlaceListener(service), this);
 
         getLogger().info("MCIdentitySkillPlugin has been enabled!");
+    }
+
+    /**
+     * Warns when the installed core plugin predates the skill decoupling.
+     *
+     * <p>Only the major version is compared: the lookup this add-on uses is
+     * stable across the 3.x line, and a stricter check would reject a perfectly
+     * working server over a patch release.</p>
+     * @param corePlugin The loaded MCIdentity plugin.
+     */
+    private void warnOnOutdatedCore(Plugin corePlugin) {
+        String version = corePlugin.getDescription().getVersion();
+        int major;
+        try {
+            major = Integer.parseInt(version.split("\\.")[0].trim());
+        } catch (RuntimeException e) {
+            getLogger().warning("Could not read the " + CORE_PLUGIN_NAME + " version ('" + version
+                    + "'). This add-on expects " + MINIMUM_CORE_VERSION + " or newer.");
+            return;
+        }
+        if (major < 3) {
+            getLogger().warning(CORE_PLUGIN_NAME + " " + version + " is installed, but this add-on"
+                    + " expects " + MINIMUM_CORE_VERSION + " or newer. That release still ships its"
+                    + " own ability system, so players may see two competing skill systems. Upgrade"
+                    + " the core plugin.");
+        }
     }
 
     /**

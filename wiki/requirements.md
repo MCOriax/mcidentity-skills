@@ -21,6 +21,7 @@ core plugin now focuses purely on identity, stats, and session management.
 | R2 | The PDC of every skill item carries a `profession` string. |
 | R3 | The PDC of every skill item carries a `skill_code` naming a MythicMobs skill. |
 | R4 | A player may equip a skill item only while their active MCIdentity profession matches the item's `profession`. |
+| R4a | The plugin requires MCIdentity `3.0.0` or newer, and warns at startup when an older core is installed. |
 | R5 | A player may use (cast) a skill item only under the same condition. |
 | R6 | Using an allowed skill item asks MythicMobs to cast its skill for that player. |
 | R7 | A denied action tells the player which profession the item requires. |
