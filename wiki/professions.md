@@ -32,10 +32,19 @@ no list of alternates: a skill item belongs to exactly one profession.
 |---|---|
 | Equip | Moving or dragging the item into a slot, or selecting the hotbar slot it sits in |
 | Use | Right-clicking with the item in the main hand |
+| Place | Always refused — see below |
 
 The hotbar-selection case matters because an item can reach a player's hand
 without ever passing through this plugin — dropped by a mob, moved by a hopper,
 or simply still held after an identity swap.
+
+## Skill items are never placeable
+
+A skill item is built on a player head, which vanilla treats as a placeable
+block. Placing one would strip the item into a block state and leave a head
+anyone could break and pick up, so **every** attempt to place a skill item is
+cancelled — regardless of profession, and even for a malformed item. Skill items
+are equipment: they are held and right-clicked, never set down.
 
 ## Denials
 

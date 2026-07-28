@@ -39,7 +39,7 @@ Because there is no database, reading the item is the only way to see a skill's
 data. `/skill info` is that read, made visible:
 
 ```text
-[Skill] Skill item stored on this paper:
+[Skill] Skill item stored on this player_head:
   Skill code: quarry_sense
   Profession: miner
   Cooldown: 45s

@@ -77,7 +77,7 @@ Shared Bukkit platform core reused by every platform entry point.
 | `bukkit/pdc` | `SkillItemKeys` (every namespaced key, declared once) and `SkillItemCodec`, which reads and writes skill data on an `ItemStack`. This is the whole storage layer. |
 | `bukkit/identity` | `MCIdentityProfessionSource`, binding the pure `ProfessionSource` contract to the live MCIdentity plugin. |
 | `bukkit/mythic` | `MythicSkillCaster`, the single point where this plugin talks to MythicMobs. |
-| `bukkit/listeners` | `SkillEquipListener` and `SkillUseListener`, which apply the restriction on equip and on use. |
+| `bukkit/listeners` | `SkillEquipListener` and `SkillUseListener`, which apply the restriction on equip and on use, and `SkillPlaceListener`, which refuses to let a skill item be placed as a block. |
 | `bukkit/commands`, `bukkit/commands/utils` | The `/skill` command executor and its per subcommand helpers. |
 | `bukkit/tabcompleter` | Tab completion for `/skill`. |
 | `bukkit/event` | Custom Bukkit events (`MCIdentitySkill*Event`) fired for third party plugins. |

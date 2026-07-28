@@ -4,6 +4,7 @@ import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityProfessionSource;
 import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillEquipListener;
+import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillPlaceListener;
 import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillUseListener;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
@@ -101,6 +102,7 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new SkillEquipListener(service), this);
         getServer().getPluginManager().registerEvents(new SkillUseListener(service), this);
+        getServer().getPluginManager().registerEvents(new SkillPlaceListener(service), this);
 
         getLogger().info("MCIdentitySkillPlugin has been enabled!");
     }

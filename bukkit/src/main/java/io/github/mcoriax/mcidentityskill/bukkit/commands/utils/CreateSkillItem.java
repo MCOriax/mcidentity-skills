@@ -24,8 +24,12 @@ public final class CreateSkillItem {
 
     /**
      * The material used for a skill item.
+     *
+     * <p>A player head reads as equipment rather than a resource, and carries
+     * the model data a skill skin renders. It is placeable in vanilla, so
+     * {@code SkillPlaceListener} refuses to let one be set down as a block.</p>
      */
-    private static final Material SKILL_MATERIAL = Material.PAPER;
+    private static final Material SKILL_MATERIAL = Material.PLAYER_HEAD;
 
     private CreateSkillItem() {
     }
