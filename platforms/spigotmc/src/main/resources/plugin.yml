@@ -10,3 +10,13 @@ description: A skill add-on plugin for SpigotMC
 depend:
   - MCIdentity
   - MythicMobs
+
+commands:
+  skill:
+    description: Inspect and create profession restricted skill items
+    usage: /skill <info|give|clear>
+
+permissions:
+  mcidentityskill.admin:
+    description: Allows creating and editing skill items (skill give, skill clear)
+    default: op

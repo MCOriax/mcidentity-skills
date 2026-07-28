@@ -1,0 +1,28 @@
+package io.github.mcoriax.mcidentityskill.bukkit.commands.utils;
+
+import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
+import org.bukkit.ChatColor;
+import org.bukkit.command.CommandSender;
+
+/**
+ * Prints the {@code /skill} usage summary.
+ */
+public final class SendHelp {
+
+    private SendHelp() {
+    }
+
+    /**
+     * Sends the help text.
+     * @param sender The recipient.
+     */
+    public static void execute(CommandSender sender) {
+        Messages.info(sender, "Skill items store their data on the item itself.");
+        sender.sendMessage(ChatColor.GRAY + "  /skill info"
+                + ChatColor.DARK_GRAY + " — show what the item in your hand stores");
+        sender.sendMessage(ChatColor.GRAY + "  /skill give <player> <skill> <profession> [cooldown]"
+                + ChatColor.DARK_GRAY + " — create a skill item");
+        sender.sendMessage(ChatColor.GRAY + "  /skill clear"
+                + ChatColor.DARK_GRAY + " — strip skill data from the item in your hand");
+    }
+}
