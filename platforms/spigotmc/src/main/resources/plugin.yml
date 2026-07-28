@@ -1,0 +1,12 @@
+name: ${name}
+version: ${version}
+main: io.github.mcoriax.mcidentityskill.spigotmc.MCIdentitySkillPlugin
+api-version: '1.20'
+author: MCOriax
+description: A skill add-on plugin for SpigotMC
+
+# Both are hard dependencies. MythicMobs owns every skill behaviour and
+# MCIdentity owns the active profession a skill item is checked against.
+depend:
+  - MCIdentity
+  - MythicMobs

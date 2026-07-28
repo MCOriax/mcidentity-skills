@@ -1,0 +1,3 @@
+# Master switch. The plugin generates no data files and registers nothing
+# until this is turned on.
+enable: false

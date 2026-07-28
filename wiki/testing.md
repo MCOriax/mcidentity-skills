@@ -1,0 +1,41 @@
+# Testing
+
+## Running the suite
+
+```bash
+./gradlew test
+```
+
+Or a single module:
+
+```bash
+./gradlew :common:test
+```
+
+The full build, including the shaded universal jar, runs with:
+
+```bash
+./gradlew build
+```
+
+## What is tested where
+
+| Module | Coverage |
+|---|---|
+| `common` | Profession matching and the access policy — the plugin's core rule, in pure Java. |
+| `bukkit` | The PDC codec round trip and its handling of malformed item data. |
+| `platforms:*` | Structural contract of each entry point: a concrete public `JavaPlugin` with lifecycle hooks. |
+
+## Why no server is booted
+
+The restriction decision lives in `common` as pure Java, so it can be exercised
+directly with a stubbed profession source — no server, no MCIdentity, and no
+MythicMobs installation required. Tests that need Bukkit value types mock them
+rather than starting a server.
+
+## What a change must add
+
+* A change to the restriction rule needs a test that fails without it.
+* A new PDC field needs three tests: the round trip, the absent-key fallback,
+  and a malformed value.
+* A new platform needs the entry point structure test.

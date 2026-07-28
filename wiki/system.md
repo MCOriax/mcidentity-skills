@@ -1,0 +1,69 @@
+# System Architecture
+
+## Module layout
+
+The build is a Gradle multi-project. Pure Java modules never import a platform
+type; platform code lives in `bukkit` and the `platforms:*` entry points. All
+packages sit under `io.github.mcoriax.mcidentityskill`.
+
+| Module | Role |
+|---|---|
+| `api` | Pure Java contracts: the skill model and the access decision types. |
+| `common` | Pure Java logic: profession matching and the access policy. |
+| `bukkit` | Shared Bukkit core: the PDC codec, listeners, commands, the MythicMobs bridge, and the scheduler abstraction. |
+| `platforms:spigotmc` | SpigotMC entry point. |
+| `platforms:papermc` | PaperMC entry point. |
+| `platforms:foliamc` | Folia entry point and its region-aware scheduler. |
+| `platforms:engine` | Universal entry point; detects the server at enable time and bundles the other three. The only distributed jar. |
+
+## Storage architecture
+
+**There is none.** This is the defining property of the plugin.
+
+Every skill item carries its own data in the Minecraft `ItemStack` Persistent
+Data Container. There is no abilities table, no skills table, no schema, no
+migration, and no cache of skill records keyed by player.
+
+```text
+   ┌──────────────────────────────┐
+   │  ItemStack                   │
+   │  └─ ItemMeta                 │
+   │     └─ PersistentDataContainer
+   │        ├─ mcidentityskill:skill_code  → MythicMobs skill ID
+   │        ├─ mcidentityskill:profession  → allowed profession
+   │        └─ … optional presentation keys
+   └──────────────────────────────┘
+```
+
+Consequences worth designing around:
+
+* The item is the record. Trading, dropping, or storing the item moves its data
+  with it, and no row can be orphaned by a destroyed or duplicated item.
+* Nothing needs loading at enable time, so the plugin has no cold-boot window.
+* A skill item is not "registered" anywhere. An item is a skill item exactly
+  when its PDC says so.
+
+## Integration boundaries
+
+```text
+  MCIdentity ──(active profession)──▶ MCIdentitySkill ──(skill id)──▶ MythicMobs
+   identity, stats,                   who may use what                behaviour:
+   sessions                                                           damage, effects
+```
+
+Both neighbours are **hard dependencies**, verified at enable time; a missing
+one disables the plugin rather than degrading into unrestricted or inert skills.
+
+* From MCIdentity this plugin reads exactly one thing: the profession of the
+  player's currently active identity, a synchronous RAM lookup from its session
+  cache.
+* To MythicMobs this plugin sends exactly one thing: a request to cast a named
+  skill with the player as caster.
+
+## Threading
+
+`bukkit` targets the plain spigot-api and schedules through the
+`PlatformScheduler` abstraction. Spigot and Paper share the classic Bukkit
+scheduler; Folia uses a region-aware implementation. The universal engine jar
+detects the running server and installs the matching one, so item and inventory
+writes always land on the thread that owns the player.
