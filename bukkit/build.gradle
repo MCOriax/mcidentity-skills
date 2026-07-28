@@ -1,0 +1,59 @@
+plugins {
+    id 'java-library'
+}
+
+repositories {
+    maven {
+        name = "spigotmc-repo"
+        url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
+    }
+    maven {
+        name = "sonatype"
+        url = "https://oss.sonatype.org/content/repositories/snapshots"
+    }
+    maven {
+        name = "lumine-repo"
+        url = "https://mvn.lumine.io/repository/maven-public/"
+    }
+}
+
+dependencies {
+    api project(':api')
+    api project(':common')
+
+    compileOnly 'org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT'
+
+    // MythicMobs owns every skill behaviour this plugin triggers. It is a hard
+    // runtime dependency declared in plugin.yml, but it is never bundled: the
+    // server always provides its own copy of the jar.
+    compileOnly 'io.lumine:Mythic-Dist:5.13.0'
+
+    testImplementation 'org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT'
+    testImplementation 'io.lumine:Mythic-Dist:5.13.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-core:5.23.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.23.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+base {
+    archivesName = "${rootProject.name}-bukkit"
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+
+            pom {
+                name = project.name
+                description = "MCOriax Skill Plugin Bukkit"
+            }
+        }
+    }
+}
