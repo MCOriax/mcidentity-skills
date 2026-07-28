@@ -48,8 +48,11 @@ Pure Java contracts: interfaces and models only, no implementation.
 
 | Package | Purpose |
 |---|---|
-| `api` | Root contracts consumed by integrating plugins. |
-| `api/model` | Domain model types describing a skill item and the outcome of a restriction check. |
+| `api` | Root contracts: `ProfessionSource` (the one thing read from the core plugin) and `SkillAccessPolicy` (the restriction decision). |
+| `api/model` | Domain model types: `SkillData` (what an item stores), `SkillAccess`, and `SkillAccessResult`. |
+
+Tests live under `api/src/test/java` and cover the self-validating `SkillData`
+record.
 
 ### `common` — [`common/`](common/)
 
@@ -59,9 +62,10 @@ persisted anywhere.
 
 | Package | Purpose |
 |---|---|
-| `common` | Profession matching and the access policy applied before a skill item may be equipped or used. |
+| `common` | `SkillKeys` (the allow-list of persistent data key names), `ProfessionMatcher` (case-insensitive, otherwise exact matching), and `DefaultSkillAccessPolicy` (the profession restriction, and the only place it is decided). |
 
-Tests live under `common/src/test/java`.
+Tests live under `common/src/test/java` and cover the matcher, the key
+allow-list, and every allow and deny path of the policy.
 
 ### `bukkit` — [`bukkit/`](bukkit/)
 
@@ -69,8 +73,19 @@ Shared Bukkit platform core reused by every platform entry point.
 
 | Package | Purpose |
 |---|---|
-| `bukkit` | `AbstractMCIdentitySkillPlugin`, the shared enable/disable lifecycle, config loading, and hard dependency verification. |
+| `bukkit` | `AbstractMCIdentitySkillPlugin` (the shared enable/disable lifecycle, config loading, and hard dependency verification) and `MCIdentitySkillService`, the runtime facade sequencing read, check, event, and cast. |
+| `bukkit/pdc` | `SkillItemKeys` (every namespaced key, declared once) and `SkillItemCodec`, which reads and writes skill data on an `ItemStack`. This is the whole storage layer. |
+| `bukkit/identity` | `MCIdentityProfessionSource`, binding the pure `ProfessionSource` contract to the live MCIdentity plugin. |
+| `bukkit/mythic` | `MythicSkillCaster`, the single point where this plugin talks to MythicMobs. |
+| `bukkit/listeners` | `SkillEquipListener` and `SkillUseListener`, which apply the restriction on equip and on use. |
+| `bukkit/commands`, `bukkit/commands/utils` | The `/skill` command executor and its per subcommand helpers. |
+| `bukkit/tabcompleter` | Tab completion for `/skill`. |
+| `bukkit/event` | Custom Bukkit events (`MCIdentitySkill*Event`) fired for third party plugins. |
 | `bukkit/scheduler` | The `PlatformScheduler` abstraction, `Schedulers` registry, and the Bukkit implementation. |
+| `bukkit/util` | `Messages` (player facing text and item value sanitising) and `SkillCooldowns` (the in-memory re-use guard). |
+
+Tests live under `bukkit/src/test/java` and cover the codec round trip and its
+handling of malformed and crafted item data.
 
 ### Platform entry points — [`platforms/`](platforms/)
 
@@ -91,6 +106,10 @@ Each module supplies a concrete plugin entry extending the bukkit core, plus its
 | [`wiki/`](wiki/) | Human facing documentation root directory. |
 | [`wiki/requirements.md`](wiki/requirements.md) | What the plugin must do, and what is out of scope. |
 | [`wiki/system.md`](wiki/system.md) | Module layout, the PDC storage architecture, and integration boundaries. |
+| [`wiki/pdc.md`](wiki/pdc.md) | Every persistent data key written onto a skill item. |
+| [`wiki/professions.md`](wiki/professions.md) | How the profession restriction is matched and enforced. |
+| [`wiki/mythicmobs.md`](wiki/mythicmobs.md) | The MythicMobs boundary and failure behaviour. |
+| [`wiki/commands.md`](wiki/commands.md) | Command usage and permissions. |
 | [`wiki/api.md`](wiki/api.md) | Published artifacts and the developer API contract. |
 | [`wiki/installation.md`](wiki/installation.md) | Server requirements, installing, and building from source. |
 | [`wiki/environment.md`](wiki/environment.md) | Configuration file and build environment variables. |

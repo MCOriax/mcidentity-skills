@@ -54,6 +54,10 @@ project website: **<https://mcoriax.github.io/>**
 
 - [`wiki/requirements.md`](wiki/requirements.md) — What the plugin must do.
 - [`wiki/system.md`](wiki/system.md) — Module layout and the PDC architecture.
+- [`wiki/pdc.md`](wiki/pdc.md) — Every PDC key written onto a skill item.
+- [`wiki/professions.md`](wiki/professions.md) — How the profession restriction is enforced.
+- [`wiki/mythicmobs.md`](wiki/mythicmobs.md) — How skills reach MythicMobs.
+- [`wiki/commands.md`](wiki/commands.md) — Commands and permissions.
 - [`wiki/api.md`](wiki/api.md) — Developer API for integrating plugins.
 - [`wiki/installation.md`](wiki/installation.md) — Installing and building.
 - [`wiki/environment.md`](wiki/environment.md) — Configuration and environment variables.

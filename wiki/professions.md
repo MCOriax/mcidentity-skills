@@ -1,0 +1,60 @@
+# Profession Restriction
+
+The plugin's central rule:
+
+> A player may equip or use a skill item only while the profession of their
+> currently active MCIdentity identity matches the `profession` stored in the
+> item's persistent data container.
+
+## Matching
+
+Comparison is **case-insensitive** and ignores surrounding whitespace, because
+profession system codes are authored by hand — in MCIdentity's profession YAML
+files and in the `/skill give` command — and the two spellings must still line
+up.
+
+It is otherwise **exact**. There is no wildcard, no `any`, no prefix match, and
+no list of alternates: a skill item belongs to exactly one profession.
+
+| Item profession | Active profession | Result |
+|---|---|---|
+| `miner` | `miner` | allowed |
+| `Miner` | `  MINER ` | allowed |
+| `miner` | `archer` | denied |
+| `miner` | `mine` | denied |
+| `*` | `miner` | denied |
+| *(blank)* | `miner` | denied — malformed item |
+| `miner` | *(no active identity)* | denied |
+
+## When the check runs
+
+| Action | Trigger |
+|---|---|
+| Equip | Moving or dragging the item into a slot, or selecting the hotbar slot it sits in |
+| Use | Right-clicking with the item in the main hand |
+
+The hotbar-selection case matters because an item can reach a player's hand
+without ever passing through this plugin — dropped by a mob, moved by a hopper,
+or simply still held after an identity swap.
+
+## Denials
+
+Every denial names the profession the item requires, so a player can tell an item
+they will never be able to use from one they only need to swap identity for:
+
+```text
+[Skill] This skill belongs to the miner profession, but you are playing as archer.
+```
+
+## Fail closed
+
+Anything that stops the plugin from **proving** a player is allowed denies the
+action:
+
+* The item's data is missing or unreadable.
+* The player has no active identity cached.
+* The active profession cannot be read from MCIdentity.
+
+There is no permissive default and no way to switch the restriction off. A build
+where skill items work regardless of profession is not a supported
+configuration.
