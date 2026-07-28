@@ -1,0 +1,32 @@
+---
+name: mythicmobs-integration
+description: How skill items reach MythicMobs, and the boundary this plugin must not cross.
+---
+
+# Knowledge: MythicMobs Integration
+
+MythicMobs is a **hard dependency**. It owns every skill behaviour; this plugin
+owns only who may cast what.
+
+## The boundary
+
+* The `skill_code` stored in a skill item's PDC is a MythicMobs skill ID.
+  Casting an item means asking MythicMobs to run that skill with the player as
+  the caster.
+* Never implement damage, targeting, particles, projectiles, or effect timing in
+  this repository. If a feature request needs one of those, it is a MythicMobs
+  skill configuration change, not a code change here.
+* Keep the mapping data-driven — skill IDs come from the item, never from a
+  hardcoded table.
+
+## Failure handling
+
+* MythicMobs being absent is a startup failure, not a runtime fallback: the
+  plugin refuses to enable rather than silently allowing skills that do nothing.
+  Its `plugin.yml` `depend` entry makes the server enforce load order.
+* An unknown or misspelled skill ID is a **runtime** condition and must degrade
+  safely: log it, tell the player the skill could not be cast, and never let the
+  exception escape onto the game thread. See
+  [`../ethics/safe_degradation.md`](../ethics/safe_degradation.md).
+* Access MythicMobs through the single bridge class in `bukkit`. No listener or
+  command should import a MythicMobs type directly.

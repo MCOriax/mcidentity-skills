@@ -1,0 +1,42 @@
+# Installation
+
+## Server requirements
+
+* **Java 25** or newer.
+* A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.2.x` API line.
+* **MCIdentity** installed and enabled — a hard dependency.
+* **MythicMobs** installed and enabled — a hard dependency.
+
+No database is required, because the plugin has none.
+
+## Installing
+
+1. Place `MCIdentitySkill-<version>.jar` into the server's `plugins/` folder,
+   alongside MCIdentity and MythicMobs.
+2. Start the server once. The plugin writes `plugins/MCIdentitySkill/config.yml`
+   and then disables itself, because `enable` defaults to `false`.
+3. Set `enable: true` in that file.
+4. Restart the server.
+
+The same universal jar runs on all three platforms; the server type is detected
+at enable time.
+
+## What happens if a dependency is missing
+
+The plugin logs a severe message naming the missing plugin and disables itself.
+It never falls back to allowing skill items without a profession check, and
+never loads with skills that would silently do nothing.
+
+## Building from source
+
+```bash
+./gradlew build
+```
+
+The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
+needed. The universal jar is produced by the `platforms:engine` module and
+copied into the root `build/` directory.
+
+To copy the built jar straight into a test server, set `ENGINE_PLUGIN_JAR_PATH`
+to that server's `plugins/` folder before building — see
+[`environment.md`](environment.md).

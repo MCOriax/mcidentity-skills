@@ -1,0 +1,33 @@
+---
+name: module-isolation
+description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to platform modules.
+---
+
+# Architecture: Module Isolation
+
+Strict architectural constraint on module boundaries.
+
+## Rule
+
+* The `api` and `common` modules are **pure Java**. They must NEVER import a
+  Bukkit, Paper, Spigot, Folia, or MythicMobs type.
+* All Minecraft-specific logic — reading and writing the PDC, listeners,
+  commands, and the MythicMobs bridge — is confined to the `bukkit` module and
+  the `platforms:*` entry points.
+
+## Why
+
+* The profession restriction is the plugin's core rule. Keeping it in `common`
+  makes it unit-testable without booting a server or installing MythicMobs.
+* Lets the same core run unchanged across SpigotMC, PaperMC, and Folia.
+* Prevents MythicMobs API churn from leaking into the decision logic.
+
+## Enforcement
+
+* If core logic seems to need a Minecraft type, invert the dependency: expose a
+  pure abstraction from `api` and implement it in `bukkit`. The active
+  profession lookup is the reference example — `common` depends on the
+  `ProfessionSource` interface, and `bukkit` binds it to the live MCIdentity
+  plugin.
+* Threading concerns belong to the `PlatformScheduler` abstraction, not to
+  `common`.

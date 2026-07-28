@@ -1,0 +1,30 @@
+{
+  "name": "pdc_key_validator",
+  "description": "Validates that every persistent data container key used on a skill item is declared once in the shared key holder, namespaced to this plugin, and documented.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "source_paths": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Java source files or directories to scan for PDC access."
+      },
+      "key_holder_path": {
+        "type": "string",
+        "description": "Path to the class declaring every namespaced key."
+      },
+      "documentation_path": {
+        "type": "string",
+        "description": "Path to the wiki page documenting the PDC layout."
+      }
+    },
+    "required": ["source_paths", "key_holder_path", "documentation_path"]
+  },
+  "checks": [
+    "No NamespacedKey is constructed outside the key holder.",
+    "No PDC access uses a string literal key.",
+    "Every declared key appears in the documentation table.",
+    "Every documented key is declared in the key holder.",
+    "Required keys are read with an explicit deny path when absent."
+  ]
+}
