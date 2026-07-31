@@ -1,5 +1,8 @@
 package io.github.mcoriax.mcidentityskill.api.db;
 
+import io.github.mcoriax.mcidentityskill.api.model.SkillType;
+
+import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -38,6 +41,26 @@ public interface IMCIdentitySkillDB {
      * @return A future that completes when the schema is ready.
      */
     CompletableFuture<Void> initializeSchema();
+
+    /**
+     * Registers a skill type, ignoring the call if the code already exists.
+     *
+     * <p>The registry is the catalogue of what exists on the server. It is
+     * separate from the equipped slots, which record what an identity wears.</p>
+     *
+     * @param systemCode  The unique skill code, lower-cased by the caller.
+     * @param displayName The human facing name.
+     * @param item        The Base64 item template, or null when the type has none.
+     * @return A future that completes when registered.
+     */
+    CompletableFuture<Void> createSkill(String systemCode, String displayName, String item);
+
+    /**
+     * Retrieves every registered skill type.
+     *
+     * @return A future containing the registered types, empty on failure.
+     */
+    CompletableFuture<Collection<SkillType>> getSkills();
 
     /**
      * Retrieves the skills an identity has equipped.

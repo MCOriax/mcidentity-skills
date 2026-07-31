@@ -9,7 +9,28 @@ None of that is in a database, and none of it should be.
 What *is* stored is narrower — **which item an identity has equipped in which
 slot**.
 
-## The table
+## Two tables
+
+### `identity_skills` — the type registry
+
+Mirrors `identity_runes` in MCIdentityRune exactly.
+
+| Column | Contents |
+|---|---|
+| `id` | Surrogate key. |
+| `system_code` | The unique skill code. |
+| `display_name` | The human facing name. |
+| `item` | An optional item template, serialised to Base64. |
+
+Registering a type does not give it to anybody — it declares that the type
+exists, so a skill can be handed out, inspected, or browsed as a real item
+later.
+
+The registry and the equipped slots are **independent**. A type existing does
+not equip it, and equipping does not require a registered type: a slot stores
+the item outright, so the two can never contradict each other.
+
+### `identity_equipped_skills` — what an identity wears
 
 | Column | Contents |
 |---|---|

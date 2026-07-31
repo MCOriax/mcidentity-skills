@@ -6,13 +6,17 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
+import io.github.mcoriax.mcidentityskill.api.model.SkillType;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -100,6 +104,37 @@ public class MCIdentitySkillCentralServer implements IMCIdentitySkillDB {
                                 "Central server health check failed with status " + response.statusCode());
                     }
                 });
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
+        JsonObject body = new JsonObject();
+        body.addProperty("systemCode", systemCode);
+        body.addProperty("displayName", displayName);
+        body.addProperty("item", item);
+        return write("POST", "/v1/skills", body);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Collection<SkillType>> getSkills() {
+        return read("/v1/skills", Collections.emptyList(), json -> {
+            List<SkillType> skills = new ArrayList<>();
+            for (JsonElement element : json.getAsJsonArray()) {
+                JsonObject o = element.getAsJsonObject();
+                String code = o.get("systemCode").getAsString();
+                String name = o.get("displayName").getAsString();
+                String item = o.has("item") && !o.get("item").isJsonNull()
+                        ? o.get("item").getAsString() : null;
+                skills.add(new SkillType() {
+                    @Override public String getSystemCode() { return code; }
+                    @Override public String getDisplayName() { return name; }
+                    @Override public String getItem() { return item; }
+                });
+            }
+            return skills;
+        });
     }
 
     /** {@inheritDoc} */

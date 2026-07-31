@@ -55,8 +55,15 @@ public class PostgreSQLDB extends AbstractSqlSkillDB {
     @Override
     protected String[] schemaStatements() {
         return new String[] {
+            "CREATE TABLE IF NOT EXISTS identity_skills (id SERIAL PRIMARY KEY, system_code VARCHAR(255) UNIQUE NOT NULL, display_name VARCHAR(255) NOT NULL, item TEXT)",
             "CREATE TABLE IF NOT EXISTS identity_equipped_skills (identity_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item TEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (identity_uuid, slot_number))"
         };
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    protected String insertSkillIgnoreSql() {
+        return "INSERT INTO identity_skills (system_code, display_name, item) VALUES (?, ?, ?) ON CONFLICT (system_code) DO NOTHING";
     }
 
     /** {@inheritDoc} */

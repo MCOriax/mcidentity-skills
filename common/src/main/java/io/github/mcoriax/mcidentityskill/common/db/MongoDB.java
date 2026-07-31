@@ -5,12 +5,17 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.UpdateOptions;
 import com.mongodb.client.model.Updates;
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
+import io.github.mcoriax.mcidentityskill.api.model.SkillType;
 import org.bson.Document;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -29,15 +34,21 @@ import java.util.logging.Logger;
  * of slot number to Base64 item — the natural document shape for data that is
  * always read whole, for one identity at a time.</p>
  *
- * <p>Unlike the rune add-on there is no second collection: runes reference a
- * registry, whereas a slot here holds the item itself, so nothing else needs
- * storing.</p>
+ * <p>Two collections, mirroring the rune add-on: {@code identity_skills} is the
+ * type registry, and {@code identity_equipped_skills} holds the slot
+ * assignments. A slot stores the item itself rather than pointing at a registry
+ * row, so the two are independent.</p>
  *
  * <p>Failure semantics mirror the SQL backends: reads resolve to their neutral
  * fallback and writes complete normally after logging, while
  * {@link #initializeSchema()} completes exceptionally.</p>
  */
 public class MongoDB implements IMCIdentitySkillDB {
+
+    /**
+     * The skill type registry collection name.
+     */
+    private static final String SKILLS = "identity_skills";
 
     /**
      * The per-identity slot assignment collection name.
@@ -113,7 +124,41 @@ public class MongoDB implements IMCIdentitySkillDB {
         // A document store needs no schema, and the collection is keyed by _id,
         // which is indexed already. Touching the database here anyway means an
         // unreachable server surfaces at startup rather than on the first click.
-        return CompletableFuture.runAsync(() -> database.listCollectionNames().first(), executor);
+        return CompletableFuture.runAsync(
+                () -> database.getCollection(SKILLS).createIndex(
+                        new Document("system_code", 1), new IndexOptions().unique(true)),
+                executor);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
+        return runAsync(() -> database.getCollection(SKILLS).updateOne(
+                Filters.eq("system_code", systemCode),
+                Updates.combine(
+                        Updates.setOnInsert("system_code", systemCode),
+                        Updates.set("display_name", displayName),
+                        Updates.set("item", item)),
+                new UpdateOptions().upsert(true)));
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Collection<SkillType>> getSkills() {
+        return supplyAsync(Collections.emptyList(), () -> {
+            List<SkillType> skills = new ArrayList<>();
+            for (Document doc : database.getCollection(SKILLS).find()) {
+                String code = doc.getString("system_code");
+                String name = doc.getString("display_name");
+                String item = doc.getString("item");
+                skills.add(new SkillType() {
+                    @Override public String getSystemCode() { return code; }
+                    @Override public String getDisplayName() { return name; }
+                    @Override public String getItem() { return item; }
+                });
+            }
+            return skills;
+        });
     }
 
     /** {@inheritDoc} */
