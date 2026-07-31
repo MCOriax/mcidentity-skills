@@ -56,8 +56,15 @@ public class MySQLDB extends AbstractSqlSkillDB {
     @Override
     protected String[] schemaStatements() {
         return new String[] {
+            "CREATE TABLE IF NOT EXISTS identity_skills (id INT PRIMARY KEY AUTO_INCREMENT, system_code VARCHAR(255) UNIQUE NOT NULL, display_name VARCHAR(255) NOT NULL, item LONGTEXT)",
             "CREATE TABLE IF NOT EXISTS identity_equipped_skills (identity_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (identity_uuid, slot_number))"
         };
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    protected String insertSkillIgnoreSql() {
+        return "INSERT IGNORE INTO identity_skills (system_code, display_name, item) VALUES (?, ?, ?)";
     }
 
     /** {@inheritDoc} */

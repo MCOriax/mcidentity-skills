@@ -106,4 +106,51 @@ class SQLiteSkillRoundTripTest {
 
         assertEquals(payload, database.getEquippedSkills(IDENTITY).join().get(3));
     }
+
+    @Test
+    @DisplayName("A registered skill type carries its item template")
+    void testRegistryItemTemplate() {
+        String item = "rO0ABXNyABpvcmcuYnVra2l0".repeat(64);
+
+        database.createSkill("quarry_sense", "Quarry Sense", item).join();
+
+        var types = database.getSkills().join();
+        assertEquals(1, types.size());
+        var type = types.iterator().next();
+        assertEquals("quarry_sense", type.getSystemCode());
+        assertEquals("Quarry Sense", type.getDisplayName());
+        assertEquals(item, type.getItem());
+    }
+
+    @Test
+    @DisplayName("A type registered without an item reads back null, not blank")
+    void testRegistryItemOptional() {
+        database.createSkill("dash", "Dash", null).join();
+
+        assertNull(database.getSkills().join().iterator().next().getItem());
+    }
+
+    @Test
+    @DisplayName("Registering an existing code keeps the original")
+    void testRegistryIdempotent() {
+        database.createSkill("dash", "Dash", null).join();
+        database.createSkill("dash", "Renamed", null).join();
+
+        var types = database.getSkills().join();
+        assertEquals(1, types.size());
+        assertEquals("Dash", types.iterator().next().getDisplayName());
+    }
+
+    @Test
+    @DisplayName("The registry and the equipped slots are independent")
+    void testRegistrySeparateFromSlots() {
+        // A type existing does not equip it, and equipping does not require a
+        // registered type: the slot stores the item outright.
+        database.createSkill("dash", "Dash", null).join();
+        assertTrue(database.getEquippedSkills(IDENTITY).join().isEmpty());
+
+        database.setEquippedSkill(IDENTITY, 1, "unregistered-item").join();
+        assertEquals(1, database.getSkills().join().size());
+        assertEquals("unregistered-item", database.getEquippedSkills(IDENTITY).join().get(1));
+    }
 }

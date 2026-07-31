@@ -1,12 +1,16 @@
 package io.github.mcoriax.mcidentityskill.common.db;
 
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
+import io.github.mcoriax.mcidentityskill.api.model.SkillType;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -108,6 +112,14 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     }
 
     /**
+     * Supplies the insert-if-absent statement for skill types with
+     * (system_code, display_name, item) parameters.
+     *
+     * @return The dialect-specific SQL.
+     */
+    protected abstract String insertSkillIgnoreSql();
+
+    /**
      * Supplies the equipped-skill upsert with (identity_uuid, skill_item,
      * slot_number) parameters.
      *
@@ -131,6 +143,41 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
                 }
             }
         }, "Failed to initialize the skill database schema");
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
+        return runAsync(conn -> {
+            try (PreparedStatement ps = conn.prepareStatement(insertSkillIgnoreSql())) {
+                ps.setString(1, systemCode);
+                ps.setString(2, displayName);
+                ps.setString(3, item);
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public CompletableFuture<Collection<SkillType>> getSkills() {
+        return supplyAsync(Collections.emptyList(), conn -> {
+            List<SkillType> skills = new ArrayList<>();
+            String sql = "SELECT system_code, display_name, item FROM identity_skills";
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String code = rs.getString("system_code");
+                    String name = rs.getString("display_name");
+                    String item = rs.getString("item");
+                    skills.add(new SkillType() {
+                        @Override public String getSystemCode() { return code; }
+                        @Override public String getDisplayName() { return name; }
+                        @Override public String getItem() { return item; }
+                    });
+                }
+            }
+            return skills;
+        });
     }
 
     /** {@inheritDoc} */
