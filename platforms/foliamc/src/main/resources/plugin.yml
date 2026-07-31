@@ -17,7 +17,7 @@ depend:
 commands:
   skill:
     description: Inspect and create profession restricted skill items
-    usage: /skill <info|give|clear>
+    usage: /skill <gui|info|equip|give|clear>
 
 permissions:
   mcidentityskill.admin:

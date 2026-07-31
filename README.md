@@ -45,7 +45,10 @@ that skill for the player.
   it is the first version where skills belong here and nowhere else.
 - **[MythicMobs](https://www.mythicmobs.net/)** — a hard dependency. It owns and
   executes every skill behaviour this plugin triggers.
-- No database of any kind. This plugin stores nothing outside the item itself.
+- A database records only **which item an identity has equipped in which slot**,
+  stored as Base64. A skill item still carries its own data in its persistent
+  data container, so an item that is merely carried, traded, or dropped needs no
+  database at all.
 - This repository is a plugin extension for those servers — it is not a
   standalone application.
 

@@ -32,7 +32,7 @@ core plugin now focuses purely on identity, stats, and session management.
 
 | # | Requirement |
 |---|---|
-| N1 | No database, schema, migration, or skills table exists anywhere in the plugin. |
+| N1 | The database stores equipped-slot assignments only. No skills registry table exists, and a skill item's own data still lives in its persistent data container. |
 | N2 | No skill behaviour is implemented here; MythicMobs owns all of it. |
 | N3 | Restriction checks never block a game or region thread. |
 | N4 | Restriction logic is pure Java and unit-testable without a running server. |

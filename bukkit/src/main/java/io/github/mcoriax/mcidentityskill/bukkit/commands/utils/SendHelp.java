@@ -18,6 +18,10 @@ public final class SendHelp {
      */
     public static void execute(CommandSender sender) {
         Messages.info(sender, "Skill items store their data on the item itself.");
+        sender.sendMessage(ChatColor.GRAY + "  /skill gui"
+                + ChatColor.DARK_GRAY + " — open the skill menu for your identity");
+        sender.sendMessage(ChatColor.GRAY + "  /skill equip <slot>"
+                + ChatColor.DARK_GRAY + " — equip the held skill permanently into a slot");
         sender.sendMessage(ChatColor.GRAY + "  /skill info"
                 + ChatColor.DARK_GRAY + " — show what the item in your hand stores");
         sender.sendMessage(ChatColor.GRAY + "  /skill give <player> <skill> <profession> [cooldown]"

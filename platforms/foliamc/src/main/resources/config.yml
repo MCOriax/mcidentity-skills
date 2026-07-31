@@ -1,3 +1,27 @@
 # Master switch. The plugin generates no data files and registers nothing
 # until this is turned on.
 enable: false
+
+# Storage backend for equipped skills.
+# type: sqlite (default, zero configuration local file), mysql, or postgresql.
+#
+# A skill item still carries its own data in its persistent data container.
+# This database records only which item an identity has equipped in which slot,
+# stored as Base64 so the item survives the round trip intact.
+database:
+  type: sqlite
+  sqlite:
+    # File name inside the plugin data folder
+    file: "mcidentityskill.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "mcidentityskill"
+    username: "root"
+    password: "password"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "mcidentityskill"
+    username: "postgres"
+    password: "password"
