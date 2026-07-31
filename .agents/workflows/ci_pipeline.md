@@ -20,7 +20,8 @@ Every pull request must pass these gates.
 
 ## Notes
 
-* No database service is needed by CI. This repository has none, so a workflow
+* No database service is needed by CI. The SQLite backend runs against a
+  temporary file, so a workflow
   that provisions one is a sign something was copied from the core plugin.
 * MythicMobs resolves from the Lumine repository at build time as a compile-only
   dependency; CI needs no MythicMobs installation.

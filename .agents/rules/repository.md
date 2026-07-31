@@ -13,6 +13,21 @@ profession restricted skill items across SpigotMC, PaperMC, and Folia. It is an
 
 ## Rules
 
+* **Equipped skills are stored; skill definitions are not.** The database holds
+  one thing: which skill item an identity has equipped in which slot, keyed by
+  identity UUID and serialised to Base64. A skill's own definition — its code,
+  profession, cooldown, and texture — still lives in the item's persistent data
+  container and must never be moved into a table. There is no skills registry,
+  and reintroducing one would put the item and a row in a position to disagree.
+* **An equipped skill is permanent.** A player may fill an empty slot and may
+  never empty a filled one. The check lives in `SkillEquipService`, not in the
+  menu, so a future command or API caller inherits the guarantee. Only an
+  administrator has a path to clearing a slot, and it exists to fix a bad row
+  rather than to take a skill off.
+* **The menu mirrors MCIdentityRune.** Same size, same close button, same ten
+  positions in the same order. `SkillGuiLayoutTest` asserts the positions
+  literally so the two menus cannot silently drift apart.
+
 * **No storage.** Skill data lives in the item's Persistent Data Container and
   nowhere else. Never add a database, a schema, a cache of skill records, or a
   flat file store. See

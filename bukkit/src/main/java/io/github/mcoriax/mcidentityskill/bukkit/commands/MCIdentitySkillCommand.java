@@ -7,6 +7,11 @@ import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.SendHelp;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.command.Command;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskill.bukkit.gui.OpenSkillGui;
+import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
+import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -31,12 +36,21 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     private final MythicSkillCaster caster;
 
     /**
-     * @param service The runtime facade.
-     * @param caster  Used to validate skill IDs at creation time.
+     * Equip rules and slot reads. Null when the storage layer failed to bind,
+     * in which case the slot subcommands report that rather than throwing.
      */
-    public MCIdentitySkillCommand(MCIdentitySkillService service, MythicSkillCaster caster) {
+    private final SkillEquipService equipService;
+
+    /**
+     * @param service      The runtime facade.
+     * @param caster       Used to validate skill IDs at creation time.
+     * @param equipService Equipped-skill rules, or null when storage is unavailable.
+     */
+    public MCIdentitySkillCommand(MCIdentitySkillService service, MythicSkillCaster caster,
+                                  SkillEquipService equipService) {
         this.service = Objects.requireNonNull(service, "service");
         this.caster = Objects.requireNonNull(caster, "caster");
+        this.equipService = equipService;
     }
 
     @Override
@@ -50,6 +64,8 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
             case "info" -> handleInfo(sender);
             case "give" -> handleGive(sender, args);
             case "clear" -> handleClear(sender);
+            case "gui" -> handleGui(sender);
+            case "equip" -> handleEquip(sender, args);
             default -> {
                 SendHelp.execute(sender);
                 yield true;
@@ -137,6 +153,90 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
         } else {
             Messages.error(player, "That item cannot store skill data.");
         }
+        return true;
+    }
+
+    /**
+     * Opens the skill menu for the identity the sender is wearing.
+     *
+     * @param sender The command sender.
+     * @return Always true.
+     */
+    private boolean handleGui(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            Messages.error(sender, "Only a player can open the skill menu.");
+            return true;
+        }
+        if (equipService == null) {
+            Messages.error(player, "Equipped skills are unavailable: storage is not connected.");
+            return true;
+        }
+        ActiveIdentity identity = equipService.activeIdentity(player).orElse(null);
+        if (identity == null) {
+            Messages.error(player, "You must be wearing an identity to manage skills.");
+            return true;
+        }
+        equipService.equipped(identity.identityUuid()).thenAccept(equipped ->
+                Schedulers.runForEntity(player, () ->
+                        OpenSkillGui.show(player, identity, equipped)));
+        return true;
+    }
+
+    /**
+     * Equips the held skill item into a slot.
+     *
+     * <p>Deliberately offers no inverse: an equipped skill is permanent, so an
+     * occupied slot is refused rather than replaced.</p>
+     *
+     * @param sender The command sender.
+     * @param args   The raw arguments.
+     * @return Always true.
+     */
+    private boolean handleEquip(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) {
+            Messages.error(sender, "Only a player can equip a skill.");
+            return true;
+        }
+        if (equipService == null) {
+            Messages.error(player, "Equipped skills are unavailable: storage is not connected.");
+            return true;
+        }
+        if (args.length < 2) {
+            Messages.error(player, "Usage: /skill equip <slot>");
+            return true;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[1].trim());
+        } catch (NumberFormatException e) {
+            Messages.error(player, "Slot must be a number.");
+            return true;
+        }
+
+        ItemStack held = player.getInventory().getItemInMainHand();
+        if (!service.codec().isSkillItem(held)) {
+            Messages.error(player, "Hold the skill item you want to equip.");
+            return true;
+        }
+
+        equipService.equip(player, slot, held).thenAccept(result ->
+                Schedulers.runForEntity(player, () -> {
+                    switch (result) {
+                        case EQUIPPED -> {
+                            held.setAmount(held.getAmount() - 1);
+                            Messages.info(player, "Skill equipped into slot " + slot
+                                    + ". Equipped skills are permanent.");
+                        }
+                        case SLOT_OCCUPIED -> Messages.error(player,
+                                "Slot " + slot + " already holds a skill, and equipped skills cannot be removed.");
+                        case INVALID_SLOT -> Messages.error(player,
+                                "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
+                        case NO_IDENTITY -> Messages.error(player,
+                                "You must be wearing an identity to equip a skill.");
+                        case UNREADABLE_ITEM -> Messages.error(player,
+                                "That item could not be stored.");
+                    }
+                }));
         return true;
     }
 }

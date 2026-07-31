@@ -2,8 +2,13 @@ package io.github.mcoriax.mcidentityskill.bukkit;
 
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
+import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityProfessionSource;
+import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageManager;
+import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
+import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillEquipListener;
+import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillGuiListener;
 import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillPlaceListener;
 import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillUseListener;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
@@ -64,6 +69,16 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     private MCIdentitySkillService service;
 
     /**
+     * Equipped-skill storage, wired at enable time; null when disabled.
+     */
+    private IMCIdentitySkillDB database;
+
+    /**
+     * The equip rules and slot reads, wired at enable time; null when disabled.
+     */
+    private SkillEquipService equipService;
+
+    /**
      * Supplies the platform specific scheduler installed during {@link #onEnable()}.
      * @return the scheduler implementation for this platform.
      */
@@ -111,7 +126,17 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         MythicSkillCaster caster = new MythicSkillCaster(getLogger());
         service = createService(professionSource.get(), caster);
 
-        getCommand("skill").setExecutor(new MCIdentitySkillCommand(service, caster));
+        // Equipped skills need the identity itself, not just its profession, so
+        // the storage layer binds to the core's session cache separately.
+        MCIdentityBridge.resolve(this, corePlugin).ifPresentOrElse(identitySource -> {
+            database = setupDatabase();
+            equipService = new SkillEquipService(
+                    identitySource, new MCIdentitySkillStorageProvider(database));
+            getServer().getPluginManager().registerEvents(new SkillGuiListener(), this);
+        }, () -> getLogger().severe(
+                "Could not bind to the MCIdentity session cache; equipped skills are unavailable."));
+
+        getCommand("skill").setExecutor(new MCIdentitySkillCommand(service, caster, equipService));
         getCommand("skill").setTabCompleter(new MCIdentitySkillTabCompleter());
 
         getServer().getPluginManager().registerEvents(new SkillEquipListener(service), this);
@@ -119,6 +144,42 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new SkillPlaceListener(service), this);
 
         getLogger().info("MCIdentitySkillPlugin has been enabled!");
+    }
+
+    /**
+     * Builds the storage backend named in the config and creates its schema.
+     *
+     * <p>Schema creation is fire-and-forget here: it completes exceptionally on
+     * failure, which is logged, and every read falls back to an empty result, so
+     * a database that is briefly unreachable degrades to "no skills equipped"
+     * rather than stopping the server from starting.</p>
+     *
+     * @return The configured backend.
+     */
+    private IMCIdentitySkillDB setupDatabase() {
+        String type = getConfig().getString("database.type", "sqlite");
+        MCIdentitySkillStorageManager.Settings settings = new MCIdentitySkillStorageManager.Settings(
+                new java.io.File(getDataFolder(),
+                        getConfig().getString("database.sqlite.file", "mcidentityskill.db")).getAbsolutePath(),
+                getConfig().getString("database.mysql.host", "localhost"),
+                getConfig().getInt("database.mysql.port", 3306),
+                getConfig().getString("database.mysql.database", "mcidentityskill"),
+                getConfig().getString("database.mysql.username", "root"),
+                getConfig().getString("database.mysql.password", ""));
+
+        IMCIdentitySkillDB created = MCIdentitySkillStorageManager.create(type, settings);
+        created.initializeSchema().exceptionally(error -> {
+            getLogger().severe("Could not create the skill schema: " + error.getMessage());
+            return null;
+        });
+        return created;
+    }
+
+    /**
+     * @return The equipped-skill service, or null when storage failed to wire.
+     */
+    public SkillEquipService getEquipService() {
+        return equipService;
     }
 
     /**
@@ -186,6 +247,11 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (database != null) {
+            database.shutdown();
+            database = null;
+        }
+        equipService = null;
         service = null;
         getLogger().info("MCIdentitySkillPlugin has been disabled!");
     }

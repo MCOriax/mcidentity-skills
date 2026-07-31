@@ -20,7 +20,8 @@ plugin's rules. Never carry instructions across from `mcoriax/mcidentity`.
 
 * A **Bukkit family plugin** (SpigotMC, PaperMC, Folia) shipping skill items.
 * **Storage-free.** Every skill item carries its own data in the `ItemStack`
-  Persistent Data Container (PDC). There is no database, no schema, no
+  Persistent Data Container (PDC), and the database records only which item an
+  identity has equipped in which slot. There is no skills registry table, no
   migration, and no abilities or skills table anywhere in this repository. If a
   change seems to need one, it is being designed wrong — see
   [`.agents/architecture/pdc_storage.md`](.agents/architecture/pdc_storage.md).

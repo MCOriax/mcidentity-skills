@@ -15,7 +15,7 @@ portable `.agents` instruction set used alongside it, indexed by
 [`.agents/INDEX.md`](.agents/INDEX.md).
 
 This repository is **MCIdentitySkill**, a standalone add-on to the core
-MCIdentity plugin. It has **no database**: every skill item carries its data in
+MCIdentity plugin. Every skill item carries its own data in
 the `ItemStack` Persistent Data Container, and MythicMobs owns every skill
 behaviour.
 
@@ -107,6 +107,7 @@ Each module supplies a concrete plugin entry extending the bukkit core, plus its
 | [`wiki/requirements.md`](wiki/requirements.md) | What the plugin must do, and what is out of scope. |
 | [`wiki/system.md`](wiki/system.md) | Module layout, the PDC storage architecture, and integration boundaries. |
 | [`wiki/pdc.md`](wiki/pdc.md) | Every persistent data key written onto a skill item. |
+| [`wiki/database.md`](wiki/database.md) | The equipped-skill table, why the item is stored whole, and why an equipped skill is permanent. |
 | [`wiki/professions.md`](wiki/professions.md) | How the profession restriction is matched and enforced. |
 | [`wiki/mythicmobs.md`](wiki/mythicmobs.md) | The MythicMobs boundary and failure behaviour. |
 | [`wiki/commands.md`](wiki/commands.md) | Command usage and permissions. |

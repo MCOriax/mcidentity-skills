@@ -34,5 +34,5 @@ repository. Never read, copy, or cross-reference the `.agents/` directory of
 `mcoriax/mcidentity`, `mcoriax/mcoriax.github.io`, or any other repository.
 
 There is no `.agents/database/` directory here, and one must never be created:
-this repository has no database. See
+this repository stores only equipped-slot assignments. See
 [`../architecture/pdc_storage.md`](../architecture/pdc_storage.md).
