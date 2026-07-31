@@ -165,7 +165,12 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
                 getConfig().getInt("database.mysql.port", 3306),
                 getConfig().getString("database.mysql.database", "mcidentityskill"),
                 getConfig().getString("database.mysql.username", "root"),
-                getConfig().getString("database.mysql.password", ""));
+                getConfig().getString("database.mysql.password", ""),
+                getConfig().getString("database.mongodb.uri", "mongodb://localhost:27017"),
+                getConfig().getString("database.mongodb.database", "mcidentityskill"),
+                getConfig().getString("central_server.url", ""),
+                getConfig().getString("central_server.token", ""),
+                getConfig().getInt("central_server.timeout_seconds", 10));
 
         IMCIdentitySkillDB created = MCIdentitySkillStorageManager.create(type, settings);
         created.initializeSchema().exceptionally(error -> {
