@@ -20,6 +20,38 @@ commands:
     usage: /skill <gui|info|equip|give|clear>
 
 permissions:
-  mcidentityskill.admin:
-    description: Allows creating and editing skill items (skill give, skill clear)
+  mcoriax.mcidentity.skill.*:
+    description: Grants every skill command, player and administrative alike
+    default: op
+    children:
+      mcoriax.mcidentity.skill.command.gui: true
+      mcoriax.mcidentity.skill.command.info: true
+      mcoriax.mcidentity.skill.command.equip: true
+      mcoriax.mcidentity.skill.admin: true
+
+  mcoriax.mcidentity.skill.admin:
+    description: Grants every administrative skill command
+    default: op
+    children:
+      mcoriax.mcidentity.skill.command.give: true
+      mcoriax.mcidentity.skill.command.clear: true
+
+  mcoriax.mcidentity.skill.command.gui:
+    description: Open the skill menu with /skill gui
+    default: true
+
+  mcoriax.mcidentity.skill.command.info:
+    description: Inspect the held skill item with /skill info
+    default: true
+
+  mcoriax.mcidentity.skill.command.equip:
+    description: Equip a held skill into a slot with /skill equip
+    default: true
+
+  mcoriax.mcidentity.skill.command.give:
+    description: Create a skill item with /skill give
+    default: op
+
+  mcoriax.mcidentity.skill.command.clear:
+    description: Strip skill data from an item with /skill clear
     default: op
