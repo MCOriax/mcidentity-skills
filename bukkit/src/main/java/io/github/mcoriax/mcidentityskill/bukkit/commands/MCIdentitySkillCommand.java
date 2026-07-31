@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands;
 
+import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
+
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.CreateSkillItem;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.DescribeSkillItem;
@@ -30,7 +32,7 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     /**
      * Permission required by the administrative subcommands.
      */
-    public static final String ADMIN_PERMISSION = "mcidentityskill.admin";
+    public static final String ADMIN_PERMISSION = Permissions.ADMIN;
 
     private final MCIdentitySkillService service;
     private final MythicSkillCaster caster;
@@ -61,11 +63,11 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
         }
 
         return switch (args[0].toLowerCase()) {
-            case "info" -> handleInfo(sender);
-            case "give" -> handleGive(sender, args);
-            case "clear" -> handleClear(sender);
-            case "gui" -> handleGui(sender);
-            case "equip" -> handleEquip(sender, args);
+            case "info" -> require(sender, Permissions.INFO) && handleInfo(sender);
+            case "give" -> require(sender, Permissions.GIVE) && handleGive(sender, args);
+            case "clear" -> require(sender, Permissions.CLEAR) && handleClear(sender);
+            case "gui" -> require(sender, Permissions.GUI) && handleGui(sender);
+            case "equip" -> require(sender, Permissions.EQUIP) && handleEquip(sender, args);
             default -> {
                 SendHelp.execute(sender);
                 yield true;
@@ -237,6 +239,24 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
                                 "That item could not be stored.");
                     }
                 }));
+        return true;
+    }
+
+    /**
+     * Checks a permission, telling the sender when they lack it.
+     *
+     * <p>Returns true on success so a dispatch arm can read
+     * {@code require(...) && handle(...)} and short-circuit cleanly.</p>
+     *
+     * @param sender The command sender.
+     * @param node   The permission node required.
+     * @return True when the sender holds the node.
+     */
+    private boolean require(CommandSender sender, String node) {
+        if (sender.hasPermission(node)) {
+            return true;
+        }
+        Messages.error(sender, "You do not have permission to do that.");
         return true;
     }
 }
