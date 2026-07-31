@@ -36,15 +36,44 @@ it into something that no longer decodes.
 
 ## Backends
 
-Selected with `database.type` in `config.yml`:
+Selected with `database.type` in `config.yml`, matching the set the core plugin
+and the other add-ons offer:
 
 - **SQLite** (default) — a zero-configuration local file.
 - **MySQL** / MariaDB
 - **PostgreSQL**
+- **MongoDB** — one document per identity.
+- **Central server** — the MCIdentity central REST server, so a whole network
+  shares one set of equipped skills.
 
-All three share every query through `AbstractSqlSkillDB` and differ only in
-schema DDL and upsert syntax. Schema creation is idempotent and runs on every
-start.
+The three SQL dialects share every query through `AbstractSqlSkillDB` and differ
+only in schema DDL and upsert syntax. Schema creation is idempotent and runs on
+every start.
+
+### MongoDB
+
+One document per identity, holding an `equipped_skills` sub-document of slot
+number to Base64 item. There is no second collection — a slot holds the item
+itself, so nothing else needs storing.
+
+Each slot is written as its own field rather than by replacing the sub-document,
+so a concurrent write to another slot cannot be lost.
+
+### Central server
+
+Every operation is a JSON call over one pooled HTTP client, carrying the bearer
+token from `central_server.token`. Redirects are never followed, so the token
+can only reach the configured host.
+
+| Call | Purpose |
+|---|---|
+| `GET /v1/identities/:uuid/skills` | Read the equipped slots. |
+| `PUT /v1/identities/:uuid/skills/:slot` | Equip or clear one slot. |
+| `GET /health` | Startup reachability check. |
+
+> **Not yet served.** These paths are what this client calls; the central server
+> does not implement them yet. Point `database.type` at `central` only once it
+> does.
 
 ## An equipped skill is permanent
 

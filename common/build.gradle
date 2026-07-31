@@ -1,7 +1,11 @@
 dependencies {
     compileOnly project(':api')
+    compileOnly 'com.google.code.gson:gson:2.14.0'
+    compileOnly 'org.mongodb:mongodb-driver-sync:5.9.1'
 
     testImplementation project(':api')
+    testImplementation 'com.google.code.gson:gson:2.14.0'
+    testImplementation 'org.mongodb:mongodb-driver-sync:5.9.1'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

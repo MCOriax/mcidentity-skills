@@ -19,6 +19,11 @@ commands:
     description: Inspect and create profession restricted skill items
     usage: /skill <gui|info|equip|give|clear>
 
+libraries:
+  - com.google.code.gson:gson:2.14.0
+  - org.postgresql:postgresql:42.7.13
+  - org.mongodb:mongodb-driver-sync:5.9.1
+
 permissions:
   mcoriax.mcidentity.skill.*:
     description: Grants every skill command, player and administrative alike
