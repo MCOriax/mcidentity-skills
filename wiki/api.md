@@ -1,7 +1,8 @@
 # Developer API
 
-Other plugins can compile against the published `api` and `common` modules to
-read skill items and reuse the profession restriction.
+Other plugins can compile against the published `mcidentity-skill-api` and
+`mcidentity-skill-common` modules to read skill items and reuse the profession
+restriction.
 
 ## Coordinates
 
@@ -14,8 +15,25 @@ The library modules are published to the GitHub Maven registry under the
 | `mcidentity-skill-common` | Pure Java logic: profession matching and the access policy. |
 | `mcidentity-skill-bukkit` | The Bukkit layer: PDC codec, listeners, commands, and the MythicMobs bridge. |
 
-Declare them `compileOnly` and add `MCIdentitySkill` to your `plugin.yml`
-`depend` or `softdepend` list; the server provides the classes at runtime.
+Declare them `compileOnly` and add `MCIdentitySkill` to your `plugin.yml` `depend` or
+`softdepend` list; the server provides the classes at runtime.
+
+```groovy
+// build.gradle
+dependencies {
+    // MCIdentitySkill — provided by the server at runtime, so compileOnly only.
+    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.0.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.0.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.0.0'
+}
+```
+
+> **Changed:** these artifactIds used to be the bare module names `api`,
+> `common`, and `bukkit`. Every plugin in the `io.github.mcoriax` group published
+> under those same coordinates, so nothing could depend on the core plugin and an
+> add-on at once. The artifactId now matches the jar file name — for example
+> `mcidentity-skill-api-0.0.0.jar` resolves as
+> `io.github.mcoriax:mcidentity-skill-api`.
 
 ## Contracts
 
