@@ -27,6 +27,7 @@ core plugin now focuses purely on identity, stats, and session management.
 | R7 | A denied action tells the player which profession the item requires. |
 | R8 | An item missing `profession` or `skill_code` is malformed and is always denied. |
 | R9 | The plugin runs on SpigotMC, PaperMC, and Folia from one universal jar. |
+| R10 | A player wearing the base `player` identity may never equip or use a skill item, whatever profession the item asks for, and has no skill menu. |
 
 ## Non-functional requirements
 

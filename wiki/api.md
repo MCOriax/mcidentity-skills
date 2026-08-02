@@ -22,9 +22,9 @@ Declare them `compileOnly` and add `MCIdentitySkill` to your `plugin.yml` `depen
 // build.gradle
 dependencies {
     // MCIdentitySkill — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.0.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.0.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.0.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.1.0'
 }
 ```
 
@@ -32,7 +32,7 @@ dependencies {
 > `common`, and `bukkit`. Every plugin in the `io.github.mcoriax` group published
 > under those same coordinates, so nothing could depend on the core plugin and an
 > add-on at once. The artifactId now matches the jar file name — for example
-> `mcidentity-skill-api-0.0.0.jar` resolves as
+> `mcidentity-skill-api-0.1.0.jar` resolves as
 > `io.github.mcoriax:mcidentity-skill-api`.
 
 ## Contracts
@@ -40,7 +40,7 @@ dependencies {
 | Type | Module | Purpose |
 |---|---|---|
 | `SkillData` | `api` | What a skill item stores. A record, validated on construction: an instance always has a skill code and a profession. |
-| `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. |
+| `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. `BASE_PROFESSION` is the denial for a player wearing the base `player` identity, which owns no skills at all. |
 | `SkillAccessResult` | `api` | The outcome plus the required and active professions, so you can write your own message. |
 | `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
 | `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |
