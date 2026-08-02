@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.util;
 
+import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentityskill.api.model.SkillAccessResult;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -70,6 +71,9 @@ public final class Messages {
                     "This skill belongs to the " + ChatColor.WHITE + sanitize(result.requiredProfession())
                             + ChatColor.RED + " profession, but you are playing as "
                             + ChatColor.WHITE + sanitize(result.activeProfession()) + ChatColor.RED + ".");
+            case BASE_PROFESSION -> error(sender,
+                    "Your base " + ChatColor.WHITE + ActiveIdentity.BASE_PROFESSION + ChatColor.RED
+                            + " identity has no skills. Wear an identity with a profession to use one.");
             default -> error(sender, "You cannot use this skill item.");
         }
     }

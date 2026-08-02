@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentityskill.common;
 
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.api.SkillAccessPolicy;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentityskill.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 
@@ -16,6 +17,10 @@ import java.util.UUID;
  * currently active MCIdentity identity matches the profession stored in the
  * item's persistent data container. Listeners and commands ask this policy and
  * apply the answer; none of them re-implement the comparison.</p>
+ *
+ * <p>The reserved base profession is the one profession that never matches. It
+ * owns no skills, so wearing it denies every skill item — including one stamped
+ * with the base profession itself.</p>
  *
  * <p>The policy fails closed. A malformed item, an unreadable identity, or any
  * other gap in what can be proven denies the action — a missing profession is
@@ -59,6 +64,14 @@ public final class DefaultSkillAccessPolicy implements SkillAccessPolicy {
         String normalizedActive = ProfessionMatcher.normalize(active.get());
         if (normalizedActive == null) {
             return SkillAccessResult.noActiveIdentity(required);
+        }
+
+        // The base profession owns no skills, so it is answered before the
+        // comparison rather than by it: an item stamped `player` would
+        // otherwise match and hand skills to the identity every player starts
+        // with.
+        if (ActiveIdentity.BASE_PROFESSION.equals(normalizedActive)) {
+            return SkillAccessResult.baseProfession(required);
         }
 
         if (!ProfessionMatcher.matches(required, normalizedActive)) {

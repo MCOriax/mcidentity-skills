@@ -23,6 +23,9 @@ import java.util.logging.Logger;
  * <p>The slot layout is identical to MCIdentityRune's menu. Unlike that menu,
  * a filled slot shows the equipped item itself, because the item is what the
  * slot stores.</p>
+ *
+ * <p>The menu belongs to a chosen profession: an identity playing the reserved
+ * base profession owns no skills, so it has no menu to open.</p>
  */
 public final class OpenSkillGui {
 
@@ -74,6 +77,13 @@ public final class OpenSkillGui {
     public static void show(Player player, ActiveIdentity identity, Map<Integer, String> equipped) {
         if (identity == null) {
             Messages.error(player, "You must be wearing an identity to manage skills.");
+            return;
+        }
+        // The last door into the menu: a base profession identity owns no
+        // skills, so the menu never opens for one however it was reached.
+        if (identity.isBaseProfession()) {
+            Messages.error(player, "Your base " + ActiveIdentity.BASE_PROFESSION
+                    + " identity has no skill menu. Wear an identity with a profession first.");
             return;
         }
         player.openInventory(build(equipped));

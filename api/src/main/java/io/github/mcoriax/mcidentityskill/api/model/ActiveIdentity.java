@@ -36,9 +36,10 @@ public record ActiveIdentity(java.util.UUID identityUuid, String professionCode)
     /**
      * Whether this is the built-in base profession.
      *
-     * <p>Informational for this plugin: unlike runes, the base profession is
-     * allowed to equip skills, so callers use this for messaging rather than
-     * for access control.</p>
+     * <p>Access control, not messaging. The base profession is the identity
+     * every player starts with and owns no skills at all: while it is worn a
+     * skill item cannot be equipped or used, and the skill menu does not open.
+     * Skills belong to a chosen profession, so a player picks one first.</p>
      *
      * @return True when the identity plays the reserved base profession.
      */
