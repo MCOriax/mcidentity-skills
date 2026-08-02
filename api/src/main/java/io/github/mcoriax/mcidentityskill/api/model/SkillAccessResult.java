@@ -86,4 +86,16 @@ public record SkillAccessResult(SkillAccess access, String requiredProfession, S
     public static SkillAccessResult professionMismatch(String requiredProfession, String activeProfession) {
         return new SkillAccessResult(SkillAccess.PROFESSION_MISMATCH, requiredProfession, activeProfession);
     }
+
+    /**
+     * Creates the result for a player wearing the reserved base profession,
+     * which owns no skills whatever the item asks for.
+     *
+     * @param requiredProfession The profession the item requires.
+     * @return The result.
+     */
+    public static SkillAccessResult baseProfession(String requiredProfession) {
+        return new SkillAccessResult(
+                SkillAccess.BASE_PROFESSION, requiredProfession, ActiveIdentity.BASE_PROFESSION);
+    }
 }

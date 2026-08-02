@@ -23,7 +23,7 @@ The full build, including the shaded universal jar, runs with:
 | Module | Coverage |
 |---|---|
 | `common` | Profession matching and the access policy — the plugin's core rule, in pure Java. |
-| `bukkit` | The PDC codec round trip and its handling of malformed item data. |
+| `bukkit` | The PDC codec round trip and its handling of malformed item data, the menu slot layout, the place refusal, and the equip rules — including the base `player` identity being refused before storage is touched. |
 | `platforms:*` | Structural contract of each entry point: a concrete public `JavaPlugin` with lifecycle hooks. |
 
 ## Why no server is booted

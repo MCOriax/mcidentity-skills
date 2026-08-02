@@ -29,6 +29,7 @@ Every one of these denies the action:
 | Item has no `skill_code` | Nothing to cast; not a usable skill item. |
 | Player has no active identity cached | Unknown profession cannot be matched. |
 | Active profession differs from the item's | The restriction itself. |
+| Active profession is the reserved `player` base profession | The base identity owns no skills; answered before the comparison, so an item stamped `player` cannot grant it one. |
 
 ## Where the rule lives
 

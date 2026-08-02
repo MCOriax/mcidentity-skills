@@ -86,8 +86,9 @@ public final class SkillEquipService {
      * Equips a skill item into an empty slot of the identity a player is wearing.
      *
      * <p>Refuses when the slot number is out of range, when the player wears no
-     * identity, or when the slot is <strong>already occupied</strong> — the last
-     * being the rule that makes an equipped skill permanent.</p>
+     * identity, when that identity plays the base profession, or when the slot
+     * is <strong>already occupied</strong> — the last being the rule that makes
+     * an equipped skill permanent.</p>
      *
      * @param player    The player performing the change.
      * @param slot      The skill slot number.
@@ -101,6 +102,11 @@ public final class SkillEquipService {
         ActiveIdentity identity = activeIdentity(player).orElse(null);
         if (identity == null) {
             return CompletableFuture.completedFuture(EquipResult.NO_IDENTITY);
+        }
+        // Checked here rather than at the command, so every future caller
+        // inherits it the way the permanence rule below is inherited.
+        if (identity.isBaseProfession()) {
+            return CompletableFuture.completedFuture(EquipResult.BASE_PROFESSION);
         }
         String payload;
         try {
@@ -147,6 +153,8 @@ public final class SkillEquipService {
         INVALID_SLOT,
         /** The player is not wearing an identity to equip against. */
         NO_IDENTITY,
+        /** The worn identity plays the base profession, which owns no skills. */
+        BASE_PROFESSION,
         /** The item could not be serialised for storage. */
         UNREADABLE_ITEM
     }

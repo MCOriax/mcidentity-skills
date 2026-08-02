@@ -37,7 +37,15 @@ public enum SkillAccess {
     /**
      * The player is playing a different profession than the item requires.
      */
-    PROFESSION_MISMATCH;
+    PROFESSION_MISMATCH,
+
+    /**
+     * The player's active identity plays the reserved base profession, which
+     * owns no skills at all. Denied ahead of the profession comparison, so an
+     * item stamped with the base profession cannot hand skills to the identity
+     * every player starts with.
+     */
+    BASE_PROFESSION;
 
     /**
      * Whether this outcome permits the action.

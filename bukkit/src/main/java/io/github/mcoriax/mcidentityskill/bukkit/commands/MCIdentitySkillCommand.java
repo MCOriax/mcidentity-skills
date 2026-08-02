@@ -178,6 +178,13 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
             Messages.error(player, "You must be wearing an identity to manage skills.");
             return true;
         }
+        // Answered before the storage read: the base profession has no skills
+        // to show, so there is nothing worth asking the database for.
+        if (identity.isBaseProfession()) {
+            Messages.error(player, "Your base " + ActiveIdentity.BASE_PROFESSION
+                    + " identity has no skill menu. Wear an identity with a profession first.");
+            return true;
+        }
         equipService.equipped(identity.identityUuid()).thenAccept(equipped ->
                 Schedulers.runForEntity(player, () ->
                         OpenSkillGui.show(player, identity, equipped)));
@@ -235,6 +242,9 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
                                 "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
                         case NO_IDENTITY -> Messages.error(player,
                                 "You must be wearing an identity to equip a skill.");
+                        case BASE_PROFESSION -> Messages.error(player,
+                                "Your base " + ActiveIdentity.BASE_PROFESSION
+                                        + " identity cannot equip skills. Wear an identity with a profession first.");
                         case UNREADABLE_ITEM -> Messages.error(player,
                                 "That item could not be stored.");
                     }

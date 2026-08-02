@@ -25,6 +25,26 @@ no list of alternates: a skill item belongs to exactly one profession.
 | `*` | `miner` | denied |
 | *(blank)* | `miner` | denied — malformed item |
 | `miner` | *(no active identity)* | denied |
+| `miner` | `player` | denied — see below |
+| `player` | `player` | denied — see below |
+
+## The base `player` identity owns no skills
+
+`player` is the reserved profession of the base identity every player starts
+with. It is the one profession that never matches:
+
+* A skill item cannot be equipped or used while the base identity is worn,
+  **whatever profession the item asks for**.
+* An item stamped with `player` does not change that. The base identity is
+  answered before the comparison, so no item can be built that grants it a
+  skill.
+* `/skill gui` refuses to open, and `/skill equip` refuses to write a slot.
+
+Skills belong to a chosen profession, so a player picks one first:
+
+```text
+[Skill] Your base player identity has no skills. Wear an identity with a profession to use one.
+```
 
 ## When the check runs
 
@@ -63,6 +83,7 @@ action:
 * The item's data is missing or unreadable.
 * The player has no active identity cached.
 * The active profession cannot be read from MCIdentity.
+* The active identity plays the base `player` profession.
 
 There is no permissive default and no way to switch the restriction off. A build
 where skill items work regardless of profession is not a supported

@@ -93,6 +93,41 @@ class DefaultSkillAccessPolicyTest {
     }
 
     @Test
+    @DisplayName("The base profession is denied every skill item it holds")
+    void testBaseProfessionDenies() {
+        DefaultSkillAccessPolicy policy = policyOf(Map.of(PLAYER, "player"));
+
+        SkillAccessResult result = policy.evaluate(PLAYER, SkillData.of("quarry_sense", "miner"));
+
+        assertFalse(result.isAllowed());
+        assertEquals(SkillAccess.BASE_PROFESSION, result.access());
+        assertEquals("miner", result.requiredProfession());
+        assertEquals("player", result.activeProfession());
+    }
+
+    @Test
+    @DisplayName("An item stamped with the base profession does not let the base profession through")
+    void testBaseProfessionItemStillDenied() {
+        DefaultSkillAccessPolicy policy = policyOf(Map.of(PLAYER, "player"));
+
+        SkillAccessResult result = policy.evaluate(PLAYER, SkillData.of("quarry_sense", "player"));
+
+        assertFalse(result.isAllowed());
+        assertEquals(SkillAccess.BASE_PROFESSION, result.access());
+    }
+
+    @Test
+    @DisplayName("The base profession is recognised whatever its casing and whitespace")
+    void testBaseProfessionRecognisedAfterNormalization() {
+        DefaultSkillAccessPolicy policy = policyOf(Map.of(PLAYER, "  PLAYER "));
+
+        SkillAccessResult result = policy.evaluate(PLAYER, SkillData.of("quarry_sense", "miner"));
+
+        assertFalse(result.isAllowed());
+        assertEquals(SkillAccess.BASE_PROFESSION, result.access());
+    }
+
+    @Test
     @DisplayName("An unparseable skill item is denied rather than allowed through")
     void testMalformedItemDenies() {
         DefaultSkillAccessPolicy policy = policyOf(Map.of(PLAYER, "miner"));
