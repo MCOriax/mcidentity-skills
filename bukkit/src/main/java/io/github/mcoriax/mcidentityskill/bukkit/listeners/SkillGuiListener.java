@@ -115,6 +115,9 @@ public final class SkillGuiListener implements Listener {
                         }
                         case SLOT_OCCUPIED -> Messages.error(player, "Slot " + skillSlot
                                 + " already holds a skill, and equipped skills cannot be removed.");
+                        case DUPLICATE_SKILL -> Messages.error(player,
+                                "You already have that skill equipped. A skill can only be"
+                                        + " held in one slot.");
                         case INVALID_SLOT -> Messages.error(player,
                                 "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
                         case NO_IDENTITY -> Messages.error(player,

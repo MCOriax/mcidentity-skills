@@ -131,7 +131,7 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         MCIdentityBridge.resolve(this, corePlugin).ifPresentOrElse(identitySource -> {
             database = setupDatabase();
             equipService = new SkillEquipService(
-                    identitySource, new MCIdentitySkillStorageProvider(database));
+                    identitySource, new MCIdentitySkillStorageProvider(database), service.codec());
             // The menu is also the equip surface, so the listener needs the
             // equip rules; without storage there is nothing for it to write to.
             getServer().getPluginManager().registerEvents(

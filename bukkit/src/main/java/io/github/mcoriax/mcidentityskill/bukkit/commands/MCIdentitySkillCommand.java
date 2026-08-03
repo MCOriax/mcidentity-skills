@@ -250,6 +250,9 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
                         }
                         case SLOT_OCCUPIED -> Messages.error(player,
                                 "Slot " + slot + " already holds a skill, and equipped skills cannot be removed.");
+                        case DUPLICATE_SKILL -> Messages.error(player,
+                                "That skill is already equipped in another slot. A skill can only be"
+                                        + " held in one slot.");
                         case INVALID_SLOT -> Messages.error(player,
                                 "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
                         case NO_IDENTITY -> Messages.error(player,
