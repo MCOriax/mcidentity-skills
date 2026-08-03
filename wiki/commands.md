@@ -13,7 +13,8 @@ A player has one command and no arguments to remember:
 It opens the skill menu of the identity you are wearing. Equipping happens
 inside that menu, so nothing else is needed: hold a skill item and click an
 empty slot to equip it there. An equipped skill is permanent, so a slot that
-already holds one refuses the click and says so.
+already holds one refuses the click and says so. A skill you already have
+equipped somewhere else is refused too: a skill is held in one slot or none.
 
 Every other subcommand is administrative and reaches operators only.
 
