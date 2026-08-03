@@ -29,6 +29,7 @@ core plugin now focuses purely on identity, stats, and session management.
 | R9 | The plugin runs on SpigotMC, PaperMC, and Folia from one universal jar. |
 | R10 | A player wearing the base `player` identity may never equip or use a skill item, whatever profession the item asks for, and has no skill menu. |
 | R11 | A player's whole command surface is a bare `/skill`, which opens the menu they equip in. Every subcommand is administrative. |
+| R12 | An identity may hold a given `skill_code` in at most one slot. Equipping a skill it already holds is refused. |
 
 ## Non-functional requirements
 

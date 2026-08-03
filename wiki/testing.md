@@ -23,7 +23,7 @@ The full build, including the shaded universal jar, runs with:
 | Module | Coverage |
 |---|---|
 | `common` | Profession matching and the access policy — the plugin's core rule, in pure Java. |
-| `bukkit` | The PDC codec round trip and its handling of malformed item data, the menu slot layout, the place refusal, and the equip rules — including the base `player` identity being refused before storage is touched. |
+| `bukkit` | The PDC codec round trip and its handling of malformed item data, the menu slot layout, the place refusal, and the equip rules — including the base `player` identity being refused before storage is touched, an item carrying no skill code being refused, and one skill code matching across spellings. |
 | `platforms:spigotmc` | The plugin entry point contract, and the permission defaults every platform's `plugin.yml` declares — one player facing node, every subcommand an operator's. |
 | `platforms:*` | Structural contract of each entry point: a concrete public `JavaPlugin` with lifecycle hooks. |
 

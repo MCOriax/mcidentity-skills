@@ -107,6 +107,24 @@ A player may fill an empty slot. A player may never empty a filled one.
 An administrator can clear a slot to correct a bad row. That is the only way a
 slot is ever emptied, and it is deliberately not reachable by a player.
 
+## A skill is held once
+
+An identity may hold a given `skill_code` in at most one slot. Equipping a skill
+it already holds is refused, so the slots are a set of distinct skills rather
+than somewhere to stack one skill for extra effect.
+
+The check reads the code out of each filled slot's item, because the item is
+where a skill's code lives — no column records it, and adding one would put the
+row and the item in a position to disagree.
+
+Two things count as "already held" even though neither is a plain match:
+
+- **A differently spelled code.** Codes are compared trimmed and lower-cased, so
+  `Quarry_Sense` and `quarry_sense` are one skill, not two.
+- **A slot whose item cannot be decoded.** Its code is unknowable, so the equip
+  is refused rather than allowed on an unchecked assumption. This is the same
+  fail-closed rule the profession restriction follows.
+
 ## Failure behaviour
 
 Reads fall back to "nothing equipped" and writes complete after logging, so a
