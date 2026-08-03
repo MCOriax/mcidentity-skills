@@ -46,6 +46,14 @@ dependencies {
 
 test {
     useJUnitPlatform()
+
+    // PluginDescriptorTest asserts the permission defaults of every platform
+    // descriptor, not just this module's. Declaring them as inputs is what makes
+    // that honest: without it Gradle sees no change when a sibling descriptor is
+    // edited, calls this task up to date, and the assertion never runs.
+    inputs.files(fileTree(rootDir) { include 'platforms/*/src/main/resources/plugin.yml' })
+            .withPropertyName('platformDescriptors')
+            .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 jar {
