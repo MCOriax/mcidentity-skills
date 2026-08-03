@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit.tabcompleter;
 
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
+import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -12,16 +13,24 @@ import java.util.Locale;
 
 /**
  * Tab completion for {@code /skill}.
+ *
+ * <p>Every subcommand is administrative, so a player is offered nothing: the
+ * bare command is their whole surface, and completing names they would only be
+ * refused would advertise a surface that is not theirs.</p>
  */
 public final class MCIdentitySkillTabCompleter implements TabCompleter {
 
     /**
-     * The subcommands offered at the first argument.
+     * The administrative subcommands offered at the first argument.
      */
-    private static final List<String> SUBCOMMANDS = List.of("gui", "info", "equip", "give", "clear");
+    private static final List<String> SUBCOMMANDS = List.of("info", "equip", "give", "clear");
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (!sender.hasPermission(Permissions.ADMIN)) {
+            return List.of();
+        }
+
         if (args.length == 1) {
             return matching(SUBCOMMANDS, args[0]);
         }

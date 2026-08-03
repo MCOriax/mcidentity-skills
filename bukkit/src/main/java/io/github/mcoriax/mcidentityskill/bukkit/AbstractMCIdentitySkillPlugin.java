@@ -132,7 +132,10 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
             database = setupDatabase();
             equipService = new SkillEquipService(
                     identitySource, new MCIdentitySkillStorageProvider(database));
-            getServer().getPluginManager().registerEvents(new SkillGuiListener(), this);
+            // The menu is also the equip surface, so the listener needs the
+            // equip rules; without storage there is nothing for it to write to.
+            getServer().getPluginManager().registerEvents(
+                    new SkillGuiListener(equipService, service.codec()), this);
         }, () -> getLogger().severe(
                 "Could not bind to the MCIdentity session cache; equipped skills are unavailable."));
 
