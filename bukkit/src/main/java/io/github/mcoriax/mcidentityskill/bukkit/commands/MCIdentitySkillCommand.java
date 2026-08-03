@@ -24,6 +24,11 @@ import java.util.Objects;
 /**
  * Executor for {@code /skill}.
  *
+ * <p>A bare {@code /skill} opens the menu, and that is the entire player-facing
+ * surface: a player's only job is to equip a skill item, which the menu does.
+ * Every subcommand below it is administrative and defaults to operators only,
+ * so a player has one command to learn and no arguments to remember.</p>
+ *
  * <p>Each subcommand delegates to a single-purpose helper in
  * {@code commands/utils}, so this class only resolves arguments and permissions.</p>
  */
@@ -57,16 +62,16 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // The bare command is the player's whole surface, so it opens the menu
+        // rather than printing a list of subcommands they cannot run.
         if (args.length == 0) {
-            SendHelp.execute(sender);
-            return true;
+            return require(sender, Permissions.GUI) && handleGui(sender);
         }
 
         return switch (args[0].toLowerCase()) {
             case "info" -> require(sender, Permissions.INFO) && handleInfo(sender);
             case "give" -> require(sender, Permissions.GIVE) && handleGive(sender, args);
             case "clear" -> require(sender, Permissions.CLEAR) && handleClear(sender);
-            case "gui" -> require(sender, Permissions.GUI) && handleGui(sender);
             case "equip" -> require(sender, Permissions.EQUIP) && handleEquip(sender, args);
             default -> {
                 SendHelp.execute(sender);
@@ -161,6 +166,9 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     /**
      * Opens the skill menu for the identity the sender is wearing.
      *
+     * <p>Reached by a bare {@code /skill}. This is the only thing a player needs
+     * the command for; equipping is a click inside the menu it opens.</p>
+     *
      * @param sender The command sender.
      * @return Always true.
      */
@@ -193,6 +201,10 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
 
     /**
      * Equips the held skill item into a slot.
+     *
+     * <p>Administrative, and kept only for the cases a click cannot cover:
+     * scripting a slot from the console-facing tooling, or filling a slot for a
+     * player who is troubleshooting one. Players equip in the menu instead.</p>
      *
      * <p>Deliberately offers no inverse: an equipped skill is permanent, so an
      * occupied slot is refused rather than replaced.</p>

@@ -16,8 +16,8 @@ depend:
 
 commands:
   skill:
-    description: Inspect and create profession restricted skill items
-    usage: /skill <gui|info|equip|give|clear>
+    description: Open the skill menu, and administer profession restricted skill items
+    usage: "/skill (admin: /skill <info|equip|give|clear>)"
 
 libraries:
   - com.google.code.gson:gson:2.14.0
@@ -30,28 +30,28 @@ permissions:
     default: op
     children:
       mcoriax.mcidentity.skill.command.gui: true
-      mcoriax.mcidentity.skill.command.info: true
-      mcoriax.mcidentity.skill.command.equip: true
       mcoriax.mcidentity.skill.admin: true
 
   mcoriax.mcidentity.skill.admin:
     description: Grants every administrative skill command
     default: op
     children:
+      mcoriax.mcidentity.skill.command.info: true
+      mcoriax.mcidentity.skill.command.equip: true
       mcoriax.mcidentity.skill.command.give: true
       mcoriax.mcidentity.skill.command.clear: true
 
   mcoriax.mcidentity.skill.command.gui:
-    description: Open the skill menu with /skill gui
+    description: Open the skill menu with /skill. The only player facing node
     default: true
 
   mcoriax.mcidentity.skill.command.info:
     description: Inspect the held skill item with /skill info
-    default: true
+    default: op
 
   mcoriax.mcidentity.skill.command.equip:
     description: Equip a held skill into a slot with /skill equip
-    default: true
+    default: op
 
   mcoriax.mcidentity.skill.command.give:
     description: Create a skill item with /skill give
