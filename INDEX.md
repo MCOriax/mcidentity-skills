@@ -77,15 +77,18 @@ Shared Bukkit platform core reused by every platform entry point.
 | `bukkit/pdc` | `SkillItemKeys` (every namespaced key, declared once) and `SkillItemCodec`, which reads and writes skill data on an `ItemStack`. This is the whole storage layer. |
 | `bukkit/identity` | `MCIdentityProfessionSource`, binding the pure `ProfessionSource` contract to the live MCIdentity plugin. |
 | `bukkit/mythic` | `MythicSkillCaster`, the single point where this plugin talks to MythicMobs. |
-| `bukkit/listeners` | `SkillEquipListener` and `SkillUseListener`, which apply the restriction on equip and on use, and `SkillPlaceListener`, which refuses to let a skill item be placed as a block. |
-| `bukkit/commands`, `bukkit/commands/utils` | The `/skill` command executor and its per subcommand helpers. |
-| `bukkit/tabcompleter` | Tab completion for `/skill`. |
+| `bukkit/listeners` | `SkillEquipListener` and `SkillUseListener`, which apply the restriction on equip and on use, `SkillPlaceListener`, which refuses to let a skill item be placed as a block, and `SkillGuiListener`, which cancels every menu click and is where a player equips. |
+| `bukkit/gui` | `SkillGuiLayout` (the slot map, written down once) and `OpenSkillGui`, which renders the menu. The menu is the player's whole surface. |
+| `bukkit/permission` | `Permissions`, every node declared once. Exactly one node is player facing; the rest are administrative. |
+| `bukkit/commands`, `bukkit/commands/utils` | The `/skill` command executor and its per subcommand helpers. A bare `/skill` opens the menu; every subcommand is administrative. |
+| `bukkit/tabcompleter` | Tab completion for `/skill`, offered to administrators only. |
 | `bukkit/event` | Custom Bukkit events (`MCIdentitySkill*Event`) fired for third party plugins. |
 | `bukkit/scheduler` | The `PlatformScheduler` abstraction, `Schedulers` registry, and the Bukkit implementation. |
 | `bukkit/util` | `Messages` (player facing text and item value sanitising) and `SkillCooldowns` (the in-memory re-use guard). |
 
 Tests live under `bukkit/src/test/java` and cover the codec round trip and its
-handling of malformed and crafted item data.
+handling of malformed and crafted item data, the menu slot layout, the place
+refusal, and the equip rules.
 
 ### Platform entry points — [`platforms/`](platforms/)
 
@@ -94,7 +97,7 @@ Each module supplies a concrete plugin entry extending the bukkit core, plus its
 
 | Module | Path | Purpose |
 |---|---|---|
-| `platforms:spigotmc` | [`platforms/spigotmc/`](platforms/spigotmc/) | SpigotMC entry point (`spigotmc` package) and resources. |
+| `platforms:spigotmc` | [`platforms/spigotmc/`](platforms/spigotmc/) | SpigotMC entry point (`spigotmc` package) and resources. Its tests also assert the permission defaults of every platform's `plugin.yml`. |
 | `platforms:papermc` | [`platforms/papermc/`](platforms/papermc/) | PaperMC entry point (`papermc` package) and resources. |
 | `platforms:foliamc` | [`platforms/foliamc/`](platforms/foliamc/) | Folia entry point (`foliamc` package), its regionized scheduler under `foliamc/scheduler`, and resources. |
 | `platforms:engine` | [`platforms/engine/`](platforms/engine/) | Universal entry point (`engine` package). `MCIdentitySkillEnginePlugin` detects the running server at enable time and installs the matching scheduler, so a single shaded jar supports SpigotMC, PaperMC, and Folia. Bundles the other three platform modules and carries only its own `plugin.yml`. |

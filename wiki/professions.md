@@ -38,7 +38,7 @@ with. It is the one profession that never matches:
 * An item stamped with `player` does not change that. The base identity is
   answered before the comparison, so no item can be built that grants it a
   skill.
-* `/skill gui` refuses to open, and `/skill equip` refuses to write a slot.
+* `/skill` refuses to open the menu, and equipping refuses to write a slot.
 
 Skills belong to a chosen profession, so a player picks one first:
 
