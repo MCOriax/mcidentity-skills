@@ -22,7 +22,7 @@ inventories. Treat it as a compatibility-sensitive change.
    breaks integrators.
 6. **Test** the round trip, the absent-key fallback, and a malformed value.
 7. **Document** it in `wiki/pdc.md` and
-   [`../knowledge/skill_item_pdc.md`](../knowledge/skill_item_pdc.md), then bump
+   [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md), then bump
    the version and tag the pull request as a PDC layout change.
 
 ## Never

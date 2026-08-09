@@ -34,4 +34,4 @@ plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
   and never interpolate a PDC value into a command string.
 * Add a new field only by extending the shared key holder and this table
   together, following
-  [`../skills/add_pdc_field.md`](../skills/add_pdc_field.md).
+  [`../skills/add-pdc-field.md`](../skills/add-pdc-field.md).

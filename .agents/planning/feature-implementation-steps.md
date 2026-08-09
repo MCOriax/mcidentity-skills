@@ -12,7 +12,7 @@ Work bottom-up so each layer is testable before the next depends on it.
 2. **Logic (`common`).** Implement the decision in pure Java and unit test it.
    Profession matching and access decisions always land here.
 3. **PDC (`bukkit`).** Extend the key holder and the codec if the feature adds a
-   field, keeping [`../knowledge/skill_item_pdc.md`](../knowledge/skill_item_pdc.md)
+   field, keeping [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md)
    in step.
 4. **Platform wiring (`bukkit`).** Listeners, commands, events, and the
    MythicMobs bridge. Schedule item writes through `PlatformScheduler`.
@@ -24,6 +24,6 @@ Work bottom-up so each layer is testable before the next depends on it.
 ## Before starting
 
 * Confirm the feature does not require storage. If it seems to, re-read
-  [`../architecture/pdc_storage.md`](../architecture/pdc_storage.md) — the answer
+  [`../architecture/pdc-storage.md`](../architecture/pdc-storage.md) — the answer
   is a PDC field or a config setting, not a table.
 * Confirm the behaviour belongs here and not in a MythicMobs skill definition.

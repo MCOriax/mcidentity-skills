@@ -1,6 +1,6 @@
 # Equipped Skill Storage
 
-[← Back to README](../README.md)
+[← Back to README](../../README.md)
 
 A skill item carries its own definition in its persistent data container: the
 skill code, the profession allowed to use it, the cooldown, and the texture.

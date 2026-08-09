@@ -12,7 +12,7 @@ other plugins can compile against this add-on's contracts.
 
 * Authenticate with `GITHUB_ACTOR` (username) and `GITHUB_TOKEN` (password) read
   from the environment. Never hardcode credentials. See
-  [`../security/secret_management.md`](../security/secret_management.md).
+  [`../security/secret-management.md`](../security/secret-management.md).
 
 ## Procedure
 
@@ -26,6 +26,6 @@ other plugins can compile against this add-on's contracts.
 ## Notes
 
 * Only publish the library modules — the shaded engine jar is exported
-  separately, see [`engine_jar_export.md`](engine_jar_export.md).
+  separately, see [`engine-jar-export.md`](engine-jar-export.md).
 * Platform APIs and MythicMobs are `compileOnly` and must not be bundled into
   published jars.
