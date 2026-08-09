@@ -27,6 +27,6 @@ owns only who may cast what.
 * An unknown or misspelled skill ID is a **runtime** condition and must degrade
   safely: log it, tell the player the skill could not be cast, and never let the
   exception escape onto the game thread. See
-  [`../ethics/safe_degradation.md`](../ethics/safe_degradation.md).
+  [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md).
 * Access MythicMobs through the single bridge class in `bukkit`. No listener or
   command should import a MythicMobs type directly.

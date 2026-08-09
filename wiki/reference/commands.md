@@ -57,7 +57,7 @@ No permission opens the skill menu for the base identity. While the reserved
   identity cannot hold a skill in a slot.
 
 Wear an identity with a profession first. See
-[professions.md](professions.md).
+[professions.md](../information/profession-restriction.md).
 
 ## `/skill equip`
 

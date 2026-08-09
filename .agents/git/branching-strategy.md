@@ -10,6 +10,10 @@ description: Branch-off-master strategy, naming rules, and change tagging for th
 * Branch every feature off the repository's default branch (`master`). Never
   commit directly to `master` or `main`.
 * One task per branch, one pull request per branch, merged separately.
+* Keep branches short-lived and rebased on the default branch.
+* For multi-task work, branches **stack in dependency order** — task 1 branches
+  off the default branch, task `k` branches off task `k-1`. See
+  [`../planning/task-workflow.md`](../planning/task-workflow.md).
 
 ## Naming
 

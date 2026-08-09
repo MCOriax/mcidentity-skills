@@ -31,4 +31,4 @@ skills table. The item is the record.
   registry of skill items.
 * Write PDC keys through the shared key holder so every key is namespaced to
   this plugin and spelled once. See
-  [`../knowledge/skill_item_pdc.md`](../knowledge/skill_item_pdc.md).
+  [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md).

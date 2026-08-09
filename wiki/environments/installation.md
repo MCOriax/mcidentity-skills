@@ -41,4 +41,4 @@ copied into the root `build/` directory.
 
 To copy the built jar straight into a test server, set `ENGINE_PLUGIN_JAR_PATH`
 to that server's `plugins/` folder before building — see
-[`environment.md`](environment.md).
+[`environment.md`](env.md).
