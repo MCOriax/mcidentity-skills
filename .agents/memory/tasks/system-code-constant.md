@@ -58,3 +58,34 @@ only page documenting it — stays correct and was not touched. `./gradlew build
 31 tasks, every module compiled and every test green.
 
 Opened issue #14 recording the finding and the verification before the fix landed.
+
+### Task 3 — chore/duplicated-instruction
+
+Deleted the eleven instruction files this repository duplicated from the shared set —
+`prompts/branch-and-commit.md`, `planning/task-workflow.md`, all three of `git/`, both
+`rules/directories.md` and `rules/versioning.md`, and all four of `creators/`. Every one
+matched a shared file by frontmatter `name` with a differing body, so each was a stale
+copy taking local precedence over a shared file it could never receive fixes from. No
+override table existed to declare any of them, and none was added: this repository now
+declares zero overrides. `.agents/git/` and `.agents/creators/` are gone entirely.
+
+Re-pointed every reference that survived the deletion:
+
+* `AGENTS.md` — added the connector bootstrap block verbatim, replaced the five-row
+  standing-conventions table with the full trigger table from
+  `{shared}/rules/auto-activation.md` mirrored row for row, appended eleven rows for
+  this repository's own instructions below it, and added "resolve the shared set" as
+  step 2 of the reading order.
+* `.agents/INDEX.md` — dropped the Git and Creators sections and the four rows whose
+  files went, and said where those conventions are read from now.
+* `.agents/rules/repository.md` and `wiki/logs/INDEX.md` — re-pointed at `{shared}`.
+
+A link sweep over every markdown file in the repository resolves every relative link;
+nothing dangles.
+
+Two rows of the mirrored table diverge deliberately. The shared table points "project
+facts" at `{repo}/.agents/wiki/context/repository-map.md` and routing at
+`{repo}/.agents/index/root-index.md`; this repository predates both and keeps its
+routing in `INDEX.md` files, so those rows point at `.agents/rules/repository.md`, which
+is where those facts actually live here. Migrating to the `.agents/index/**` and
+`.agents/wiki/**` layout is the `agents-setup` procedure's job, not this task's.
