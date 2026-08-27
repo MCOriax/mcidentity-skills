@@ -17,4 +17,5 @@ the shared `{shared}/rules/versioning.md`, resolved over the
 
 | Version | Summary | Files |
 |---|---|---|
+| [`0/3/1`](0/3/1/CHANGELOG.md) | SonarQube `system_code` constant, and the shared instruction set moved behind the connector. | `CHANGELOG.md` |
 | [`0/3/0`](0/3/0/CHANGELOG.md) | Agent instruction and documentation architecture added to the repository. | `CHANGELOG.md` |
