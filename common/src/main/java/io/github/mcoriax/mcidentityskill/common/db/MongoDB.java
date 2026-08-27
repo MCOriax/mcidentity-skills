@@ -61,6 +61,13 @@ public class MongoDB implements IMCIdentitySkillDB {
     private static final String SLOTS_FIELD = "equipped_skills";
 
     /**
+     * The registry field carrying a skill's system code. The unique index, the
+     * upsert filter, and the read all resolve the same field through it, so a
+     * rename cannot reach one site and miss another.
+     */
+    private static final String SYSTEM_CODE_FIELD = "system_code";
+
+    /**
      * Logger for driver and command failures.
      */
     private static final Logger LOGGER = Logger.getLogger(MongoDB.class.getName());
@@ -126,7 +133,7 @@ public class MongoDB implements IMCIdentitySkillDB {
         // unreachable server surfaces at startup rather than on the first click.
         return CompletableFuture.runAsync(
                 () -> database.getCollection(SKILLS).createIndex(
-                        new Document("system_code", 1), new IndexOptions().unique(true)),
+                        new Document(SYSTEM_CODE_FIELD, 1), new IndexOptions().unique(true)),
                 executor);
     }
 
@@ -134,9 +141,9 @@ public class MongoDB implements IMCIdentitySkillDB {
     @Override
     public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
         return runAsync(() -> database.getCollection(SKILLS).updateOne(
-                Filters.eq("system_code", systemCode),
+                Filters.eq(SYSTEM_CODE_FIELD, systemCode),
                 Updates.combine(
-                        Updates.setOnInsert("system_code", systemCode),
+                        Updates.setOnInsert(SYSTEM_CODE_FIELD, systemCode),
                         Updates.set("display_name", displayName),
                         Updates.set("item", item)),
                 new UpdateOptions().upsert(true)));
@@ -148,7 +155,7 @@ public class MongoDB implements IMCIdentitySkillDB {
         return supplyAsync(Collections.emptyList(), () -> {
             List<SkillType> skills = new ArrayList<>();
             for (Document doc : database.getCollection(SKILLS).find()) {
-                String code = doc.getString("system_code");
+                String code = doc.getString(SYSTEM_CODE_FIELD);
                 String name = doc.getString("display_name");
                 String item = doc.getString("item");
                 skills.add(new SkillType() {

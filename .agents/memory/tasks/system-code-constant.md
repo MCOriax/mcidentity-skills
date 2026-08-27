@@ -44,3 +44,17 @@ Branches stack in dependency order: task 1 off `master`, task `k` off task `k-1`
 Created this record with the confirmed plan above, and registered it under a new
 **Memory** section in `.agents/INDEX.md`. `.agents/memory/` did not exist before this
 task. Nothing else was touched; the work itself starts at task 2.
+
+### Task 2 — refactor/system-code-constant
+
+Added `SYSTEM_CODE_FIELD` beside the existing `SKILLS`, `EQUIPPED`, and `SLOTS_FIELD`
+constants in `MongoDB.java`, and routed all four call sites through it: the unique index
+in `initializeSchema()`, the upsert filter and the `setOnInsert` branch in
+`createSkill(...)`, and the read in `getSkills()`. One `"system_code"` literal is left,
+the constant's own initialiser.
+
+The stored field name is unchanged, so `wiki/reference/equipped-skill-storage.md` — the
+only page documenting it — stays correct and was not touched. `./gradlew build` passes:
+31 tasks, every module compiled and every test green.
+
+Opened issue #14 recording the finding and the verification before the fix landed.
