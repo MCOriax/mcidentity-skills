@@ -10,7 +10,8 @@ description: Index of wiki/logs/ — every released version of the MCIdentitySki
 
 Versions are listed **newest first**, one row per version directory. Creating a
 new version directory requires user approval — see
-[`../../.agents/rules/versioning.md`](../../.agents/rules/versioning.md).
+the shared `{shared}/rules/versioning.md`, resolved over the
+`lxagents-agents-base` connector.
 
 ## Versions
 

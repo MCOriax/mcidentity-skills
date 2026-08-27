@@ -15,11 +15,12 @@ migration.
 ## Reading order (mandatory)
 
 1. Read `AGENTS.md`.
-2. Read the root [`INDEX.md`](INDEX.md) — and nothing else at this stage.
-3. From its routing table, pick the ONE index whose scope matches the task, and
+2. Resolve the shared instruction set — see **Shared Instruction Set** below.
+3. Read the root [`INDEX.md`](INDEX.md) — and nothing else at this stage.
+4. From its routing table, pick the ONE index whose scope matches the task, and
    read that index.
-4. If that index delegates to a child index, follow the one branch that matches.
-5. Only then open the specific file(s) you need.
+5. If that index delegates to a child index, follow the one branch that matches.
+6. Only then open the specific file(s) you need.
 
 ## Routing protocol (context discipline)
 
@@ -47,10 +48,9 @@ reading ahead.
 ## Placement
 
 * New instructions go to `.agents/{folder}/{file}.md` per
-  [`.agents/rules/directories.md`](.agents/rules/directories.md).
+  `{shared}/rules/directories.md`.
 * New documentation goes to `wiki/{folder}/{file}.md`.
-* New or updated indexes follow
-  [`.agents/creators/index-creator.md`](.agents/creators/index-creator.md).
+* New or updated indexes follow `{shared}/creators/index-creator.md`.
 
 ## Discovery Protocol
 
@@ -66,21 +66,79 @@ Collect the findings, and when the task is done present them to the user:
 Then let the user select which findings to apply. Create only the selected ones.
 Never batch-apply, never apply silently.
 
+## Shared Instruction Set
+
+The conventions this repository follows — branching, commits, pull requests, task
+workflow, the creators — live in the shared instruction set served by the
+**`lxagents-agents-base`** MCP server. This repository carries only what is its
+own. **Resolve the shared set before doing any work:**
+
+1. If the `lxagents-agents-base` connector is available in this session, that is
+   the shared set. Refer to it as `{shared}`; its files are addressed as
+   `agents://{folder}/{file}.md`.
+2. Read `agents://manifest.json` once. It lists every shared file with its `name`,
+   path and description — one read instead of twenty, and it is what the routing
+   tables below are checked against.
+3. Read `agents://index/root-index.md` and route from there. Do not bulk-read the
+   set.
+4. If the connector is not available, say so plainly and continue with this
+   repository's local instruction set only. **Do not reconstruct the missing rules
+   from memory, and do not clone or copy them into this repository.**
+
+Never commit shared content into this repository. A file that can be read from
+`agents://` must not exist here as a copy — see
+`{shared}/rules/duplicate-instruction-audit.md`.
+
+**Local overrides shared.** A file in `.agents/` whose `name` matches a shared
+file's `name` replaces that shared file entirely for this repository. This
+repository currently declares **no overrides**; its local instructions are listed
+in [`.agents/INDEX.md`](.agents/INDEX.md).
+
 ## Standing conventions
 
-Always active. The user never has to restate them.
+Always active. The user never has to restate them; this table mirrors
+`{shared}/rules/auto-activation.md`.
 
-| Convention | Authority |
+| When you are about to… | Load and obey |
 |---|---|
-| Task intake, decomposition, branch order, merge order | [`.agents/planning/task-workflow.md`](.agents/planning/task-workflow.md) |
-| Branch naming | [`.agents/git/branching-strategy.md`](.agents/git/branching-strategy.md) |
-| Commit messages | [`.agents/git/commit-conventions.md`](.agents/git/commit-conventions.md) |
-| Pull request title and body | [`.agents/git/pull-request-template.md`](.agents/git/pull-request-template.md) |
-| The standing prompt tying them together | [`.agents/prompts/branch-and-commit.md`](.agents/prompts/branch-and-commit.md) |
+| Take in any new request of more than one step | `{shared}/planning/task-workflow.md` |
+| Create a branch | `{shared}/git/branching-strategy.md` |
+| Write a commit message | `{shared}/git/commit-conventions.md` |
+| Open or update a pull request | `{shared}/git/pull-request-template.md` |
+| Write **any** commit, tag, PR, comment, or file that will be committed or posted | `{shared}/rules/no-session-links.md` |
+| Wonder whether something is local or shared, or need to override a shared rule | `{shared}/rules/shared-instructions.md` |
+| Decide where a new file goes | `{shared}/rules/directories.md` |
+| Resolve, connect, or fail to reach the shared set | `{shared}/rules/mcp-connector.md` |
+| Add, move, rename, or delete any file in a set or in `wiki/` | `{shared}/creators/index-creator.md` |
+| Write a rule or instruction | `{shared}/creators/instruction-creator.md` |
+| Write documentation, an SOP, or a domain guideline | `{shared}/creators/information-creator.md` |
+| Change code or structure that a document describes | `{shared}/rules/change-propagation.md` |
+| Record progress, a decision, or session state | `{shared}/creators/memory-creator.md` |
+| Touch anything that carries a version number | `{shared}/rules/versioning.md` |
+| Record a release | `{shared}/creators/changelog-creator.md` |
+| Report finished work back to the user | `{shared}/rules/work-summary.md` |
+| Need project facts, commands, or orientation | [`.agents/rules/repository.md`](.agents/rules/repository.md) |
+| Do anything at all in this project | [`.agents/rules/repository.md`](.agents/rules/repository.md) |
+
+Rows for this repository's own instructions, appended below the mirrored set:
+
+| When you are about to… | Load and obey |
+|---|---|
+| Plan a change that crosses `api`, `common`, and a platform module | [`.agents/planning/feature-implementation-steps.md`](.agents/planning/feature-implementation-steps.md) |
+| Review a change touching items, inventories, or scheduling | [`.agents/prompts/folia-compatibility-check.md`](.agents/prompts/folia-compatibility-check.md) |
+| Propose skill items for a profession | [`.agents/prompts/skill-item-generator.md`](.agents/prompts/skill-item-generator.md) |
+| Add, read, or move skill data | [`.agents/architecture/pdc-storage.md`](.agents/architecture/pdc-storage.md), [`.agents/knowledge/skill-item-pdc.md`](.agents/knowledge/skill-item-pdc.md) |
+| Import a type into `api` or `common` | [`.agents/architecture/module-isolation.md`](.agents/architecture/module-isolation.md) |
+| Touch scheduling, threads, or the game thread | [`.agents/performance/async-first-policy.md`](.agents/performance/async-first-policy.md), [`.agents/knowledge/folia-threading-model.md`](.agents/knowledge/folia-threading-model.md) |
+| Read the holder's profession or gate a skill on it | [`.agents/knowledge/profession-restriction.md`](.agents/knowledge/profession-restriction.md), [`.agents/ethics/safe-degradation.md`](.agents/ethics/safe-degradation.md) |
+| Call into MythicMobs | [`.agents/knowledge/mythicmobs-integration.md`](.agents/knowledge/mythicmobs-integration.md) |
+| Read data an item carries | [`.agents/security/pdc-tampering.md`](.agents/security/pdc-tampering.md) |
+| Change a dependency or the build | [`.agents/dependencies/gradle-multi-project-rules.md`](.agents/dependencies/gradle-multi-project-rules.md), [`.agents/dependencies/hard-dependencies.md`](.agents/dependencies/hard-dependencies.md) |
+| Publish or export a jar | [`.agents/deploy/github-packages-publishing.md`](.agents/deploy/github-packages-publishing.md), [`.agents/deploy/engine-jar-export.md`](.agents/deploy/engine-jar-export.md) |
 
 ## Version rule
 
 Never change the project version without explicit user approval — see
-[`.agents/rules/versioning.md`](.agents/rules/versioning.md). This includes
+`{shared}/rules/versioning.md`. This includes
 creating a new `wiki/logs/{Major}/{Minor}/{Patch}/` directory, which is itself a
 version claim.
