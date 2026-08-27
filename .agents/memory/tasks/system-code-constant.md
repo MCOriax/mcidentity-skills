@@ -1,7 +1,7 @@
 ---
 name: task-system-code-constant
 description: Task record for the SonarQube system_code constant fix and the shared-set duplicate cleanup.
-status: in-progress
+status: done
 ---
 
 # Task — system_code constant and duplicate instruction cleanup
@@ -89,3 +89,12 @@ facts" at `{repo}/.agents/wiki/context/repository-map.md` and routing at
 routing in `INDEX.md` files, so those rows point at `.agents/rules/repository.md`, which
 is where those facts actually live here. Migrating to the `.agents/index/**` and
 `.agents/wiki/**` layout is the `agents-setup` procedure's job, not this task's.
+
+### Task 4 — chore/release
+
+Bumped `project-version` to `0.3.1` in `gradle.properties` on the approval given at
+intake, wrote `wiki/logs/0/3/1/CHANGELOG.md`, and added its row to `wiki/logs/INDEX.md`
+newest-first. No `.agents/memory/sessions/` files existed, so no session digest was cut.
+
+Record closed. The `PR` column above is filled once the four pull requests are open —
+writing it here rebases nothing, because this branch already sits on top of the stack.
