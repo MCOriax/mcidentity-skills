@@ -35,6 +35,12 @@ or removed from `.agents/` is reflected here in the same commit.
 | [`planning/task-workflow.md`](planning/task-workflow.md) | Intake, task decomposition, stacked branches, in-order merging. |
 | [`planning/feature-implementation-steps.md`](planning/feature-implementation-steps.md) | Bottom-up implementation planning template. |
 
+## Memory
+
+| File | Purpose |
+|---|---|
+| [`memory/tasks/system-code-constant.md`](memory/tasks/system-code-constant.md) | Task record for the `system_code` constant fix and the duplicate instruction cleanup. |
+
 ## Prompts
 
 | File | Purpose |
