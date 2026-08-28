@@ -12,6 +12,14 @@ profession restricted skill items across SpigotMC, PaperMC, and Folia. It is an
 [`../../wiki/information/architecture.md`](../../wiki/information/architecture.md)
 for the module and package layout before making changes.
 
+## Instruction set mode
+
+This repository is a **Mode B consumer**. The shared instruction set — branching, commits,
+pull requests, the task workflow, the creators, the directory architecture — is served by
+the `lxagents-agents-base` MCP connector and addressed as `agents://{folder}/{file}.md`.
+Nothing shared is copied here, and the override table in
+[`../index/root-index.md`](../index/root-index.md) is empty by design.
+
 ## Build and test commands
 
 | Command | Purpose |

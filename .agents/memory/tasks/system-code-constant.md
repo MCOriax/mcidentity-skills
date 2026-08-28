@@ -1,5 +1,5 @@
 ---
-name: task-system-code-constant
+name: memory-tasks-system-code-constant
 description: Task record for the SonarQube system_code constant fix and the shared-set duplicate cleanup.
 status: done
 ---
