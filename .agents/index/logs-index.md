@@ -1,0 +1,21 @@
+---
+name: logs-index
+description: Release history of the MCIdentitySkill add-on, newest first — one row per version directory.
+---
+
+# Logs Index
+
+**Scope:** `wiki/logs/`
+**Parent:** [`root-index.md`](root-index.md)
+
+Versions are listed **newest first**, one row per version directory. Creating a new
+version directory is itself a version claim and requires explicit user approval — see
+`agents://rules/versioning.md`. Any version directory added is reflected here in the same
+commit.
+
+## Versions
+
+| Version | Summary | Files |
+|---|---|---|
+| [`0/3/1`](../../wiki/logs/0/3/1/CHANGELOG.md) | SonarQube `system_code` constant, and the shared instruction set adopted through the connector. | `CHANGELOG.md` |
+| [`0/3/0`](../../wiki/logs/0/3/0/CHANGELOG.md) | Agent instruction and documentation architecture added to the repository. | `CHANGELOG.md` |

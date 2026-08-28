@@ -1,0 +1,26 @@
+---
+name: memory-index
+description: Index of .agents/memory/ — task records and live repository state for the MCIdentitySkill repository.
+---
+
+# Memory Index
+
+**Scope:** `.agents/memory/`
+**Parent:** [`root-index.md`](root-index.md)
+
+Read this index every session and load only the rows whose scope matches the request, so
+work continues rather than restarting. Memory is always local and is never shared. Any
+file added to or removed from `.agents/memory/` is reflected here in the same commit.
+
+## State
+
+| File | Purpose |
+|---|---|
+| [`../memory/state/repository-state.md`](../memory/state/repository-state.md) | What currently exists, what the stack is, what is not built yet, and the next obvious step. |
+
+## Tasks
+
+| File | Purpose |
+|---|---|
+| [`../memory/tasks/agents-setup.md`](../memory/tasks/agents-setup.md) | Adopting the shared instruction set: the connector, the index tree, and both wiki trees. |
+| [`../memory/tasks/system-code-constant.md`](../memory/tasks/system-code-constant.md) | The SonarQube `system_code` constant fix and the removal of eleven duplicated instructions. Done. |
