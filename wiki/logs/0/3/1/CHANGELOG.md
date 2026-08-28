@@ -2,9 +2,10 @@
 
 **Released:** 2026-08-27
 
-Clears a SonarQube maintainability finding in the MongoDB backend and makes the
+Clears a SonarQube maintainability finding in the MongoDB backend, makes the
 `lxagents-agents-base` connector the single source for this repository's shared
-conventions. No plugin behaviour changed in this release.
+conventions, and moves the repository onto the current LXAgents layout. No plugin
+behaviour changed in this release.
 
 ## Added
 
@@ -19,17 +20,30 @@ conventions. No plugin behaviour changed in this release.
 - Eleven repository-specific rows appended to the `AGENTS.md` trigger table, covering
   PDC storage, module isolation, Folia threading, profession restriction, MythicMobs,
   item data as untrusted input, dependencies, and jar publishing.
+- `.agents/index/` — the centralized index tree replacing the `INDEX.md` routing:
+  `root-index.md` (router plus the override table), `agents-index.md`,
+  `agent-wiki-index.md`, `project-wiki-index.md`, `memory-index.md`, and `logs-index.md`.
+- `.agents/wiki/` — the agent knowledge tree, opening with
+  `context/repository-map.md`: module layout and import constraints, build and test
+  commands, entry points, generated paths, and the gotchas that bite.
+- `.agents/memory/state/repository-state.md` and `.agents/memory/tasks/agents-setup.md`,
+  the seed memory a consuming repository is required to carry.
+- An "Instruction set mode" section in `.agents/rules/repository.md`, naming Mode B and
+  the connector it resolves.
+- A "Working with agents" section in `README.md`.
 
 ## Changed
 
-- The `AGENTS.md` standing-conventions table is now the trigger table from
-  `{shared}/rules/auto-activation.md`, mirrored row for row instead of the five local
-  links it carried before.
-- The reading order in `AGENTS.md` gains "resolve the shared instruction set" as step 2.
-- `.agents/INDEX.md` records where the removed conventions are read from, and lists this
-  repository's own instructions only.
-- `.agents/rules/repository.md` and `wiki/logs/INDEX.md` reference the shared set rather
-  than deleted local files.
+- `AGENTS.md` rewritten as an activation contract: the connector bootstrap block, the
+  auto-activation contract naming all four mandatory standard files, the trigger table
+  from `agents://rules/auto-activation.md` mirrored row for row, the reading order, the
+  routing protocol, the iron rule, the placement mandate, the verbatim discovery-protocol
+  block, the version rule, and the no-session-links line.
+- Shared files are referenced by `agents://` resource URI throughout, rather than by the
+  `{shared}` prose placeholder.
+- `README.md` points at `.agents/index/project-wiki-index.md` as the documentation map.
+- The task record's frontmatter `name` corrected to `memory-tasks-system-code-constant`,
+  matching the `memory-{type}-{topic}` convention.
 
 ## Removed
 
@@ -40,6 +54,9 @@ conventions. No plugin behaviour changed in this release.
   `.agents/rules/directories.md`, `.agents/rules/versioning.md`, and all four of
   `.agents/creators/`. The `.agents/git/` and `.agents/creators/` directories are gone
   with them.
+- All four `INDEX.md` files — the repository root, `.agents/`, `wiki/`, and `wiki/logs/`.
+  The directory mandate permits no file of that name at any depth; their routing now lives
+  in `.agents/index/`.
 
 ## Fixed
 

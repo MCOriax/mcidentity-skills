@@ -28,7 +28,7 @@ Drop the resulting jar into `plugins/` alongside MCIdentity and restart.
 
 ## Documentation
 
-Full documentation lives in [`wiki/INDEX.md`](wiki/INDEX.md).
+The full map is [`.agents/index/project-wiki-index.md`](.agents/index/project-wiki-index.md).
 
 Start here:
 
@@ -38,6 +38,12 @@ Start here:
 - [Installation](wiki/environments/installation.md) — installing and building.
 
 The project website is <https://mcoriax.github.io/>.
+
+## Working with agents
+
+[`AGENTS.md`](AGENTS.md) is the entry point for agents working in this repository. The
+shared conventions it routes to are served by the `lxagents-agents-base` MCP connector and
+are not copied into this repository.
 
 ## License
 
