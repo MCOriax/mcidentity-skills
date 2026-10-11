@@ -26,8 +26,8 @@ repository carries only what is its own.
 |---|---|---|
 | `api` | Published contracts — `SkillType`, `SkillData`, `SkillAccess`, `ProfessionSource`, `IMCIdentitySkillDB`. | Pure Java. No platform type, no MythicMobs type. |
 | `common` | Platform-independent logic and the persistence backends under `common/…/db/`. | Pure Java. Same import ban as `api`. |
-| `bukkit` | Everything touching the server API — listeners, GUI, PDC codec, commands, schedulers. | Platform types live here, not below. |
-| `platforms:spigotmc`, `platforms:papermc`, `platforms:foliamc` | Per-platform entry points. | One scheduler implementation each. |
+| `bukkit` | Everything touching the server API — listeners, GUI, PDC codec, commands, scheduler registry. | Platform types live here, not below. |
+| `platforms:spigotmc`, `platforms:papermc`, `platforms:foliamc` | Per-platform entry points. | Folia supplies its own scheduler; Spigot and Paper use the core's. |
 | `platforms:engine` | The universal shaded jar that ships. | Produces and exports the artifact. |
 
 Declared in `settings.gradle`. Package root is

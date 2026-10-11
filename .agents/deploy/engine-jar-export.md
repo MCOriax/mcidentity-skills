@@ -6,8 +6,9 @@ description: Building and exporting the universal shaded plugin jar to a test se
 # Deploy: Engine Jar Export
 
 The universal jar built by `platforms:engine` is the only artifact server owners
-install. It carries all three scheduler implementations and picks the right one
-at enable time.
+install. It carries the Folia scheduler and picks the right scheduler at enable
+time; the shared scheduler types and the classic Bukkit scheduler come from the
+core plugin.
 
 ## Procedure
 

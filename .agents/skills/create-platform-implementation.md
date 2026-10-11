@@ -13,7 +13,7 @@ skills or the PDC changes.
 1. **Add the module** under `platforms/` and include it in `settings.gradle`.
 2. **Declare dependencies.** The platform API and MythicMobs are `compileOnly`,
    as are `api`, `common`, and `bukkit` — the engine jar shades those once.
-3. **Implement `PlatformScheduler`** for the platform's threading model, mapping
+3. **Implement the core's `PlatformScheduler`** for the platform's threading model, mapping
    entity-bound work onto whatever owns the entity there.
 4. **Add the entry point** extending `AbstractMCIdentitySkillPlugin` and
    returning the new scheduler from `createScheduler()`.

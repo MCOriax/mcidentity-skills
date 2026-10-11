@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.PathSensitivity
+
 plugins {
     id 'java-library'
 }
@@ -22,6 +24,7 @@ dependencies {
     api project(':common')
 
     compileOnly 'org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT'
+    compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
     // MythicMobs owns every skill behaviour this plugin triggers. It is a hard
     // runtime dependency declared in plugin.yml, but it is never bundled: the
@@ -29,6 +32,7 @@ dependencies {
     compileOnly 'io.lumine:Mythic-Dist:5.13.0'
 
     testImplementation 'org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT'
+    testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
     testImplementation 'io.lumine:Mythic-Dist:5.13.0'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
@@ -39,6 +43,14 @@ dependencies {
 
 test {
     useJUnitPlatform()
+
+    // SharedSchedulerTest reads the platform modules' sources to prove no entry
+    // point imports the core's static Schedulers registry. They are not on this
+    // module's classpath, so declare them as task inputs; otherwise Gradle
+    // would call the test up to date after a newly introduced import.
+    inputs.files(
+        fileTree("${rootDir}/platforms") { include '*/src/main/java/**/*.java' }
+    ).withPropertyName('platformSources').withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 base {

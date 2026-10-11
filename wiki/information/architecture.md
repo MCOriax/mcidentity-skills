@@ -10,7 +10,7 @@ packages sit under `io.github.mcoriax.mcidentityskill`.
 |---|---|
 | `api` | Pure Java contracts: the skill model and the access decision types. |
 | `common` | Pure Java logic: profession matching and the access policy. |
-| `bukkit` | Shared Bukkit core: the PDC codec, listeners, commands, the MythicMobs bridge, and the scheduler abstraction. |
+| `bukkit` | Shared Bukkit core: the PDC codec, listeners, commands, the MythicMobs bridge, and the scheduler registry. |
 | `platforms:spigotmc` | SpigotMC entry point. |
 | `platforms:papermc` | PaperMC entry point. |
 | `platforms:foliamc` | Folia entry point and its region-aware scheduler. |
@@ -63,7 +63,8 @@ one disables the plugin rather than degrading into unrestricted or inert skills.
 ## Threading
 
 `bukkit` targets the plain spigot-api and schedules through the
-`PlatformScheduler` abstraction. Spigot and Paper share the classic Bukkit
-scheduler; Folia uses a region-aware implementation. The universal engine jar
+`PlatformScheduler` abstraction, which the core plugin supplies. Spigot and Paper
+share the core's classic Bukkit scheduler; Folia uses a region-aware
+implementation from this plugin. The universal engine jar
 detects the running server and installs the matching one, so item and inventory
 writes always land on the thread that owns the player.

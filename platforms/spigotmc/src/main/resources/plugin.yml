@@ -7,8 +7,8 @@ description: A skill add-on plugin for SpigotMC
 
 # Both are hard dependencies. MythicMobs owns every skill behaviour and
 # MCIdentity owns the active profession a skill item is checked against.
-# MCIdentity 3.0.0 or newer is expected: that is the release where its own
-# ability system was removed and skills became this add-on's job.
+# MCIdentity 4.2.0 or newer is required: it is the first release that exports
+# the scheduler types this add-on shares. An older core makes it disable itself.
 depend:
   - MCIdentity
   - MythicMobs

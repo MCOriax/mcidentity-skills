@@ -24,6 +24,7 @@ dependencies {
     compileOnly project(':api')
     compileOnly project(':common')
     compileOnly project(':bukkit')
+    compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
     compileOnly 'dev.folia:folia-api:26.2.build.1-beta'
 
@@ -33,6 +34,7 @@ dependencies {
     // compileOnly is not inherited by the test classpath; bukkit (which
     // re-exposes api and common) is added back for tests explicitly.
     testImplementation project(':bukkit')
+    testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
     testImplementation 'dev.folia:folia-api:26.2.build.1-beta'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
