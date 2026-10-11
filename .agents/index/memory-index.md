@@ -24,3 +24,9 @@ file added to or removed from `.agents/memory/` is reflected here in the same co
 |---|---|
 | [`../memory/tasks/agents-setup.md`](../memory/tasks/agents-setup.md) | Adopting the shared instruction set: the connector, the index tree, and both wiki trees. |
 | [`../memory/tasks/system-code-constant.md`](../memory/tasks/system-code-constant.md) | The SonarQube `system_code` constant fix and the removal of eleven duplicated instructions. Done. |
+
+## Decisions
+
+| File | Purpose |
+|---|---|
+| [`../memory/decisions/shared-scheduler.md`](../memory/decisions/shared-scheduler.md) | Why the add-on shares the core's scheduler types but keeps its own `Schedulers` registry. |
