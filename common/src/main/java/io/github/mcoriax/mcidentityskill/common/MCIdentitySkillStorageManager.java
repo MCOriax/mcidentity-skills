@@ -37,10 +37,27 @@ public final class MCIdentitySkillStorageManager {
             case "postgresql", "postgres" -> new PostgreSQLDB(settings.host(), settings.port(),
                     settings.database(), settings.username(), settings.password());
             case "mongodb", "mongo" -> new MongoDB(settings.mongoUri(), settings.mongoDatabase());
-            case "central" -> new MCIdentitySkillCentralServer(
-                    settings.centralUrl(), settings.centralToken(), settings.centralTimeoutSeconds());
+            case "central" -> createCentral(settings);
             default -> new SQLiteDB(settings.sqliteFile());
         };
+    }
+
+    /**
+     * Builds the central server backend. Its HTTP transport is provided by the
+     * core plugin, so a core older than 4.7.0 does not have the class and the
+     * link failure is reported as a configuration problem instead of a crash.
+     *
+     * @param settings The resolved connection settings.
+     * @return The central server backend.
+     * @throws IllegalStateException If the installed core plugin is too old to provide the transport.
+     */
+    private static IMCIdentitySkillDB createCentral(Settings settings) {
+        try {
+            return new MCIdentitySkillCentralServer(
+                    settings.centralUrl(), settings.centralToken(), settings.centralTimeoutSeconds());
+        } catch (LinkageError e) {
+            throw new IllegalStateException("Database type central needs MCIdentity 4.7.0 or newer", e);
+        }
     }
 
     /**
