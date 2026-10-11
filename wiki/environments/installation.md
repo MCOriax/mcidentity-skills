@@ -7,6 +7,8 @@
 * **MCIdentity 3.0.0 or newer** installed and enabled — a hard dependency.
   `3.0.0` removed the core plugin's own ability system; on an older core the two
   skill systems would sit side by side, and this plugin logs a warning saying so.
+  The `central` database type needs **MCIdentity 4.7.0 or newer**, which supplies
+  its HTTP transport.
 * **MythicMobs** installed and enabled — a hard dependency.
 
 No database is required, because the plugin has none.
@@ -38,6 +40,11 @@ never loads with skills that would silently do nothing.
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
 needed. The universal jar is produced by the `platforms:engine` module and
 copied into the root `build/` directory.
+
+The build compiles against the core plugin's published `common` module from GitHub
+Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token
+with `read:packages`). Offline, run `./gradlew publishToMavenLocal` in the
+MCIdentity checkout first and add `mavenLocal()` through a Gradle init script.
 
 To copy the built jar straight into a test server, set `ENGINE_PLUGIN_JAR_PATH`
 to that server's `plugins/` folder before building — see

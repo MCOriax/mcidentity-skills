@@ -4,6 +4,20 @@ allprojects {
 
     repositories {
         mavenCentral()
+        // The core plugin's published common module supplies the central-server
+        // transport (CentralHttpClient). It is compileOnly everywhere: the core
+        // plugin is a hard dependency and provides the class at runtime.
+        maven {
+            name = "MCIdentityGitHubPackages"
+            url = "https://maven.pkg.github.com/${project.property('git-org-name')}/mcidentity"
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+            content {
+                includeModule 'io.github.mcoriax', 'mcidentity-common'
+            }
+        }
     }
 }
 
