@@ -1,9 +1,7 @@
 package io.github.mcoriax.mcidentityskill.engine;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.AbstractMCIdentitySkillPlugin;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.BukkitPlatformScheduler;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentityskill.foliamc.scheduler.FoliaPlatformScheduler;
 
 /**
  * Universal entry point.
@@ -73,14 +71,15 @@ public class MCIdentitySkillEnginePlugin extends AbstractMCIdentitySkillPlugin {
         switch (platform) {
             case FOLIA:
                 getLogger().info("Detected Folia server. Installing the region-aware Folia scheduler.");
-                return new FoliaPlatformScheduler(this);
+                break;
             case PAPER:
                 getLogger().info("Detected Paper server. Installing the Bukkit scheduler.");
-                return new BukkitPlatformScheduler(this);
+                break;
             case SPIGOT:
             default:
                 getLogger().info("Detected Spigot server. Installing the Bukkit scheduler.");
-                return new BukkitPlatformScheduler(this);
+                break;
         }
+        return EngineSchedulers.create(this, platform);
     }
 }

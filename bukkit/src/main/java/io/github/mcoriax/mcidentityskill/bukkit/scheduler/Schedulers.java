@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit.scheduler;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformTask;
 import org.bukkit.entity.Entity;
 
 /**

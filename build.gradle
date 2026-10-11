@@ -4,9 +4,10 @@ allprojects {
 
     repositories {
         mavenCentral()
-        // The core plugin's published common module supplies the central-server
-        // transport (CentralHttpClient). It is compileOnly everywhere: the core
-        // plugin is a hard dependency and provides the class at runtime.
+        // The core plugin's published modules are compileOnly everywhere: common
+        // supplies the central-server transport (CentralHttpClient) and bukkit the
+        // scheduler types (PlatformScheduler, PlatformTask, BukkitPlatformScheduler).
+        // The core plugin is a hard dependency and provides both at runtime.
         maven {
             name = "MCIdentityGitHubPackages"
             url = "https://maven.pkg.github.com/${project.property('git-org-name')}/mcidentity"
@@ -16,6 +17,7 @@ allprojects {
             }
             content {
                 includeModule 'io.github.mcoriax', 'mcidentity-common'
+                includeModule 'io.github.mcoriax', 'mcidentity-bukkit'
             }
         }
     }

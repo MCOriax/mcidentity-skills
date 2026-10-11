@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentityskill.papermc;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.BukkitPlatformScheduler;
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.AbstractMCIdentitySkillPlugin;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.BukkitPlatformScheduler;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.PlatformScheduler;
 
 /**
  * PaperMC entry point.

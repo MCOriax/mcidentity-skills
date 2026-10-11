@@ -22,8 +22,11 @@ own thread. There is no single "main thread".
 
 * `bukkit` targets the plain spigot-api and cannot reference Folia types, so it
   schedules through `PlatformScheduler`.
-* `platforms:foliamc` supplies `FoliaPlatformScheduler`; Spigot and Paper share
-  `BukkitPlatformScheduler`. The universal engine jar detects the server at
-  enable time and installs the right one.
+* `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` come from the
+  core plugin's `bukkit` module (`compileOnly`, core 4.2.0 or newer).
+  `platforms:foliamc` supplies `FoliaPlatformScheduler`, which implements the
+  core's interface; Spigot and Paper share the core's `BukkitPlatformScheduler`.
+  The universal engine jar detects the server at enable time and installs the
+  right one.
 * This registry is owned by MCIdentitySkill and bound to its own `Plugin`
   instance. Never schedule through the core plugin's registry.

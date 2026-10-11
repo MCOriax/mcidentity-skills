@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityBridge;
@@ -14,7 +15,6 @@ import io.github.mcoriax.mcidentityskill.bukkit.listeners.SkillUseListener;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemKeys;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.tabcompleter.MCIdentitySkillTabCompleter;
 import io.github.mcoriax.mcidentityskill.common.DefaultSkillAccessPolicy;
@@ -51,16 +51,22 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     public static final String MYTHICMOBS_PLUGIN_NAME = "MythicMobs";
 
     /**
-     * Lowest core plugin version this add-on is built against.
+     * Lowest core plugin version this add-on can run on.
      *
-     * <p>MCIdentity 3.0.0 is the release that removed its own ability system,
-     * so it is the first version where skills belong here and nowhere else. An
-     * older core still answers the one lookup this add-on makes, which is why a
-     * mismatch is a warning rather than a refusal to enable — but it also still
-     * ships its own ability commands and GUI, so the two systems would sit side
-     * by side and confuse players.</p>
+     * <p>MCIdentity 4.2.0 is the first release that exports the scheduler types
+     * ({@code PlatformScheduler}, {@code PlatformTask},
+     * {@code BukkitPlatformScheduler}) this add-on shares with the core instead
+     * of carrying its own copies. An older core lacks them, so the add-on refuses
+     * to enable rather than failing later with a class-loading error.</p>
      */
-    public static final String MINIMUM_CORE_VERSION = "3.0.0";
+    public static final String MINIMUM_CORE_VERSION = "4.2.0";
+
+    /**
+     * The core class whose presence proves the shared scheduler types exist.
+     * Held as a string so naming it never loads it.
+     */
+    private static final String CORE_SCHEDULER_CLASS =
+            "io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler";
 
     /**
      * The runtime facade shared by the listeners and the command; null until
@@ -94,6 +100,13 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        if (!coreSchedulerAvailable(getClassLoader())) {
+            getLogger().severe(CORE_PLUGIN_NAME + " " + MINIMUM_CORE_VERSION + " or newer is required:"
+                    + " the installed " + CORE_PLUGIN_NAME + " does not export the shared scheduler."
+                    + " Disabling...");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         Schedulers.set(createScheduler());
 
         // Only config.yml is written up front, because the enable flag lives in
@@ -112,8 +125,6 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-
-        warnOnOutdatedCore(corePlugin);
 
         Optional<MCIdentityProfessionSource> professionSource =
                 MCIdentityProfessionSource.resolve(this, corePlugin);
@@ -191,28 +202,19 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     }
 
     /**
-     * Warns when the installed core plugin predates the skill decoupling.
+     * Whether the core plugin visible to the given class loader exports the
+     * scheduler types this add-on shares with it.
      *
-     * <p>Only the major version is compared: the lookup this add-on uses is
-     * stable across the 3.x line, and a stricter check would reject a perfectly
-     * working server over a patch release.</p>
-     * @param corePlugin The loaded MCIdentity plugin.
+     * @param loader The class loader to probe, normally this plugin's own.
+     * @return True when {@code PlatformScheduler} can be found, false on a core
+     *         older than {@value #MINIMUM_CORE_VERSION}.
      */
-    private void warnOnOutdatedCore(Plugin corePlugin) {
-        String version = corePlugin.getDescription().getVersion();
-        int major;
+    static boolean coreSchedulerAvailable(ClassLoader loader) {
         try {
-            major = Integer.parseInt(version.split("\\.")[0].trim());
-        } catch (RuntimeException e) {
-            getLogger().warning("Could not read the " + CORE_PLUGIN_NAME + " version ('" + version
-                    + "'). This add-on expects " + MINIMUM_CORE_VERSION + " or newer.");
-            return;
-        }
-        if (major < 3) {
-            getLogger().warning(CORE_PLUGIN_NAME + " " + version + " is installed, but this add-on"
-                    + " expects " + MINIMUM_CORE_VERSION + " or newer. That release still ships its"
-                    + " own ability system, so players may see two competing skill systems. Upgrade"
-                    + " the core plugin.");
+            Class.forName(CORE_SCHEDULER_CLASS, false, loader);
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
         }
     }
 
