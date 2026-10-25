@@ -13,6 +13,12 @@ depend:
   - MCIdentity
   - MythicMobs
 
+# Optional. When MCAgents is installed this add-on registers read-only AI tools
+# with it; without it nothing changes. Listed so MCAgents enables first and its
+# classes are visible to this plugin.
+softdepend:
+  - MCAgents
+
 commands:
   skill:
     description: Open the skill menu, and administer profession restricted skill items

@@ -10,6 +10,7 @@ packages sit under `io.github.mcoriax.mcidentityskill`.
 |---|---|
 | `api` | Pure Java contracts: the skill model and the access decision types. |
 | `common` | Pure Java logic: profession matching and the access policy. |
+| `tools` | Pure Java MCAgents AI tools and the reflective adapter that registers them; see [AI Tools](../reference/ai-tools.md). |
 | `bukkit` | Shared Bukkit core: the PDC codec, listeners, commands, the MythicMobs bridge, and the scheduler registry. |
 | `platforms:spigotmc` | SpigotMC entry point. |
 | `platforms:papermc` | PaperMC entry point. |
