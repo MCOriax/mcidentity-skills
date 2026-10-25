@@ -3,7 +3,7 @@
 ## Server requirements
 
 * **Java 25** or newer.
-* A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.2.x` API line.
+* A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3.x` API line.
 * **MCIdentity 4.2.0 or newer** installed and enabled — a hard dependency.
   `4.2.0` is the first release that exports the scheduler types this plugin
   shares with it; on an older core this plugin logs an error and disables itself.

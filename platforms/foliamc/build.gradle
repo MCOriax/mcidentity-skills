@@ -26,7 +26,7 @@ dependencies {
     compileOnly project(':bukkit')
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
-    compileOnly 'dev.folia:folia-api:26.2.build.1-beta'
+    compileOnly 'dev.folia:folia-api:26.3.build.5-alpha'
 
     // MythicMobs is a hard runtime dependency provided by the server, never bundled.
     compileOnly 'io.lumine:Mythic-Dist:5.13.0'
@@ -35,7 +35,7 @@ dependencies {
     // re-exposes api and common) is added back for tests explicitly.
     testImplementation project(':bukkit')
     testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
-    testImplementation 'dev.folia:folia-api:26.2.build.1-beta'
+    testImplementation 'dev.folia:folia-api:26.3.build.5-alpha'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
