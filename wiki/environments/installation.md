@@ -10,6 +10,8 @@
   The `central` database type needs **MCIdentity 4.7.0 or newer**, which supplies
   its HTTP transport.
 * **MythicMobs** installed and enabled — a hard dependency.
+* **MCAgents** — optional. When present, the plugin registers read-only AI tools
+  with it; see [AI Tools](../reference/ai-tools.md).
 
 No database is required, because the plugin has none.
 

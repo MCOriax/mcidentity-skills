@@ -15,6 +15,7 @@ profession.
   profession.
 - Skill casting through MythicMobs, confined behind a single bridge.
 - Its own `/skill` command.
+- Optional read-only AI tools for MCAgents — see [AI Tools](wiki/reference/ai-tools.md).
 - Fails closed on restriction checks and soft on skill execution.
 
 ## Quick start

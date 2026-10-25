@@ -66,3 +66,17 @@ The spigot, paper and folia APIs moved to the 26.3 line (spigot `26.3-R0.1-SNAPS
 paper `26.3.build`, folia `26.3.build.5-alpha`, because Folia has no stable 26.3 build
 yet). The engine layout already matched MCIdentity, so nothing structural changed.
 `./gradlew build` passes locally.
+
+### Task 4 — feat/agent-tools
+
+Added the pure Java `tools` module (`mcidentity-skill-tools`, shaded into the engine jar
+only; `bukkit` depends on it `compileOnly` so its published POM stays clean). It carries
+two read-only, self-only tools for normal players: `get_my_equipped_skills` (active
+identity profession, filled slots with name, code, profession and cooldown) and
+`get_my_skill_cooldowns` (ready or seconds left per equipped skill). Callers that are not
+an online player are refused. MCAgents is bound by reflection — `MCAgentsToolAdapter`
+builds an `AITool` proxy from the MCAgents class loader — and `MCAgentsToolRegistrar`
+registers the tools on enable; MCAgents is a `softdepend` in every descriptor. Documented
+in `wiki/reference/ai-tools.md`; `SkillToolsTest` covers the adapter and the caller check.
+Left: MCAgents has no `unregisterTool`, so after a reload of this add-on alone the old
+tools stay registered and answer "unavailable" until MCAgents restarts.

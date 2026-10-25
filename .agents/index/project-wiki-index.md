@@ -29,6 +29,7 @@ to or removed from `wiki/` is reflected here in the same commit.
 | [`../../wiki/reference/commands.md`](../../wiki/reference/commands.md) | `/skill` subcommands and their permission nodes. |
 | [`../../wiki/reference/equipped-skill-storage.md`](../../wiki/reference/equipped-skill-storage.md) | Where equipped skill state lives and why definitions stay on the item. |
 | [`../../wiki/reference/api.md`](../../wiki/reference/api.md) | Developer API for integrating plugins. |
+| [`../../wiki/reference/ai-tools.md`](../../wiki/reference/ai-tools.md) | The read-only MCAgents AI tools, who may call them, and what they return. |
 
 ## Environments
 
