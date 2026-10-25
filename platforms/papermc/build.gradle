@@ -26,7 +26,7 @@ dependencies {
     compileOnly project(':bukkit')
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
-    compileOnly 'io.papermc.paper:paper-api:26.2.build.87-stable'
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.222-stable'
 
     // MythicMobs is a hard runtime dependency provided by the server, never bundled.
     compileOnly 'io.lumine:Mythic-Dist:5.13.0'
@@ -35,7 +35,7 @@ dependencies {
     // re-exposes api and common) is added back for tests explicitly.
     testImplementation project(':bukkit')
     testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
-    testImplementation 'io.papermc.paper:paper-api:26.2.build.87-stable'
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.222-stable'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
