@@ -1,11 +1,14 @@
 ---
 name: memory-task-plugin-unification
-description: Record of the cross-plugin unification — shared Publish/Release workflows from MCEngine/actions, Minecraft 26.3 support, and a tools/ sub-project for MCAgents.
+description: Record of the cross-plugin unification — shared Publish/Release workflows from MCEngine/actions, Minecraft 26.3 support, a tools/ sub-project for MCAgents, the release-branch publish gate, and release 0.4.0.
 ---
 
 # Task — Plugin Unification
 
 *Opened on project version 0.3.1. The version is unchanged by this work.*
+
+*Closed on version 0.4.0. The owner later approved a release, so Task 6 cuts 0.4.0 and
+ships the whole chain.*
 
 ## Goal
 
@@ -29,6 +32,7 @@ carrying its own copy of the logic.
   so no structural change is made to it.
 * `project-version` is not bumped and no `wiki/logs/` directory is created, so there is
   no release task in this chain.
+  *(Note: the owner later approved the release; it is Task 6.)*
 * The same branch names are used in every plugin repository; `MCEngine/actions` merges
   first, and the tools task waits for `MCPaimon/mcagents`.
 
@@ -36,10 +40,12 @@ carrying its own copy of the logic.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Task record | `chore/plugin-unification-plan` | |
-| 2 | Shared Publish and Release callers | `ci/release-workflows` | |
-| 3 | Minecraft 26.3 support | `build/minecraft-26-3` | |
-| 4 | MCAgents tools sub-project | `feat/agent-tools` | |
+| 1 | Task record | `chore/plugin-unification-plan` | #23 |
+| 2 | Shared Publish and Release callers | `ci/release-workflows` | #24, #25 |
+| 3 | Minecraft 26.3 support | `build/minecraft-26-3` | #26 |
+| 4 | MCAgents tools sub-project | `feat/agent-tools` | #27 |
+| 5 | Publish only after a release branch merges | `ci/release-branch-gate` | #28 |
+| 6 | Release 0.4.0 | `release/0.4.0` | #29 |
 
 ## Entries
 
@@ -80,3 +86,19 @@ registers the tools on enable; MCAgents is a `softdepend` in every descriptor. D
 in `wiki/reference/ai-tools.md`; `SkillToolsTest` covers the adapter and the caller check.
 Left: MCAgents has no `unregisterTool`, so after a reload of this add-on alone the old
 tools stay registered and answer "unavailable" until MCAgents restarts.
+
+### Task 5 — ci/release-branch-gate
+
+Publish now triggers on a merged pull request from a `release/{version}` branch instead of
+every push to `master`, and the shared workflow fails the run when `{version}` is not the
+merged `project-version`; `workflow_dispatch` on `master` stays as a retry. Release follows
+Publish runs on `release/**` and `master`. The logic lives in `MCEngine/actions`
+(MCEngine/actions#3); the callers here only changed their triggers.
+
+### Task 6 — release/0.4.0
+
+Cut version 0.4.0 with the owner's approval: `project-version` bumped, and
+`wiki/logs/0/4/0/CHANGELOG.md` covers Tasks 2–5 plus the core reuse that merged after the
+0.3.1 log (#20 `CentralHttpClient`, #21 shared scheduler types, #22 its decision record).
+0.3.1 was never tagged, so `v0.4.0` is this repository's first tag. No
+`.agents/memory/sessions/` files existed, so no session digest was cut.
