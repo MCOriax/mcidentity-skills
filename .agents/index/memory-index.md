@@ -25,7 +25,7 @@ file added to or removed from `.agents/memory/` is reflected here in the same co
 | [`../memory/tasks/agents-setup.md`](../memory/tasks/agents-setup.md) | Adopting the shared instruction set: the connector, the index tree, and both wiki trees. |
 | [`../memory/tasks/system-code-constant.md`](../memory/tasks/system-code-constant.md) | The SonarQube `system_code` constant fix and the removal of eleven duplicated instructions. Done. |
 | [`../memory/tasks/plugin-unification.md`](../memory/tasks/plugin-unification.md) | Record of the shared release workflows, Minecraft 26.3 support, the MCAgents tools sub-project and the release-branch publish gate; closed by release 0.4.0. |
-| [`../memory/tasks/agents-config.md`](../memory/tasks/agents-config.md) | Record of the `agents` block (model and token, `global` by default) resolved against MCAgents' own settings. |
+| [`../memory/tasks/agents-config.md`](../memory/tasks/agents-config.md) | Record of the `agents` block (model and token, `global` by default) resolved against MCAgents' own settings; closed by release 0.5.0. |
 
 ## Decisions
 
