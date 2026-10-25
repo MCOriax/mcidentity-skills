@@ -8,9 +8,12 @@ description: Current known state of the MCIdentitySkill repository — what exis
 ## 2026-08-27
 
 **Stack.** Gradle multi-project Java 25 plugin: `api`, `common`, `bukkit`, and
-`platforms:{spigotmc,papermc,foliamc,engine}`. Version `0.3.1` in `gradle.properties`.
+`platforms:{spigotmc,papermc,foliamc,engine}`. Version `0.4.0` in `gradle.properties`.
 Default branch `master`. `./gradlew build` passes — 31 tasks, all tests green — and
-exports `MCIdentitySkill-0.3.1.jar`.
+exports `MCIdentitySkill-{version}.jar`.
+
+**Release.** 0.4.0 cut on `release/0.4.0` (2026-10-25); Publish tags `v0.4.0`, the
+first tag here, when its pull request merges.
 
 **Instruction system.** Mode B consumer. The shared set resolves through the
 `lxagents-agents-base` connector and nothing shared is copied here. Routing is the
