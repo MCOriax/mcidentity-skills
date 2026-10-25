@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentityskill.bukkit;
 
 import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
+import io.github.mcoriax.mcidentityskill.bukkit.bridge.mcagents.MCAgentsToolRegistrar;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityProfessionSource;
@@ -156,6 +157,10 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new SkillEquipListener(service), this);
         getServer().getPluginManager().registerEvents(new SkillUseListener(service), this);
         getServer().getPluginManager().registerEvents(new SkillPlaceListener(service), this);
+
+        // Optional: offers read-only AI tools to MCAgents when it is installed.
+        // Any failure there is logged once and never stops this plugin.
+        MCAgentsToolRegistrar.register(this);
 
         getLogger().info("MCIdentitySkillPlugin has been enabled!");
     }

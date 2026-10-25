@@ -28,6 +28,8 @@ dependencies {
     implementation project(':api')
     implementation project(':common')
     implementation project(':bukkit')
+    // The pure Java MCAgents tool definitions; bukkit only compiles against them.
+    implementation project(':tools')
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
     // The three platform modules are bundled so the universal jar carries every

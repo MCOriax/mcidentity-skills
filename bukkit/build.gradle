@@ -22,6 +22,9 @@ repositories {
 dependencies {
     api project(':api')
     api project(':common')
+    // The MCAgents tool definitions are shaded by the engine jar only. compileOnly
+    // keeps the unpublished tools module out of this module's published POM.
+    compileOnly project(':tools')
 
     compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
@@ -31,6 +34,7 @@ dependencies {
     // server always provides its own copy of the jar.
     compileOnly 'io.lumine:Mythic-Dist:5.13.0'
 
+    testImplementation project(':tools')
     testImplementation 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
     testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
     testImplementation 'io.lumine:Mythic-Dist:5.13.0'
