@@ -9,7 +9,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -74,8 +74,11 @@ class SkillToolsTest {
         assertEquals(tool.getDescription(), proxy.getDescription());
         assertEquals(tool.getCategories(), proxy.getCategories());
         assertEquals(tool.getParametersJsonSchema(), proxy.getParametersJsonSchema());
-        assertEquals(proxy, proxy);
-        assertNotEquals(proxy, MCAgentsToolAdapter.adapt(FakeAITool.class, tool));
+        // Proxy identity: equal to itself, never to another proxy of the same tool.
+        Object self = proxy;
+        Object other = MCAgentsToolAdapter.adapt(FakeAITool.class, tool);
+        assertTrue(proxy.equals(self));
+        assertFalse(proxy.equals(other));
         assertEquals(System.identityHashCode(proxy), proxy.hashCode());
         assertTrue(proxy.toString().contains("get_my_equipped_skills"));
 
