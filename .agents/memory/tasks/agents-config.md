@@ -7,7 +7,9 @@ description: Record of the agents block (model and token, global by default) tha
 
 *Opened on project version 0.4.0.*
 
-**Status:** open — task 1 of 3
+*Closed on version 0.5.0, cut with the owner's approval.*
+
+**Status:** done — 3 of 3
 
 ## Goal
 
@@ -50,9 +52,9 @@ sets the model and key once for the whole server.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Task record | `chore/agents-config-plan` | |
-| 2 | Agents block with global fallback | `feat/agents-config` | |
-| 3 | Release | `release/0.5.0` | |
+| 1 | Task record | `chore/agents-config-plan` | #30 |
+| 2 | Agents block with global fallback | `feat/agents-config` | #31 |
+| 3 | Release | `release/0.5.0` | #32 |
 
 ## Entries
 
@@ -75,3 +77,10 @@ Next: task 2 adds the `agents` block and its resolution.
   the new `AgentsSettingsTest` (4 tests). `bukkit` already had JUnit 6.1.2, so its
   `build.gradle` is unchanged.
 * Next: the release task.
+
+### Task 3 — release/0.5.0
+
+Cut version 0.5.0 with the owner's approval: `project-version` bumped, and
+`wiki/logs/0/5/0/CHANGELOG.md` covers #30 and #31, with its row in the logs index.
+The `PR` column above is filled and the record is closed. Publish tags `v0.5.0` when this
+branch's pull request merges.
