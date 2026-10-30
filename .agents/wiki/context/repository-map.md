@@ -70,5 +70,13 @@ exported jar lands in the root `build/` directory and is a build product, never 
 ## Entry points
 
 Per-platform plugin classes under `platforms:*`, all extending
-`AbstractMCIdentitySkillPlugin` in `bukkit`. The command surface is
-`MCIdentitySkillCommand`; the public integration surface is the `api` module.
+`AbstractMCIdentitySkillPlugin` in `bukkit`, which wires the plugin and delegates the
+hard-dependency checks to `HardDependencies` and the `database` block to
+`config.StorageSettingsReader`. The command surface is `MCIdentitySkillCommand`, a router
+that checks each subcommand's node before calling its handler in `commands.subcommands`
+(`MenuSubcommand`, `InfoSubcommand`, `EquipSubcommand`, `GiveSubcommand`,
+`ClearSubcommand`); the menu click and `/skill equip` share `util.EquipResultMessages`.
+`SkillEquipService` holds the equip rules and `EquippedSkillCodes` the skill-code
+comparison they rely on. In `common.db`, `DatabaseTasks` is the worker pool every backend
+shares and `StoredSkillType` the registry row they read back. The public integration
+surface is the `api` module.
