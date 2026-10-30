@@ -31,6 +31,13 @@ Every other subcommand is administrative and reaches operators only.
 Every node in that table except the first is also granted by
 `mcoriax.mcidentity.skill.admin`.
 
+Each subcommand checks its own node and nothing else: granting
+`mcoriax.mcidentity.skill.command.give` alone lets a helper run `/skill give`
+without the rest of `.admin`. A sender who lacks the node is refused before the
+subcommand does anything. Tab completion and the help text list only the
+subcommands the sender holds the node for, and a click in the menu is refused
+for a player whose `command.gui` node was revoked while the menu was open.
+
 ## Permissions
 
 | Node | Default | Grants |
