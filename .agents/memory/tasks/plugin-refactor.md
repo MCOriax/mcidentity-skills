@@ -7,7 +7,7 @@ description: Record of the command permission audit and the single-responsibilit
 
 *Opened on project version 0.6.0.*
 
-**Status:** in progress — 1 of 3
+**Status:** in progress — 2 of 3
 
 ## Goal
 
@@ -62,3 +62,20 @@ behaviour, config keys, the storage schema, messages, or the `api` module.
 * `MCIdentitySkillCommandTest` and `MCIdentitySkillTabCompleterTest` added;
   `wiki/reference/commands.md` and `wiki/guides/testing.md` updated.
 * Next: task 2 splits the oversized classes.
+
+### Task 2 — refactor/single-responsibility
+
+* `common.db`: `DatabaseTasks` owns the worker pool and the schema/write/read failure
+  rules both `AbstractSqlSkillDB` and `MongoDB` carried; `StoredSkillType` replaces the
+  two anonymous `SkillType` classes.
+* `MCIdentitySkillCommand` became a router over `commands.subcommands`
+  (`MenuSubcommand`, `InfoSubcommand`, `EquipSubcommand`, `GiveSubcommand`,
+  `ClearSubcommand`, behind `SkillSubcommand`); `util.EquipResultMessages` and
+  `OpenSkillGui.open` replace the copies the command and `SkillGuiListener` shared.
+* `EquippedSkillCodes` takes the skill-code comparison out of `SkillEquipService`;
+  `MCIdentitySkillService` fires its two events through one helper.
+* `HardDependencies` and `config.StorageSettingsReader` take the dependency checks and
+  the `database` block out of `AbstractMCIdentitySkillPlugin`.
+* No public `api` type, config key, schema or message changed; `./gradlew build` green.
+  Repository map and `wiki/reference/equipped-skill-storage.md` updated.
+* Next: the release task.

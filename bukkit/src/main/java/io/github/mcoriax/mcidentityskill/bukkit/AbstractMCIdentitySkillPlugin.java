@@ -6,6 +6,7 @@ import io.github.mcoriax.mcidentityskill.bukkit.bridge.mcagents.MCAgentsToolRegi
 import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
 import io.github.mcoriax.mcidentityskill.bukkit.config.AgentsSettings;
 import io.github.mcoriax.mcidentityskill.bukkit.config.MCAgentsGlobal;
+import io.github.mcoriax.mcidentityskill.bukkit.config.StorageSettingsReader;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityProfessionSource;
 import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageManager;
@@ -63,13 +64,6 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
      * to enable rather than failing later with a class-loading error.</p>
      */
     public static final String MINIMUM_CORE_VERSION = "4.2.0";
-
-    /**
-     * The core class whose presence proves the shared scheduler types exist.
-     * Held as a string so naming it never loads it.
-     */
-    private static final String CORE_SCHEDULER_CLASS =
-            "io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler";
 
     /**
      * The runtime facade shared by the listeners and the command; null until
@@ -161,7 +155,7 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
                 ? "global (MCAgents)" : agentsSettings.model(AgentsSettings.Modality.TEXT)));
 
         Plugin corePlugin = getServer().getPluginManager().getPlugin(CORE_PLUGIN_NAME);
-        if (!verifyHardDependencies(corePlugin)) {
+        if (!HardDependencies.verify(corePlugin, getServer().getPluginManager(), getLogger())) {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -215,22 +209,9 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
      * @return The configured backend.
      */
     private IMCIdentitySkillDB setupDatabase() {
-        String type = getConfig().getString("database.type", "sqlite");
-        MCIdentitySkillStorageManager.Settings settings = new MCIdentitySkillStorageManager.Settings(
-                new java.io.File(getDataFolder(),
-                        getConfig().getString("database.sqlite.file", "mcidentityskill.db")).getAbsolutePath(),
-                getConfig().getString("database.mysql.host", "localhost"),
-                getConfig().getInt("database.mysql.port", 3306),
-                getConfig().getString("database.mysql.database", "mcidentityskill"),
-                getConfig().getString("database.mysql.username", "root"),
-                getConfig().getString("database.mysql.password", ""),
-                getConfig().getString("database.mongodb.uri", "mongodb://localhost:27017"),
-                getConfig().getString("database.mongodb.database", "mcidentityskill"),
-                getConfig().getString("central_server.url", ""),
-                getConfig().getString("central_server.token", ""),
-                getConfig().getInt("central_server.timeout_seconds", 10));
-
-        IMCIdentitySkillDB created = MCIdentitySkillStorageManager.create(type, settings);
+        IMCIdentitySkillDB created = MCIdentitySkillStorageManager.create(
+                StorageSettingsReader.type(getConfig()),
+                StorageSettingsReader.read(getConfig(), getDataFolder()));
         created.initializeSchema().exceptionally(error -> {
             getLogger().severe("Could not create the skill schema: " + error.getMessage());
             return null;
@@ -254,12 +235,7 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
      *         older than {@value #MINIMUM_CORE_VERSION}.
      */
     static boolean coreSchedulerAvailable(ClassLoader loader) {
-        try {
-            Class.forName(CORE_SCHEDULER_CLASS, false, loader);
-            return true;
-        } catch (ClassNotFoundException | LinkageError e) {
-            return false;
-        }
+        return HardDependencies.coreSchedulerAvailable(loader);
     }
 
     /**
@@ -272,31 +248,6 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
         SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys(this));
         return new MCIdentitySkillService(this, codec,
                 new DefaultSkillAccessPolicy(professionSource), caster);
-    }
-
-    /**
-     * Verifies that both hard dependencies are present.
-     * <p>
-     * MythicMobs owns every skill behaviour and MCIdentity owns the active
-     * profession a skill item is checked against, so neither can be degraded
-     * away: without them the add-on has nothing to execute and nothing to
-     * restrict against, and refusing to enable is safer than silently letting
-     * every skill through.
-     * </p>
-     * @param corePlugin The resolved MCIdentity plugin, or null when absent.
-     * @return True when both plugins are available.
-     */
-    private boolean verifyHardDependencies(Plugin corePlugin) {
-        boolean satisfied = true;
-        if (corePlugin == null) {
-            getLogger().severe("Required plugin " + CORE_PLUGIN_NAME + " was not found. Disabling...");
-            satisfied = false;
-        }
-        if (getServer().getPluginManager().getPlugin(MYTHICMOBS_PLUGIN_NAME) == null) {
-            getLogger().severe("Required plugin " + MYTHICMOBS_PLUGIN_NAME + " was not found. Disabling...");
-            satisfied = false;
-        }
-        return satisfied;
     }
 
     @Override

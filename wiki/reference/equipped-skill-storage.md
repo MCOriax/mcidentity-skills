@@ -69,7 +69,9 @@ and the other add-ons offer:
 
 The three SQL dialects share every query through `AbstractSqlSkillDB` and differ
 only in schema DDL and upsert syntax. Schema creation is idempotent and runs on
-every start.
+every start. Every backend, MongoDB included, runs its calls on its own worker
+pool through `DatabaseTasks`: a failed write is logged, a failed read is logged
+and returns an empty result, and a failed schema step fails startup's check.
 
 ### MongoDB
 
