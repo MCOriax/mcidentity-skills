@@ -20,11 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Supplier;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -84,9 +79,9 @@ public class MongoDB implements IMCIdentitySkillDB {
     private final MongoDatabase database;
 
     /**
-     * Dedicated executor running every database operation off the game thread.
+     * The worker pool running every database operation off the game thread.
      */
-    private final ExecutorService executor;
+    private final DatabaseTasks tasks;
 
     /**
      * Creates a MongoDB backend for the given connection string.
@@ -97,7 +92,7 @@ public class MongoDB implements IMCIdentitySkillDB {
     public MongoDB(String uri, String dbName) {
         this.mongoClient = MongoClients.create(uri);
         this.database = this.mongoClient.getDatabase(dbName);
-        this.executor = createExecutor();
+        this.tasks = createTasks();
     }
 
     /**
@@ -108,21 +103,16 @@ public class MongoDB implements IMCIdentitySkillDB {
     protected MongoDB(MongoDatabase database) {
         this.mongoClient = null;
         this.database = database;
-        this.executor = createExecutor();
+        this.tasks = createTasks();
     }
 
     /**
-     * Builds the daemon worker pool shared by every operation.
+     * Builds the worker pool shared by every operation.
      *
-     * @return The executor service.
+     * @return The pool, absorbing driver failures on reads and writes.
      */
-    private static ExecutorService createExecutor() {
-        AtomicInteger counter = new AtomicInteger(1);
-        return Executors.newFixedThreadPool(4, runnable -> {
-            Thread thread = new Thread(runnable, "MCIdentitySkill-MongoDB-" + counter.getAndIncrement());
-            thread.setDaemon(true);
-            return thread;
-        });
+    private static DatabaseTasks createTasks() {
+        return new DatabaseTasks(4, "MCIdentitySkill-MongoDB", LOGGER, RuntimeException.class);
     }
 
     /** {@inheritDoc} */
@@ -131,16 +121,14 @@ public class MongoDB implements IMCIdentitySkillDB {
         // A document store needs no schema, and the collection is keyed by _id,
         // which is indexed already. Touching the database here anyway means an
         // unreachable server surfaces at startup rather than on the first click.
-        return CompletableFuture.runAsync(
-                () -> database.getCollection(SKILLS).createIndex(
-                        new Document(SYSTEM_CODE_FIELD, 1), new IndexOptions().unique(true)),
-                executor);
+        return tasks.run(() -> database.getCollection(SKILLS).createIndex(
+                new Document(SYSTEM_CODE_FIELD, 1), new IndexOptions().unique(true)));
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
-        return runAsync(() -> database.getCollection(SKILLS).updateOne(
+        return tasks.write(() -> database.getCollection(SKILLS).updateOne(
                 Filters.eq(SYSTEM_CODE_FIELD, systemCode),
                 Updates.combine(
                         Updates.setOnInsert(SYSTEM_CODE_FIELD, systemCode),
@@ -152,17 +140,11 @@ public class MongoDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Collection<SkillType>> getSkills() {
-        return supplyAsync(Collections.emptyList(), () -> {
+        return tasks.read(Collections.emptyList(), () -> {
             List<SkillType> skills = new ArrayList<>();
             for (Document doc : database.getCollection(SKILLS).find()) {
-                String code = doc.getString(SYSTEM_CODE_FIELD);
-                String name = doc.getString("display_name");
-                String item = doc.getString("item");
-                skills.add(new SkillType() {
-                    @Override public String getSystemCode() { return code; }
-                    @Override public String getDisplayName() { return name; }
-                    @Override public String getItem() { return item; }
-                });
+                skills.add(new StoredSkillType(doc.getString(SYSTEM_CODE_FIELD),
+                        doc.getString("display_name"), doc.getString("item")));
             }
             return skills;
         });
@@ -171,7 +153,7 @@ public class MongoDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid) {
-        return supplyAsync(Collections.emptyMap(), () -> {
+        return tasks.read(Collections.emptyMap(), () -> {
             Map<Integer, String> slots = new HashMap<>();
             Document doc = database.getCollection(EQUIPPED)
                     .find(Filters.eq("_id", identityUuid.toString())).first();
@@ -191,7 +173,7 @@ public class MongoDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem) {
-        return runAsync(() -> {
+        return tasks.write(() -> {
             MongoCollection<Document> equipped = database.getCollection(EQUIPPED);
             String field = SLOTS_FIELD + "." + slot;
             if (skillItem == null) {
@@ -208,48 +190,9 @@ public class MongoDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public void shutdown() {
-        executor.shutdown();
+        tasks.shutdown();
         if (mongoClient != null) {
             mongoClient.close();
         }
-    }
-
-    // --- Internal helpers ---
-
-    /**
-     * Runs a write asynchronously, logging any driver failure without failing
-     * the returned future.
-     *
-     * @param action The action to run.
-     * @return A future that completes once the write finishes.
-     */
-    private CompletableFuture<Void> runAsync(Runnable action) {
-        return CompletableFuture.runAsync(() -> {
-            try {
-                action.run();
-            } catch (RuntimeException e) {
-                LOGGER.log(Level.WARNING, "Skill database write failed", e);
-            }
-        }, executor);
-    }
-
-    /**
-     * Supplies a read asynchronously, returning a fallback on failure.
-     *
-     * @param fallback The value to return if the read fails.
-     * @param action   The action producing the result.
-     * @param <T>      The result type.
-     * @return A future completing with the result, or the fallback on failure.
-     */
-    @SuppressWarnings("unchecked")
-    private <T> CompletableFuture<T> supplyAsync(Object fallback, Supplier<T> action) {
-        return CompletableFuture.supplyAsync(() -> {
-            try {
-                return action.get();
-            } catch (RuntimeException e) {
-                LOGGER.log(Level.WARNING, "Skill database read failed", e);
-                return (T) fallback;
-            }
-        }, executor);
     }
 }
