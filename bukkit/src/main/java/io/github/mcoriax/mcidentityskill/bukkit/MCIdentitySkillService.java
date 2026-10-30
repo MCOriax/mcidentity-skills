@@ -11,10 +11,13 @@ import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import io.github.mcoriax.mcidentityskill.bukkit.util.SkillCooldowns;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
+import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
+import java.util.function.Supplier;
 
 /**
  * The runtime facade every listener and command goes through.
@@ -150,14 +153,7 @@ public final class MCIdentitySkillService {
 
         MCIdentitySkillEquipEvent event =
                 new MCIdentitySkillEquipEvent(player, item, evaluation.skill());
-        plugin.getServer().getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            if (event.getCancelReason() != null) {
-                Messages.error(player, event.getCancelReason());
-            }
-            return false;
-        }
-        return true;
+        return passes(player, event, event::getCancelReason);
     }
 
     /**
@@ -190,11 +186,7 @@ public final class MCIdentitySkillService {
         }
 
         MCIdentitySkillUseEvent event = new MCIdentitySkillUseEvent(player, item, skill);
-        plugin.getServer().getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            if (event.getCancelReason() != null) {
-                Messages.error(player, event.getCancelReason());
-            }
+        if (!passes(player, event, event::getCancelReason)) {
             return false;
         }
 
@@ -205,5 +197,26 @@ public final class MCIdentitySkillService {
 
         cooldowns.start(player.getUniqueId(), skill.skillCode(), skill.cooldownSeconds());
         return true;
+    }
+
+    /**
+     * Fires a cancellable skill event and reports a cancellation to the player.
+     *
+     * @param player       The player acting.
+     * @param event        The event to fire.
+     * @param cancelReason Reads the reason a listener gave, if any.
+     * @param <E>          The event type.
+     * @return True when no listener cancelled the action.
+     */
+    private <E extends Event & Cancellable> boolean passes(Player player, E event,
+                                                            Supplier<String> cancelReason) {
+        plugin.getServer().getPluginManager().callEvent(event);
+        if (!event.isCancelled()) {
+            return true;
+        }
+        if (cancelReason.get() != null) {
+            Messages.error(player, cancelReason.get());
+        }
+        return false;
     }
 }
