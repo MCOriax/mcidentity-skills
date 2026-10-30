@@ -15,10 +15,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -47,9 +43,9 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     private static final Logger LOGGER = Logger.getLogger(AbstractSqlSkillDB.class.getName());
 
     /**
-     * Dedicated executor running every database operation off the game thread.
+     * The worker pool running every database operation off the game thread.
      */
-    private final ExecutorService executor;
+    private final DatabaseTasks tasks;
 
     /**
      * Creates the backend with its own asynchronous executor.
@@ -59,12 +55,7 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
      * @param poolName The base name given to the worker threads.
      */
     protected AbstractSqlSkillDB(int poolSize, String poolName) {
-        AtomicInteger counter = new AtomicInteger(1);
-        this.executor = Executors.newFixedThreadPool(poolSize, runnable -> {
-            Thread thread = new Thread(runnable, poolName + "-" + counter.getAndIncrement());
-            thread.setDaemon(true);
-            return thread;
-        });
+        this.tasks = new DatabaseTasks(poolSize, poolName, LOGGER, SqlFailure.class);
     }
 
     /**
@@ -132,23 +123,19 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> initializeSchema() {
-        return runAsyncOrThrow(conn -> {
-            for (String sql : schemaStatements()) {
-                try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.executeUpdate();
-                } catch (SQLException e) {
-                    if (!isIgnorableSchemaError(e)) {
-                        throw e;
-                    }
-                }
+        return tasks.run(() -> {
+            try (Connection conn = openConnection()) {
+                createSchema(conn);
+            } catch (SQLException e) {
+                throw new IllegalStateException("Failed to initialize the skill database schema", e);
             }
-        }, "Failed to initialize the skill database schema");
+        });
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> createSkill(String systemCode, String displayName, String item) {
-        return runAsync(conn -> {
+        return write(conn -> {
             try (PreparedStatement ps = conn.prepareStatement(insertSkillIgnoreSql())) {
                 ps.setString(1, systemCode);
                 ps.setString(2, displayName);
@@ -161,19 +148,13 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Collection<SkillType>> getSkills() {
-        return supplyAsync(Collections.emptyList(), conn -> {
+        return read(Collections.emptyList(), conn -> {
             List<SkillType> skills = new ArrayList<>();
             String sql = "SELECT system_code, display_name, item FROM identity_skills";
             try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    String code = rs.getString("system_code");
-                    String name = rs.getString("display_name");
-                    String item = rs.getString("item");
-                    skills.add(new SkillType() {
-                        @Override public String getSystemCode() { return code; }
-                        @Override public String getDisplayName() { return name; }
-                        @Override public String getItem() { return item; }
-                    });
+                    skills.add(new StoredSkillType(rs.getString("system_code"),
+                            rs.getString("display_name"), rs.getString("item")));
                 }
             }
             return skills;
@@ -183,7 +164,7 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid) {
-        return supplyAsync(Collections.emptyMap(), conn -> {
+        return read(Collections.emptyMap(), conn -> {
             String sql = "SELECT slot_number, skill_item FROM identity_equipped_skills "
                        + "WHERE identity_uuid = ?";
             Map<Integer, String> slots = new HashMap<>();
@@ -202,7 +183,7 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem) {
-        return runAsync(conn -> {
+        return write(conn -> {
             if (skillItem == null) {
                 String sql = "DELETE FROM identity_equipped_skills "
                            + "WHERE identity_uuid = ? AND slot_number = ?";
@@ -225,10 +206,29 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     /** {@inheritDoc} */
     @Override
     public void shutdown() {
-        executor.shutdown();
+        tasks.shutdown();
     }
 
     // --- Internal helpers ---
+
+    /**
+     * Runs the dialect's schema statements in order, skipping the failures the
+     * dialect declares ignorable.
+     *
+     * @param conn The open connection.
+     * @throws SQLException If a statement fails and is not ignorable.
+     */
+    private void createSchema(Connection conn) throws SQLException {
+        for (String sql : schemaStatements()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.executeUpdate();
+            } catch (SQLException e) {
+                if (!isIgnorableSchemaError(e)) {
+                    throw e;
+                }
+            }
+        }
+    }
 
     /**
      * Runs a connection-scoped write asynchronously, logging any SQL failure
@@ -237,54 +237,54 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
      * @param action The action to run with an open connection.
      * @return A future that completes once the write finishes.
      */
-    protected CompletableFuture<Void> runAsync(SqlConsumer action) {
-        return CompletableFuture.runAsync(() -> {
-            try (Connection conn = openConnection()) {
-                action.accept(conn);
-            } catch (SQLException e) {
-                LOGGER.log(Level.WARNING, "Skill database write failed", e);
-            }
-        }, executor);
-    }
-
-    /**
-     * Runs a connection-scoped write asynchronously, wrapping any SQL failure
-     * in an unchecked exception so the returned future completes exceptionally.
-     *
-     * @param action         The action to run with an open connection.
-     * @param failureMessage The message for the wrapping exception.
-     * @return A future that completes once the write finishes.
-     */
-    protected CompletableFuture<Void> runAsyncOrThrow(SqlConsumer action, String failureMessage) {
-        return CompletableFuture.runAsync(() -> {
-            try (Connection conn = openConnection()) {
-                action.accept(conn);
-            } catch (SQLException e) {
-                throw new RuntimeException(failureMessage, e);
-            }
-        }, executor);
+    private CompletableFuture<Void> write(SqlConsumer action) {
+        return tasks.write(() -> withConnection(conn -> {
+            action.accept(conn);
+            return null;
+        }));
     }
 
     /**
      * Supplies a connection-scoped read asynchronously, returning a fallback on
-     * failure so a briefly unreachable database shows an empty result rather
-     * than breaking the caller.
+     * failure.
      *
      * @param fallback The value to return if the read fails.
      * @param action   The action that produces the result from an open connection.
      * @param <T>      The result type.
      * @return A future that completes with the result, or the fallback on failure.
      */
-    @SuppressWarnings("unchecked")
-    protected <T> CompletableFuture<T> supplyAsync(Object fallback, SqlFunction<T> action) {
-        return CompletableFuture.supplyAsync(() -> {
-            try (Connection conn = openConnection()) {
-                return action.apply(conn);
-            } catch (SQLException e) {
-                LOGGER.log(Level.WARNING, "Skill database read failed", e);
-                return (T) fallback;
-            }
-        }, executor);
+    private <T> CompletableFuture<T> read(T fallback, SqlFunction<T> action) {
+        return tasks.read(fallback, () -> withConnection(action));
+    }
+
+    /**
+     * Runs an action on a fresh connection, closing it afterwards.
+     *
+     * @param action The action.
+     * @param <T>    The result type.
+     * @return The action's result.
+     * @throws SqlFailure If the connection or a statement fails.
+     */
+    private <T> T withConnection(SqlFunction<T> action) {
+        try (Connection conn = openConnection()) {
+            return action.apply(conn);
+        } catch (SQLException e) {
+            throw new SqlFailure(e);
+        }
+    }
+
+    /**
+     * A SQL failure carried out of a connection-scoped action, so the shared
+     * pool can log it as this backend's driver failure.
+     */
+    private static final class SqlFailure extends RuntimeException {
+
+        /**
+         * @param cause The SQL failure.
+         */
+        SqlFailure(SQLException cause) {
+            super(cause.getMessage(), cause);
+        }
     }
 
     /**
