@@ -1,0 +1,70 @@
+package io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands;
+
+import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
+import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.CreateSkillItem;
+import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
+import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
+import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+/**
+ * {@code /skill give <player> <skill> <profession> [cooldown]}: creates a
+ * skill item and gives it to an online player.
+ */
+public final class GiveSubcommand implements SkillSubcommand {
+
+    /**
+     * The runtime facade writing the item.
+     */
+    private final MCIdentitySkillService service;
+
+    /**
+     * Used to validate skill IDs at creation time.
+     */
+    private final MythicSkillCaster caster;
+
+    /**
+     * @param service The runtime facade.
+     * @param caster  Used to validate skill IDs at creation time.
+     */
+    public GiveSubcommand(MCIdentitySkillService service, MythicSkillCaster caster) {
+        this.service = service;
+        this.caster = caster;
+    }
+
+    @Override
+    public String permission() {
+        return Permissions.GIVE;
+    }
+
+    @Override
+    public void execute(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            Messages.error(sender, "Usage: /skill give <player> <skill> <profession> [cooldown]");
+            return;
+        }
+
+        Player target = sender.getServer().getPlayerExact(args[1]);
+        if (target == null) {
+            Messages.error(sender, "Player '" + args[1] + "' is not online.");
+            return;
+        }
+
+        int cooldown = 0;
+        if (args.length >= 5) {
+            try {
+                cooldown = Integer.parseInt(args[4]);
+            } catch (NumberFormatException e) {
+                Messages.error(sender, "Cooldown must be a whole number of seconds: " + args[4]);
+                return;
+            }
+        }
+
+        if (CreateSkillItem.execute(service, caster, target, args[2], args[3], cooldown)
+                && !sender.equals(target)) {
+            Messages.success(sender, "Gave a " + Messages.sanitize(args[3])
+                    + " skill item to " + target.getName() + ".");
+        }
+    }
+}

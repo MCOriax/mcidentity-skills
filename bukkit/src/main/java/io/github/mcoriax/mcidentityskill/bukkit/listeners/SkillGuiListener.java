@@ -1,12 +1,12 @@
 package io.github.mcoriax.mcidentityskill.bukkit.listeners;
 
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.OpenSkillGui;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
+import io.github.mcoriax.mcidentityskill.bukkit.util.EquipResultMessages;
 import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -37,6 +37,12 @@ import java.util.Objects;
  * a second opinion.</p>
  */
 public final class SkillGuiListener implements Listener {
+
+    /**
+     * The duplicate-skill refusal worded for the menu.
+     */
+    private static final String DUPLICATE_MESSAGE =
+            "You already have that skill equipped. A skill can only be held in one slot.";
 
     /**
      * Equip rules and slot reads.
@@ -114,28 +120,8 @@ public final class SkillGuiListener implements Listener {
 
         equipService.equip(player, skillSlot, held).thenAccept(result ->
                 Schedulers.runForEntity(player, () -> {
-                    switch (result) {
-                        case EQUIPPED -> {
-                            held.setAmount(held.getAmount() - 1);
-                            Messages.info(player, "Skill equipped into slot " + skillSlot
-                                    + ". Equipped skills are permanent.");
-                            reopen(player);
-                        }
-                        case SLOT_OCCUPIED -> Messages.error(player, "Slot " + skillSlot
-                                + " already holds a skill, and equipped skills cannot be removed.");
-                        case DUPLICATE_SKILL -> Messages.error(player,
-                                "You already have that skill equipped. A skill can only be"
-                                        + " held in one slot.");
-                        case INVALID_SLOT -> Messages.error(player,
-                                "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
-                        case NO_IDENTITY -> Messages.error(player,
-                                "You must be wearing an identity to equip a skill.");
-                        case BASE_PROFESSION -> Messages.error(player,
-                                "Your base " + ActiveIdentity.BASE_PROFESSION
-                                        + " identity cannot equip skills."
-                                        + " Wear an identity with a profession first.");
-                        case UNREADABLE_ITEM -> Messages.error(player,
-                                "That item could not be stored.");
+                    if (EquipResultMessages.apply(player, held, skillSlot, result, DUPLICATE_MESSAGE)) {
+                        reopen(player);
                     }
                 }));
     }
@@ -143,20 +129,11 @@ public final class SkillGuiListener implements Listener {
     /**
      * Redraws the menu so the slot just filled shows its skill.
      *
-     * <p>Re-read rather than patched in place: the stored rows are the truth
-     * about what is equipped, and a menu built from anything else could show a
-     * slot as filled that storage never accepted.</p>
-     *
      * @param player The player whose menu is open.
      */
     private void reopen(Player player) {
-        ActiveIdentity identity = equipService.activeIdentity(player).orElse(null);
-        if (identity == null) {
-            return;
-        }
-        equipService.equipped(identity.identityUuid()).thenAccept(equipped ->
-                Schedulers.runForEntity(player, () ->
-                        OpenSkillGui.show(player, identity, equipped)));
+        equipService.activeIdentity(player).ifPresent(identity ->
+                OpenSkillGui.open(equipService, player, identity));
     }
 
     /**
