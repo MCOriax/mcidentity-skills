@@ -28,17 +28,23 @@ public final class SendHelp {
                 + ChatColor.DARK_GRAY + " — open your skill menu, then click an empty"
                 + " slot while holding a skill item to equip it");
 
-        if (!sender.hasPermission(Permissions.ADMIN)) {
-            return;
-        }
+        line(sender, Permissions.INFO, "/skill info", "show what the item in your hand stores");
+        line(sender, Permissions.EQUIP, "/skill equip <slot>", "equip the held skill permanently into a slot");
+        line(sender, Permissions.GIVE, "/skill give <player> <skill> <profession> [cooldown]",
+                "create a skill item");
+        line(sender, Permissions.CLEAR, "/skill clear", "strip skill data from the item in your hand");
+    }
 
-        sender.sendMessage(ChatColor.GRAY + "  /skill info"
-                + ChatColor.DARK_GRAY + " — show what the item in your hand stores");
-        sender.sendMessage(ChatColor.GRAY + "  /skill equip <slot>"
-                + ChatColor.DARK_GRAY + " — equip the held skill permanently into a slot");
-        sender.sendMessage(ChatColor.GRAY + "  /skill give <player> <skill> <profession> [cooldown]"
-                + ChatColor.DARK_GRAY + " — create a skill item");
-        sender.sendMessage(ChatColor.GRAY + "  /skill clear"
-                + ChatColor.DARK_GRAY + " — strip skill data from the item in your hand");
+    /**
+     * Sends one administrative help line, only to a sender holding its node.
+     * @param sender      The recipient.
+     * @param node        The node the subcommand checks.
+     * @param usage       The command syntax.
+     * @param description What the subcommand does.
+     */
+    private static void line(CommandSender sender, String node, String usage, String description) {
+        if (sender.hasPermission(node)) {
+            sender.sendMessage(ChatColor.GRAY + "  " + usage + ChatColor.DARK_GRAY + " — " + description);
+        }
     }
 }
