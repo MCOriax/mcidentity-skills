@@ -2,17 +2,14 @@ package io.github.mcoriax.mcidentityskill.bukkit;
 
 import io.github.mcoriax.mcidentityskill.api.IdentitySource;
 import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
-import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
 import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.io.IOException;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -57,9 +54,9 @@ public final class SkillEquipService {
     private final MCIdentitySkillStorageProvider provider;
 
     /**
-     * Reads the skill code off an item, which is where it lives.
+     * Reads and compares the skill codes items carry, which is where they live.
      */
-    private final SkillItemCodec codec;
+    private final EquippedSkillCodes skillCodes;
 
     /**
      * @param identitySource Resolves the player's active identity.
@@ -70,7 +67,7 @@ public final class SkillEquipService {
                              SkillItemCodec codec) {
         this.identitySource = Objects.requireNonNull(identitySource, "identitySource");
         this.provider = Objects.requireNonNull(provider, "provider");
-        this.codec = Objects.requireNonNull(codec, "codec");
+        this.skillCodes = new EquippedSkillCodes(Objects.requireNonNull(codec, "codec"));
     }
 
     /**
@@ -130,7 +127,7 @@ public final class SkillEquipService {
         // Read before anything is stored: an item whose skill code cannot be
         // read cannot be compared against the filled slots either, and a
         // restriction that cannot be proved denies.
-        String incomingCode = skillCodeOf(skillItem);
+        String incomingCode = skillCodes.codeOf(skillItem);
         if (incomingCode == null) {
             return CompletableFuture.completedFuture(EquipResult.UNREADABLE_ITEM);
         }
@@ -147,7 +144,7 @@ public final class SkillEquipService {
             if (equipped.containsKey(slot)) {
                 return CompletableFuture.completedFuture(EquipResult.SLOT_OCCUPIED);
             }
-            return holdsSkill(player, equipped, incomingCode).thenCompose(held -> {
+            return skillCodes.held(player, equipped, incomingCode).thenCompose(held -> {
                 if (held) {
                     return CompletableFuture.completedFuture(EquipResult.DUPLICATE_SKILL);
                 }
@@ -158,81 +155,15 @@ public final class SkillEquipService {
     }
 
     /**
-     * Whether an identity already holds a skill code in one of its slots.
-     *
-     * <p>The slots hold whole items, so answering this means decoding them and
-     * reading each one's code — the item is where a skill's code lives, and
-     * nothing else records it. Decoding touches the server's item factory, so it
-     * happens on the thread that owns the player rather than on the storage
-     * thread the read completed on.</p>
-     *
-     * <p>An entry that cannot be decoded, and a player whose thread has retired,
-     * both count as a match. Neither can be compared, and allowing the equip
-     * would assert the slots differ without having checked.</p>
-     *
-     * @param player    The player whose thread owns the decode.
-     * @param equipped  Slot number to Base64 skill item.
-     * @param skillCode The code being equipped, already normalised.
-     * @return A future completing with true when the skill is already held.
-     */
-    private CompletableFuture<Boolean> holdsSkill(Player player, Map<Integer, String> equipped,
-                                                  String skillCode) {
-        if (equipped.isEmpty()) {
-            return CompletableFuture.completedFuture(false);
-        }
-
-        CompletableFuture<Boolean> answer = new CompletableFuture<>();
-        Schedulers.runForEntity(player, () -> {
-            for (Map.Entry<Integer, String> entry : equipped.entrySet()) {
-                ItemStack stored;
-                try {
-                    stored = ItemStackSerializer.deserialize(entry.getValue());
-                } catch (IOException | ClassNotFoundException | RuntimeException e) {
-                    LOGGER.log(Level.WARNING, "Equipped skill in slot " + entry.getKey()
-                            + " could not be decoded; refusing the equip", e);
-                    answer.complete(true);
-                    return;
-                }
-                if (matchesSkillCode(stored, skillCode)) {
-                    answer.complete(true);
-                    return;
-                }
-            }
-            answer.complete(false);
-        }, () -> answer.complete(true));
-        return answer;
-    }
-
-    /**
      * Whether a stored item carries the skill code being equipped.
-     *
-     * <p>Package-private so the comparison can be exercised on its own: the
-     * decoding around it needs a running server, but the rule it implements —
-     * two spellings of one code are one skill — does not.</p>
      *
      * @param stored    An item already in a slot; may be null.
      * @param skillCode The normalised code being equipped.
      * @return True when the stored item is the same skill.
+     * @see EquippedSkillCodes#matches(ItemStack, String)
      */
     boolean matchesSkillCode(ItemStack stored, String skillCode) {
-        return skillCode.equals(skillCodeOf(stored));
-    }
-
-    /**
-     * The normalised skill code an item carries, or null when it carries none.
-     *
-     * <p>Normalised so two spellings of one skill cannot occupy two slots: a
-     * code is a MythicMobs ID typed by hand into a command, and
-     * {@code Quarry_Sense} and {@code quarry_sense} name the same skill.</p>
-     *
-     * @param item The item to read; may be null.
-     * @return The lower-cased skill code, or null.
-     */
-    private String skillCodeOf(ItemStack item) {
-        return codec.read(item)
-                .map(SkillData::skillCode)
-                .map(code -> code.trim().toLowerCase(Locale.ROOT))
-                .orElse(null);
+        return skillCodes.matches(stored, skillCode);
     }
 
     /**
