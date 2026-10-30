@@ -5,6 +5,7 @@ import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.OpenSkillGui;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
+import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.entity.Player;
@@ -79,6 +80,13 @@ public final class SkillGuiListener implements Listener {
         }
 
         int skillSlot = SkillGuiLayout.skillSlot(slot);
+        // The menu is the player's equip surface and /skill only opens it for a
+        // holder of the menu node. Checked again here so a node revoked while
+        // the menu is open stops the equip too.
+        if (skillSlot > 0 && !player.hasPermission(Permissions.GUI)) {
+            Messages.error(player, "You do not have permission to do that.");
+            return;
+        }
         if (skillSlot > 0) {
             equipHeld(player, skillSlot);
         }

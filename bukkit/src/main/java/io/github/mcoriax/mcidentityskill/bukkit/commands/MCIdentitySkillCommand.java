@@ -35,7 +35,8 @@ import java.util.Objects;
 public final class MCIdentitySkillCommand implements CommandExecutor {
 
     /**
-     * Permission required by the administrative subcommands.
+     * The parent node granting every administrative subcommand. Each
+     * subcommand checks its own child node, which this parent grants.
      */
     public static final String ADMIN_PERMISSION = Permissions.ADMIN;
 
@@ -65,14 +66,14 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
         // The bare command is the player's whole surface, so it opens the menu
         // rather than printing a list of subcommands they cannot run.
         if (args.length == 0) {
-            return require(sender, Permissions.GUI) && handleGui(sender);
+            return denied(sender, Permissions.GUI) || handleGui(sender);
         }
 
         return switch (args[0].toLowerCase()) {
-            case "info" -> require(sender, Permissions.INFO) && handleInfo(sender);
-            case "give" -> require(sender, Permissions.GIVE) && handleGive(sender, args);
-            case "clear" -> require(sender, Permissions.CLEAR) && handleClear(sender);
-            case "equip" -> require(sender, Permissions.EQUIP) && handleEquip(sender, args);
+            case "info" -> denied(sender, Permissions.INFO) || handleInfo(sender);
+            case "give" -> denied(sender, Permissions.GIVE) || handleGive(sender, args);
+            case "clear" -> denied(sender, Permissions.CLEAR) || handleClear(sender);
+            case "equip" -> denied(sender, Permissions.EQUIP) || handleEquip(sender, args);
             default -> {
                 SendHelp.execute(sender);
                 yield true;
@@ -101,10 +102,6 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
      * @return Always true; usage problems are reported directly.
      */
     private boolean handleGive(CommandSender sender, String[] args) {
-        if (!sender.hasPermission(ADMIN_PERMISSION)) {
-            Messages.error(sender, "You do not have permission to create skill items.");
-            return true;
-        }
         if (args.length < 4) {
             Messages.error(sender, "Usage: /skill give <player> <skill> <profession> [cooldown]");
             return true;
@@ -142,10 +139,6 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     private boolean handleClear(CommandSender sender) {
         if (!(sender instanceof Player player)) {
             Messages.error(sender, "Only a player can clear a held item.");
-            return true;
-        }
-        if (!player.hasPermission(ADMIN_PERMISSION)) {
-            Messages.error(player, "You do not have permission to edit skill items.");
             return true;
         }
 
@@ -268,18 +261,20 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     }
 
     /**
-     * Checks a permission, telling the sender when they lack it.
+     * Refuses a sender that lacks a permission node, telling them so.
      *
-     * <p>Returns true on success so a dispatch arm can read
-     * {@code require(...) && handle(...)} and short-circuit cleanly.</p>
+     * <p>Returns true when the sender is refused, so a dispatch arm reads
+     * {@code denied(...) || handle(...)} and the handler never runs for a
+     * sender without the node. Each subcommand checks its own node; the
+     * {@code .admin} and {@code .*} parents grant those nodes as children.</p>
      *
      * @param sender The command sender.
      * @param node   The permission node required.
-     * @return True when the sender holds the node.
+     * @return True when the sender lacks the node and was refused.
      */
-    private boolean require(CommandSender sender, String node) {
+    private static boolean denied(CommandSender sender, String node) {
         if (sender.hasPermission(node)) {
-            return true;
+            return false;
         }
         Messages.error(sender, "You do not have permission to do that.");
         return true;
