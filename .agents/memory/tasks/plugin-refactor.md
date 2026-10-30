@@ -7,7 +7,9 @@ description: Record of the command permission audit and the single-responsibilit
 
 *Opened on project version 0.6.0.*
 
-**Status:** in progress — 2 of 3
+*Closed on version 0.7.0, cut with the owner's approval.*
+
+**Status:** done — 3 of 3
 
 ## Goal
 
@@ -40,9 +42,9 @@ behaviour, config keys, the storage schema, messages, or the `api` module.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Command permissions | `refactor/command-permissions` | |
-| 2 | Single-responsibility split | `refactor/single-responsibility` | |
-| 3 | Release | `release/0.7.0` | |
+| 1 | Command permissions | `refactor/command-permissions` | #36 |
+| 2 | Single-responsibility split | `refactor/single-responsibility` | #37 |
+| 3 | Release | `release/0.7.0` | #38 |
 
 ## Entries
 
@@ -79,3 +81,10 @@ behaviour, config keys, the storage schema, messages, or the `api` module.
 * No public `api` type, config key, schema or message changed; `./gradlew build` green.
   Repository map and `wiki/reference/equipped-skill-storage.md` updated.
 * Next: the release task.
+
+### Task 3 — release/0.7.0
+
+Cut version 0.7.0 with the owner's approval: `project-version` bumped, and
+`wiki/logs/0/7/0/CHANGELOG.md` covers #36 and #37, with its row in the logs index (the
+missing 0.6.0 row was added alongside). The `PR` column above is filled and the record is
+closed. Publish tags `v0.7.0` when this branch's pull request merges.
