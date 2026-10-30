@@ -1,9 +1,10 @@
 package io.github.mcoriax.mcidentityskill.bukkit.gui;
 
 import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
 import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
-import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -65,6 +66,23 @@ public final class OpenSkillGui {
 
         gui.setItem(SkillGuiLayout.CLOSE_SLOT, pane(Material.BARRIER, ChatColor.RED + "Close"));
         return gui;
+    }
+
+    /**
+     * Reads an identity's equipped skills and shows the menu on the player's
+     * thread once they arrive.
+     *
+     * <p>Re-read rather than patched in place: the stored rows are the truth
+     * about what is equipped, and a menu built from anything else could show a
+     * slot as filled that storage never accepted.</p>
+     *
+     * @param equipService The slot reads.
+     * @param player       The viewer.
+     * @param identity     The identity whose slots are shown.
+     */
+    public static void open(SkillEquipService equipService, Player player, ActiveIdentity identity) {
+        equipService.equipped(identity.identityUuid()).thenAccept(equipped ->
+                Schedulers.runForEntity(player, () -> show(player, identity, equipped)));
     }
 
     /**
