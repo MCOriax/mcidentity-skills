@@ -5,7 +5,7 @@ description: Task record for moving mcidentity-skill's root build.gradle onto th
 
 # Gradle plugin adoption
 
-**Status:** in progress
+**Status:** done
 
 ## Goal
 
@@ -35,9 +35,9 @@ The owner was away and asked for the recommended option at every fork.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Plan and task record | `plan/gradle-plugin-adoption` | |
-| 2 | Apply the convention plugin | `build/gradle-plugin` | |
-| 3 | Release 0.7.1 | `release/0.7.1` | |
+| 1 | Plan and task record | `plan/gradle-plugin-adoption` | #39 |
+| 2 | Apply the convention plugin | `build/gradle-plugin` | #40 |
+| 3 | Release 0.7.1 | `release/0.7.1` | #41 |
 
 ## Progress
 
@@ -51,3 +51,8 @@ Wrote this record.
 `build.gradle` is now the plugin plus `mcengineBuild { }`; module builds dropped the
 Shadow version. Kept the MCIdentity GitHub Packages repository in the root build's `allprojects { repositories { } }`, and Shadow 9.6.1 (newer than the plugin's 9.4.1) through `id 'com.gradleup.shadow' version '9.6.1' apply false` in the root `plugins { }`. Verified locally with `./gradlew build` against the plugin
 published to Maven Local.
+
+### Task 3 — release/0.7.1
+
+`project-version` → 0.7.1, `wiki/logs/0/7/1/CHANGELOG.md`, the log index row
+where the repository keeps one, and the PR column. Record closed.
