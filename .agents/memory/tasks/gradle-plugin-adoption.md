@@ -44,3 +44,10 @@ The owner was away and asked for the recommended option at every fork.
 ### Task 1 — plan/gradle-plugin-adoption
 
 Wrote this record.
+
+### Task 2 — build/gradle-plugin
+
+`settings.gradle` gained the `pluginManagement` repository for the plugin; the root
+`build.gradle` is now the plugin plus `mcengineBuild { }`; module builds dropped the
+Shadow version. Kept the MCIdentity GitHub Packages repository in the root build's `allprojects { repositories { } }`, and Shadow 9.6.1 (newer than the plugin's 9.4.1) through `id 'com.gradleup.shadow' version '9.6.1' apply false` in the root `plugins { }`. Verified locally with `./gradlew build` against the plugin
+published to Maven Local.
