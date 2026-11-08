@@ -17,6 +17,7 @@ commit.
 
 | Version | Summary | Files |
 |---|---|---|
+| [`0/7/1`](../../wiki/logs/0/7/1/CHANGELOG.md) | The build applies the shared `io.github.mcengine.build-logic` Gradle convention plugin. | `CHANGELOG.md` |
 | [`0/7/0`](../../wiki/logs/0/7/0/CHANGELOG.md) | Every `/skill` subcommand requires its own permission node, and the oversized classes are split into single-responsibility files. | `CHANGELOG.md` |
 | [`0/6/0`](../../wiki/logs/0/6/0/CHANGELOG.md) | Each of the nine `agents` modalities read on its own, resolving `global` from MCAgents 6.3.0. | `CHANGELOG.md` |
 | [`0/5/0`](../../wiki/logs/0/5/0/CHANGELOG.md) | An `agents` block whose model and key default to `global`, shared with MCAgents 6.2.0. | `CHANGELOG.md` |
