@@ -30,10 +30,23 @@ libraries:
   - org.mongodb:mongodb-driver-sync:5.9.1
 
 permissions:
+  mcoriax.mcidentity.skill.tool.*:
+    description: Every MCIdentitySkill AI tool every player may use. MCAgents only offers a player the tools they are OP for or hold the node of.
+    default: true
+    children:
+      mcoriax.mcidentity.skill.tool.get_my_equipped_skills: true
+      mcoriax.mcidentity.skill.tool.get_my_skill_cooldowns: true
+  mcoriax.mcidentity.skill.tool.get_my_equipped_skills:
+    description: Let the AI read your equipped skills.
+    default: true
+  mcoriax.mcidentity.skill.tool.get_my_skill_cooldowns:
+    description: Let the AI read your skill cooldowns.
+    default: true
   mcoriax.mcidentity.skill.*:
     description: Grants every skill command, player and administrative alike
     default: op
     children:
+      mcoriax.mcidentity.skill.tool.*: true
       mcoriax.mcidentity.skill.command.gui: true
       mcoriax.mcidentity.skill.admin: true
 

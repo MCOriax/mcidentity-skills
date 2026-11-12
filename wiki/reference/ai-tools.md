@@ -40,3 +40,17 @@ At enable time the `bukkit` module looks up the MCAgents plugin, loads its
 that interface, and calls `registerTool` on the MCAgents provider. The slot read is
 asynchronous and stored items are decoded on the thread that owns the player, so the
 tools are safe on Folia.
+
+## Permissions
+
+Every tool has a permission node. MCAgents 6.9.0 and later only offer a player the
+tools they are OP for or hold the node of, so nobody spends tokens on a tool they cannot
+use, and they check the node again when the tool runs. The server caller is never
+restricted. Older MCAgents versions ignore the nodes.
+
+| Tool | Node | Default |
+|---|---|---|
+| `get_my_equipped_skills` | `mcoriax.mcidentity.skill.tool.get_my_equipped_skills` | `true` |
+| `get_my_skill_cooldowns` | `mcoriax.mcidentity.skill.tool.get_my_skill_cooldowns` | `true` |
+
+`mcoriax.mcidentity.skill.tool.*` grants every tool with a `true` default; deny one node to hide that tool from a player.
