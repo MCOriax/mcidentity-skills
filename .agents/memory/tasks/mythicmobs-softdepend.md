@@ -5,9 +5,9 @@ description: Task record for letting MCIdentitySkill enable without MythicMobs, 
 
 # MythicMobs as a soft dependency
 
-**Status:** in progress
+**Status:** done
 
-*Opened on project version 0.8.0.*
+*Opened on project version 0.8.0; closed on 0.8.1.*
 
 ## Goal
 
@@ -39,9 +39,9 @@ was not the cause.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Record the plan | `plan/mythicmobs-softdepend` | |
-| 2 | Make MythicMobs optional | `fix/mythicmobs-softdepend` | |
-| 3 | Release 0.8.1 | `release/0.8.1` | |
+| 1 | Record the plan | `plan/mythicmobs-softdepend` | #45 |
+| 2 | Make MythicMobs optional | `fix/mythicmobs-softdepend` | #46 |
+| 3 | Release 0.8.1 | `release/0.8.1` | #47 |
 
 ## Decisions taken while the owner was away
 
@@ -67,3 +67,8 @@ Recorded the finding and the plan.
   `dependencies/hard-dependencies.md` now say MythicMobs is optional.
 * `./gradlew build` passes, 17 test classes, no failures. A live Paper start
   was not run here.
+
+### Task 3 — release/0.8.1
+
+Set `project-version` to 0.8.1, added `wiki/logs/0/8/1/CHANGELOG.md`, and filled the PR
+column.
