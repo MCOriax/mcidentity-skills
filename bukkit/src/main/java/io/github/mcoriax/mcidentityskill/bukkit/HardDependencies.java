@@ -6,13 +6,15 @@ import org.bukkit.plugin.PluginManager;
 import java.util.logging.Logger;
 
 /**
- * Checks the plugins this add-on cannot run without.
+ * Checks the plugins this add-on depends on.
  *
- * <p>MythicMobs owns every skill behaviour and MCIdentity owns the active
- * profession a skill item is checked against, so neither can be degraded
- * away: without them the add-on has nothing to execute and nothing to
- * restrict against, and refusing to enable is safer than silently letting
- * every skill through.</p>
+ * <p>MCIdentity owns the active profession a skill item is checked against, so
+ * it cannot be degraded away: without it there is nothing to restrict against,
+ * and refusing to enable is safer than silently letting every skill through.</p>
+ *
+ * <p>MythicMobs owns every skill behaviour but is optional: without it the
+ * add-on still enables, so its data folder and config are written, and every
+ * cast is refused rather than allowed. Its absence is logged as a warning.</p>
  */
 final class HardDependencies {
 
@@ -44,25 +46,34 @@ final class HardDependencies {
     }
 
     /**
-     * Verifies that both hard dependencies are present, logging each one missing.
+     * Verifies that the hard dependency is present, and warns when the optional
+     * MythicMobs is missing.
      *
      * @param corePlugin    The resolved MCIdentity plugin, or null when absent.
      * @param pluginManager The server's plugin manager.
      * @param logger        The add-on's logger.
-     * @return True when both plugins are available.
+     * @return True when MCIdentity is available; MythicMobs never fails it.
      */
     static boolean verify(Plugin corePlugin, PluginManager pluginManager, Logger logger) {
-        boolean satisfied = true;
+        if (!mythicMobsEnabled(pluginManager)) {
+            logger.warning("Optional plugin " + AbstractMCIdentitySkillPlugin.MYTHICMOBS_PLUGIN_NAME
+                    + " was not found. The plugin stays enabled, but skill items cannot be cast until it is installed.");
+        }
         if (corePlugin == null) {
             logger.severe("Required plugin " + AbstractMCIdentitySkillPlugin.CORE_PLUGIN_NAME
                     + " was not found. Disabling...");
-            satisfied = false;
+            return false;
         }
-        if (pluginManager.getPlugin(AbstractMCIdentitySkillPlugin.MYTHICMOBS_PLUGIN_NAME) == null) {
-            logger.severe("Required plugin " + AbstractMCIdentitySkillPlugin.MYTHICMOBS_PLUGIN_NAME
-                    + " was not found. Disabling...");
-            satisfied = false;
-        }
-        return satisfied;
+        return true;
+    }
+
+    /**
+     * Whether MythicMobs is installed and enabled.
+     *
+     * @param pluginManager The server's plugin manager.
+     * @return True when MythicMobs can be called.
+     */
+    static boolean mythicMobsEnabled(PluginManager pluginManager) {
+        return pluginManager.isPluginEnabled(AbstractMCIdentitySkillPlugin.MYTHICMOBS_PLUGIN_NAME);
     }
 }

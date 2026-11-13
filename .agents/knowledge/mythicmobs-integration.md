@@ -5,7 +5,7 @@ description: How skill items reach MythicMobs, and the boundary this plugin must
 
 # Knowledge: MythicMobs Integration
 
-MythicMobs is a **hard dependency**. It owns every skill behaviour; this plugin
+MythicMobs is a **soft dependency**. It owns every skill behaviour; this plugin
 owns only who may cast what.
 
 ## The boundary
@@ -21,9 +21,11 @@ owns only who may cast what.
 
 ## Failure handling
 
-* MythicMobs being absent is a startup failure, not a runtime fallback: the
-  plugin refuses to enable rather than silently allowing skills that do nothing.
-  Its `plugin.yml` `depend` entry makes the server enforce load order.
+* MythicMobs being absent is a runtime refusal, not a startup failure. It is
+  listed under `softdepend` so it enables first when present. Without it the
+  plugin enables and writes its data folder; `MythicSkillCaster` checks that
+  MythicMobs is enabled before touching any MythicMobs class, refuses every cast,
+  and logs the reason once. A skill is never let through, only never cast.
 * An unknown or misspelled skill ID is a **runtime** condition and must degrade
   safely: log it, tell the player the skill could not be cast, and never let the
   exception escape onto the game thread. See

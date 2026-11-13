@@ -53,3 +53,17 @@ was not the cause.
 ### Task 1 — plan/mythicmobs-softdepend
 
 Recorded the finding and the plan.
+
+### Task 2 — fix/mythicmobs-softdepend
+
+* MythicMobs moved from `depend:` to `softdepend:` in all four `plugin.yml`.
+* `HardDependencies.verify` warns on a missing MythicMobs and fails only on a
+  missing MCIdentity; `mythicMobsEnabled` is the one presence check.
+* `MythicSkillCaster` takes a `BooleanSupplier` and refuses every cast and
+  lookup while MythicMobs is not enabled, logging the reason once.
+  `MythicSkillCasterTest` covers it.
+* The human wiki (`mythicmobs.md`, `installation.md`, `architecture.md`) and
+  the agent files `knowledge/mythicmobs-integration.md` and
+  `dependencies/hard-dependencies.md` now say MythicMobs is optional.
+* `./gradlew build` passes, 17 test classes, no failures. A live Paper start
+  was not run here.

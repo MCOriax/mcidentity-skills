@@ -1,22 +1,27 @@
 ---
 name: hard-dependencies
-description: Policy for the two hard plugin dependencies, MCIdentity and MythicMobs.
+description: Policy for the hard plugin dependency MCIdentity, and the soft dependency MythicMobs.
 ---
 
 # Dependencies: Hard Plugin Dependencies
 
-This plugin has exactly two hard dependencies, both declared under `depend:` in
-every `plugin.yml` so the server enforces load order.
+This plugin has exactly one hard dependency, declared under `depend:` in every
+`plugin.yml`. MythicMobs is declared under `softdepend:` so it still enables
+first when present.
 
-| Plugin | Owns | Without it |
-|---|---|---|
-| `MCIdentity` | The player's active identity and profession | Nothing to restrict against |
-| `MythicMobs` | Every skill behaviour | Nothing to cast |
+| Plugin | Kind | Owns | Without it |
+|---|---|---|---|
+| `MCIdentity` | hard | The player's active identity and profession | Nothing to restrict against; the plugin disables itself |
+| `MythicMobs` | soft | Every skill behaviour | The plugin enables and writes its config; every cast is refused |
 
 ## Rules
 
-* Both are verified at enable time. A missing plugin logs a severe message and
+* MCIdentity is verified at enable time. Missing, it logs a severe message and
   disables this plugin — it never degrades into "allow everything".
+* MythicMobs is checked at enable time and before every call. Missing, it logs
+  a warning and every cast is refused. MythicMobs was made soft in 0.8.1 because
+  a hard `depend` stopped the server loading the plugin at all, so no data
+  folder was ever written.
 * The minimum supported core version is **4.2.0**, the first release that exports
   `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` from its
   `bukkit` module. They are `compileOnly` from the core's published

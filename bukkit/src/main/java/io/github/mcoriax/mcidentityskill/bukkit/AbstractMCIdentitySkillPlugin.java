@@ -50,7 +50,7 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     public static final String CORE_PLUGIN_NAME = "MCIdentity";
 
     /**
-     * Name of the plugin that owns every skill behaviour.
+     * Name of the optional plugin that owns every skill behaviour.
      */
     public static final String MYTHICMOBS_PLUGIN_NAME = "MythicMobs";
 
@@ -168,7 +168,8 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
             return;
         }
 
-        MythicSkillCaster caster = new MythicSkillCaster(getLogger());
+        MythicSkillCaster caster = new MythicSkillCaster(getLogger(),
+                () -> HardDependencies.mythicMobsEnabled(getServer().getPluginManager()));
         service = createService(professionSource.get(), caster);
 
         // Equipped skills need the identity itself, not just its profession, so
