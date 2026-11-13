@@ -9,7 +9,8 @@
   shares with it; on an older core this plugin logs an error and disables itself.
   The `central` database type needs **MCIdentity 4.7.0 or newer**, which supplies
   its HTTP transport.
-* **MythicMobs** installed and enabled — a hard dependency.
+* **MythicMobs** — optional, but needed to cast skills. Without it the plugin
+  loads and writes its config, and every skill cast is refused.
 * **MCAgents** — optional. When present, the plugin registers read-only AI tools
   with it; see [AI Tools](../reference/ai-tools.md).
 
@@ -29,9 +30,12 @@ at enable time.
 
 ## What happens if a dependency is missing
 
-The plugin logs a severe message naming the missing plugin and disables itself.
-It never falls back to allowing skill items without a profession check, and
-never loads with skills that would silently do nothing.
+Without **MCIdentity** the server does not load the plugin, and an older core
+makes it log a severe message and disable itself. It never falls back to
+allowing skill items without a profession check.
+
+Without **MythicMobs** the plugin loads, writes its data folder, and logs a
+warning. Every skill cast is refused until MythicMobs is installed.
 
 ## Building from source
 

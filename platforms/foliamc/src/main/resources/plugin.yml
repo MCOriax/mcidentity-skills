@@ -6,18 +6,20 @@ folia-supported: true
 author: MCOriax
 description: A skill add-on plugin for Folia
 
-# Both are hard dependencies. MythicMobs owns every skill behaviour and
-# MCIdentity owns the active profession a skill item is checked against.
-# MCIdentity 4.2.0 or newer is required: it is the first release that exports
-# the scheduler types this add-on shares. An older core makes it disable itself.
+# MCIdentity is a hard dependency: it owns the active profession a skill item
+# is checked against. MCIdentity 4.2.0 or newer is required: it is the first
+# release that exports the scheduler types this add-on shares. An older core
+# makes it disable itself.
 depend:
   - MCIdentity
-  - MythicMobs
 
-# Optional. When MCAgents is installed this add-on registers read-only AI tools
-# with it; without it nothing changes. Listed so MCAgents enables first and its
+# Optional. MythicMobs owns every skill behaviour; without it the plugin still
+# enables and writes its data folder, and every cast is refused with a warning.
+# When MCAgents is installed this add-on registers read-only AI tools with it;
+# without it nothing changes. Both are listed so they enable first and their
 # classes are visible to this plugin.
 softdepend:
+  - MythicMobs
   - MCAgents
 
 commands:

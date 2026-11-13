@@ -29,9 +29,9 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
-    // MythicMobs owns every skill behaviour this plugin triggers. It is a hard
-    // runtime dependency declared in plugin.yml, but it is never bundled: the
-    // server always provides its own copy of the jar.
+    // MythicMobs owns every skill behaviour this plugin triggers. It is an
+    // optional runtime dependency (softdepend in plugin.yml) and is never
+    // bundled: the server provides its own copy of the jar when it has one.
     compileOnly 'io.lumine:Mythic-Dist:5.13.0'
 
     testImplementation project(':tools')

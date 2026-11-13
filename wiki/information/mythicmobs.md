@@ -1,7 +1,8 @@
 # MythicMobs Integration
 
-MythicMobs is a **hard dependency**. It owns every skill behaviour; this plugin
-owns only who may cast what.
+MythicMobs is an **optional dependency** (`softdepend`). It owns every skill
+behaviour; this plugin owns only who may cast what. Without it the plugin still
+loads and writes its data folder, but no skill can be cast.
 
 ## The boundary
 
@@ -33,9 +34,10 @@ skill configuration, not here.
 
 Startup and runtime fail differently, on purpose:
 
-* **MythicMobs missing at startup** — the plugin logs a severe message and
-  disables itself. Loading with skills that silently do nothing would be worse
-  than not loading.
+* **MythicMobs missing** — the plugin logs a warning at startup and stays
+  enabled. Every cast is refused, never allowed: the player is told the skill
+  could not be cast, and the reason is logged once. Install MythicMobs and
+  restart to cast skills.
 * **Unknown skill ID at cast time** — logged as a warning, and the player is told
   the skill could not be cast. The exception never reaches the game thread.
 
