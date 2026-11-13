@@ -1,0 +1,55 @@
+---
+name: mythicmobs-softdepend
+description: Task record for letting MCIdentitySkill enable without MythicMobs, so the server loads it and writes its data folder; released as 0.8.1.
+---
+
+# MythicMobs as a soft dependency
+
+**Status:** in progress
+
+*Opened on project version 0.8.0.*
+
+## Goal
+
+MCIdentitySkill loads on a server that has no MythicMobs and writes
+`plugins/MCIdentitySkill/config.yml` like the other MCIdentity add-ons do.
+
+## Finding
+
+On the owner's PaperMC server `/plugins` listed MCIdentitySkill in red and
+`plugins/` had no `MCIdentitySkill` folder. The server has no MythicMobs, and
+every `plugin.yml` listed MythicMobs under `depend:`, so the server refused to
+load the plugin at all. `onEnable` never ran and `saveDefaultConfig()` was never
+reached. MCIdentity 4.12.0 still exports `PlatformScheduler`, so the core check
+was not the cause.
+
+## Objective
+
+* MythicMobs moves from `depend:` to `softdepend:` in the engine, spigotmc,
+  papermc and foliamc `plugin.yml`.
+* `HardDependencies.verify` fails only on a missing MCIdentity; a missing
+  MythicMobs is a warning.
+* `MythicSkillCaster` touches no MythicMobs class while MythicMobs is not
+  enabled: every cast is refused, every lookup answers unknown, and the reason
+  is logged once.
+* The docs that called MythicMobs a hard dependency say it is optional.
+* `./gradlew build` passes.
+
+## Tasks
+
+| # | Title | Branch | PR |
+|---|---|---|---|
+| 1 | Record the plan | `plan/mythicmobs-softdepend` | |
+| 2 | Make MythicMobs optional | `fix/mythicmobs-softdepend` | |
+| 3 | Release 0.8.1 | `release/0.8.1` | |
+
+## Decisions taken while the owner was away
+
+| Question | Choice |
+|---|---|
+| Keep MythicMobs required, or make it optional? | Optional. A skill still never casts without it, so nothing is let through; the plugin just loads and writes its config. Asked on a decision card, recommended option taken. |
+| Version | `0.8.1`: a fix, no API change. |
+
+### Task 1 — plan/mythicmobs-softdepend
+
+Recorded the finding and the plan.
