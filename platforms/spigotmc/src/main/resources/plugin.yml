@@ -16,9 +16,13 @@ depend:
 # When MCAgents is installed this add-on registers read-only AI tools with it;
 # without it nothing changes. Both are listed so they enable first and their
 # classes are visible to this plugin.
+# MCMultiverse and MCRealm are optional: listed so that, when installed, they
+# enable first, the load order every MCPlugins plugin declares.
 softdepend:
   - MythicMobs
   - MCAgents
+  - MCMultiverse
+  - MCRealm
 
 commands:
   skill:
