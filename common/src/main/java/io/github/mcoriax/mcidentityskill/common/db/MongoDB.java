@@ -25,9 +25,9 @@ import java.util.logging.Logger;
 /**
  * MongoDB implementation of the skill persistence contract.
  *
- * <p>One document per identity, holding an {@code equipped_skills} sub-document
+ * <p>One document per player, holding an {@code equipped_skills} sub-document
  * of slot number to Base64 item — the natural document shape for data that is
- * always read whole, for one identity at a time.</p>
+ * always read whole, for one player at a time.</p>
  *
  * <p>Two collections, mirroring the rune add-on: {@code identity_skills} is the
  * type registry, and {@code identity_equipped_skills} holds the slot
@@ -46,7 +46,7 @@ public class MongoDB implements IMCIdentitySkillDB {
     private static final String SKILLS = "identity_skills";
 
     /**
-     * The per-identity slot assignment collection name.
+     * The per-player slot assignment collection name.
      */
     private static final String EQUIPPED = "identity_equipped_skills";
 
@@ -152,11 +152,11 @@ public class MongoDB implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid) {
+    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
         return tasks.read(Collections.emptyMap(), () -> {
             Map<Integer, String> slots = new HashMap<>();
             Document doc = database.getCollection(EQUIPPED)
-                    .find(Filters.eq("_id", identityUuid.toString())).first();
+                    .find(Filters.eq("_id", playerUuid.toString())).first();
             if (doc != null && doc.containsKey(SLOTS_FIELD)) {
                 Document equipped = doc.get(SLOTS_FIELD, Document.class);
                 for (String key : equipped.keySet()) {
@@ -172,16 +172,16 @@ public class MongoDB implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem) {
+    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
         return tasks.write(() -> {
             MongoCollection<Document> equipped = database.getCollection(EQUIPPED);
             String field = SLOTS_FIELD + "." + slot;
             if (skillItem == null) {
-                equipped.updateOne(Filters.eq("_id", identityUuid.toString()), Updates.unset(field));
+                equipped.updateOne(Filters.eq("_id", playerUuid.toString()), Updates.unset(field));
             } else {
                 // Writing one field rather than the whole sub-document, so a
                 // concurrent write to another slot cannot be lost.
-                equipped.updateOne(Filters.eq("_id", identityUuid.toString()),
+                equipped.updateOne(Filters.eq("_id", playerUuid.toString()),
                         Updates.set(field, skillItem), new UpdateOptions().upsert(true));
             }
         });

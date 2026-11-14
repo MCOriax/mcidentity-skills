@@ -84,8 +84,8 @@ public class MCIdentitySkillCentralServer implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid) {
-        return http.read("/v1/identities/" + identityUuid + "/skills", Collections.emptyMap(), json -> {
+    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
+        return http.read("/v1/identities/" + playerUuid + "/skills", Collections.emptyMap(), json -> {
             Map<Integer, String> slots = new HashMap<>();
             for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject().entrySet()) {
                 slots.put(Integer.valueOf(entry.getKey()), entry.getValue().getAsString());
@@ -96,12 +96,12 @@ public class MCIdentitySkillCentralServer implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem) {
+    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
         JsonObject body = new JsonObject();
         // Sent as an explicit null when clearing, which is why the codec keeps
         // nulls rather than omitting the field.
         body.addProperty("skillItem", skillItem);
-        return http.write("PUT", "/v1/identities/" + identityUuid + "/skills/" + slot, body);
+        return http.write("PUT", "/v1/identities/" + playerUuid + "/skills/" + slot, body);
     }
 
     /** {@inheritDoc} */

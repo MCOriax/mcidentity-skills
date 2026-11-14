@@ -37,7 +37,7 @@ public final class ProfessionMatcher {
     /**
      * Whether a player's active profession satisfies a skill item's requirement.
      * @param required The profession stored on the item.
-     * @param active The profession of the player's active identity.
+     * @param active The profession of the player's worn profession.
      * @return True only when both are present and equal after normalization.
      */
     public static boolean matches(String required, String active) {

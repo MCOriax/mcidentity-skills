@@ -7,9 +7,8 @@ author: MCOriax
 description: A universal skill add-on plugin for SpigotMC, PaperMC, and Folia
 
 # MCIdentity is a hard dependency: it owns the active profession a skill item
-# is checked against. MCIdentity 4.2.0 or newer is required: it is the first
-# release that exports the scheduler types this add-on shares. An older core
-# makes it disable itself.
+# is checked against. MCIdentity 5.0.0 or newer is required: it is the first
+# release with profession wearing. An older core makes it disable itself.
 depend:
   - MCIdentity
 

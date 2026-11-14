@@ -25,20 +25,29 @@ final class HardDependencies {
     private static final String CORE_SCHEDULER_CLASS =
             "io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler";
 
+    /**
+     * The core class whose presence proves profession wearing (MCIdentity
+     * 5.0.0), where equipped skills belong to the player's own UUID.
+     */
+    private static final String CORE_PROFESSION_CLASS =
+            "io.github.mcoriax.mcidentity.api.model.ActiveProfessionSession";
+
     private HardDependencies() {
     }
 
     /**
      * Whether the core plugin visible to the given class loader exports the
-     * scheduler types this add-on shares with it.
+     * scheduler types this add-on shares with it, and wears professions.
      *
      * @param loader The class loader to probe, normally this plugin's own.
-     * @return True when {@code PlatformScheduler} can be found, false on a core
+     * @return True when {@code PlatformScheduler} and
+     *         {@code ActiveProfessionSession} can be found, false on a core
      *         older than {@value AbstractMCIdentitySkillPlugin#MINIMUM_CORE_VERSION}.
      */
     static boolean coreSchedulerAvailable(ClassLoader loader) {
         try {
             Class.forName(CORE_SCHEDULER_CLASS, false, loader);
+            Class.forName(CORE_PROFESSION_CLASS, false, loader);
             return true;
         } catch (ClassNotFoundException | LinkageError e) {
             return false;

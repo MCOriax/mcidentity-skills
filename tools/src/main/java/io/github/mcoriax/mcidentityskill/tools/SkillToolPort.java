@@ -10,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
  *
  * <p>The bukkit module implements it against the live services, keeping every
  * platform type and every threading concern on that side. All reads are of the
- * given player's own data, keyed by the identity they are wearing.</p>
+ * given player's own data, keyed by the player they are wearing.</p>
  */
 public interface SkillToolPort {
 
@@ -23,7 +23,7 @@ public interface SkillToolPort {
     boolean isOnlinePlayer(UUID playerUuid);
 
     /**
-     * Reads the skills equipped on the identity a player is wearing.
+     * Reads the skills equipped on the player a player is wearing.
      *
      * @param playerUuid The player's own UUID.
      * @return A future completing with the loadout; it never completes
@@ -36,23 +36,23 @@ public interface SkillToolPort {
      * Why a loadout does or does not carry skills.
      */
     enum State {
-        /** The identity was read; its equipped skills are listed. */
+        /** The player was read; their equipped skills are listed. */
         READY,
-        /** The player is not wearing an identity. */
-        NO_IDENTITY,
-        /** The worn identity plays the base profession, which owns no skills. */
+        /** The player is not wearing a profession. */
+        NO_PROFESSION,
+        /** The worn profession wears the base profession, which owns no skills. */
         BASE_PROFESSION,
         /** Equipped skills could not be read right now. */
         UNAVAILABLE
     }
 
     /**
-     * A player's equipped skills for their active identity.
+     * A player's equipped skills for their worn profession.
      *
      * @param state          Whether the skills could be read.
-     * @param professionCode The active identity's profession code; null unless
-     *                       an identity is worn.
-     * @param slotCount      How many skill slots an identity has.
+     * @param professionCode The worn profession code; null unless
+     *                       a profession is worn.
+     * @param slotCount      How many skill slots a player has.
      * @param skills         The filled slots, in slot order; empty unless
      *                       {@link State#READY}.
      */
@@ -71,7 +71,7 @@ public interface SkillToolPort {
          *
          * @param state          Why there are none.
          * @param professionCode The profession code, when known.
-         * @param slotCount      How many skill slots an identity has.
+         * @param slotCount      How many skill slots a player has.
          * @return The loadout.
          */
         public static Loadout empty(State state, String professionCode, int slotCount) {

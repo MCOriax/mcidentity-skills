@@ -37,8 +37,8 @@ public final class GetMySkillCooldownsTool implements PluginTool {
 
     @Override
     public String getDescription() {
-        return "Reports the cooldown state of each skill the calling player has equipped on their active"
-                + " MCIdentity identity: whether it is ready to use or how many seconds remain."
+        return "Reports the cooldown state of each MCIdentity skill the calling player has"
+                + " equipped: whether it is ready to use or how many seconds remain."
                 + " Only reports the caller's own skills. Takes no arguments.";
     }
 
@@ -73,9 +73,9 @@ public final class GetMySkillCooldownsTool implements PluginTool {
             return empty;
         }
         if (loadout.skills().isEmpty()) {
-            return "You have no skills equipped on your active identity, so nothing is cooling down.";
+            return "You have no skills equipped, so nothing is cooling down.";
         }
-        StringBuilder out = new StringBuilder("Skill cooldowns for your active identity:");
+        StringBuilder out = new StringBuilder("Skill cooldowns for your equipped skills:");
         int cooling = 0;
         for (SkillToolPort.EquippedSkill skill : loadout.skills()) {
             if (!skill.readable()) {

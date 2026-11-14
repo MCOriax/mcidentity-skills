@@ -21,7 +21,7 @@ import java.util.Objects;
  * moving the item there in an inventory, dragging it there, and selecting the
  * hotbar slot it already sits in. The last case matters because an item can
  * arrive in a hotbar slot without ever passing through this plugin — dropped by
- * a mob, pulled from a chest by a hopper, or held from before an identity
+ * a mob, pulled from a chest by a hopper, or held from before a player
  * swap.</p>
  *
  * <p>Every handler runs on the thread owning the player, so the persistent data

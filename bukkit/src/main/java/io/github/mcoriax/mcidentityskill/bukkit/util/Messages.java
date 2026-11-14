@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.util;
 
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.api.model.SkillAccessResult;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -55,7 +55,7 @@ public final class Messages {
      *
      * <p>Every denial names the profession the item requires, so a player can
      * tell an item they will never be able to use from one they only need to
-     * swap identity for.</p>
+     * swap profession for.</p>
      *
      * @param sender The player to tell.
      * @param result The outcome of the access check.
@@ -64,16 +64,16 @@ public final class Messages {
         switch (result.access()) {
             case MALFORMED_SKILL_ITEM -> error(sender,
                     "This skill item is incomplete and cannot be used.");
-            case NO_ACTIVE_IDENTITY -> error(sender,
+            case NO_ACTIVE_PROFESSION -> error(sender,
                     "You need an active " + ChatColor.WHITE + sanitize(result.requiredProfession())
-                            + ChatColor.RED + " identity to use this skill.");
+                            + ChatColor.RED + " profession to use this skill.");
             case PROFESSION_MISMATCH -> error(sender,
                     "This skill belongs to the " + ChatColor.WHITE + sanitize(result.requiredProfession())
                             + ChatColor.RED + " profession, but you are playing as "
                             + ChatColor.WHITE + sanitize(result.activeProfession()) + ChatColor.RED + ".");
             case BASE_PROFESSION -> error(sender,
-                    "Your base " + ChatColor.WHITE + ActiveIdentity.BASE_PROFESSION + ChatColor.RED
-                            + " identity has no skills. Wear an identity with a profession to use one.");
+                    "Your base " + ChatColor.WHITE + ActiveProfession.BASE_PROFESSION + ChatColor.RED
+                            + " profession has no skills. Wear another profession to use one.");
             default -> error(sender, "You cannot use this skill item.");
         }
     }

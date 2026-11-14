@@ -111,7 +111,7 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     protected abstract String insertSkillIgnoreSql();
 
     /**
-     * Supplies the equipped-skill upsert with (identity_uuid, skill_item,
+     * Supplies the equipped-skill upsert with (player_uuid, skill_item,
      * slot_number) parameters.
      *
      * @return The dialect-specific SQL.
@@ -163,13 +163,13 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid) {
+    public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
         return read(Collections.emptyMap(), conn -> {
             String sql = "SELECT slot_number, skill_item FROM identity_equipped_skills "
-                       + "WHERE identity_uuid = ?";
+                       + "WHERE player_uuid = ?";
             Map<Integer, String> slots = new HashMap<>();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, identityUuid.toString());
+                ps.setString(1, playerUuid.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         slots.put(rs.getInt("slot_number"), rs.getString("skill_item"));
@@ -182,19 +182,19 @@ public abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem) {
+    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
         return write(conn -> {
             if (skillItem == null) {
                 String sql = "DELETE FROM identity_equipped_skills "
-                           + "WHERE identity_uuid = ? AND slot_number = ?";
+                           + "WHERE player_uuid = ? AND slot_number = ?";
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.setString(1, identityUuid.toString());
+                    ps.setString(1, playerUuid.toString());
                     ps.setInt(2, slot);
                     ps.executeUpdate();
                 }
             } else {
                 try (PreparedStatement ps = conn.prepareStatement(upsertEquippedSkillSql())) {
-                    ps.setString(1, identityUuid.toString());
+                    ps.setString(1, playerUuid.toString());
                     ps.setString(2, skillItem);
                     ps.setInt(3, slot);
                     ps.executeUpdate();

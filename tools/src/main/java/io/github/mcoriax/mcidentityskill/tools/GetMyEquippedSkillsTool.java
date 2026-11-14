@@ -7,7 +7,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Lists the skills the calling player has equipped on their active identity.
+ * Lists the skills the calling player has equipped on their worn profession.
  *
  * <p>Read-only and self-only: it takes no target argument, so it can never read
  * another player's slots. Available to every online player without a
@@ -36,8 +36,8 @@ public final class GetMyEquippedSkillsTool implements PluginTool {
 
     @Override
     public String getDescription() {
-        return "Lists the MCIdentity skills the calling player has equipped on their currently active"
-                + " identity: each filled skill slot with the skill's name, MythicMobs skill code,"
+        return "Lists the MCIdentity skills the calling player has equipped, with their worn"
+                + " profession: each filled skill slot with the skill's name, MythicMobs skill code,"
                 + " required profession, and cooldown, plus how many slots are still empty."
                 + " Only reports the caller's own skills. Takes no arguments.";
     }
@@ -73,7 +73,7 @@ public final class GetMyEquippedSkillsTool implements PluginTool {
             return empty;
         }
         StringBuilder out = new StringBuilder()
-                .append("Active identity profession: ").append(loadout.professionCode()).append('\n')
+                .append("Worn profession: ").append(loadout.professionCode()).append('\n')
                 .append("Equipped skills: ").append(loadout.skills().size())
                 .append(" of ").append(loadout.slotCount()).append(" slots filled.");
         if (loadout.skills().isEmpty()) {

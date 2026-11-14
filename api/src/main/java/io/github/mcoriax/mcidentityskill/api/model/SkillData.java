@@ -5,7 +5,7 @@ package io.github.mcoriax.mcidentityskill.api.model;
  *
  * <p>This record is the whole of a skill item's state. Nothing about a skill is
  * stored in a database: the item is the record, so a {@code SkillData} is always
- * read back from the item in hand rather than looked up by player or identity.</p>
+ * read back from the item in hand rather than looked up by player.</p>
  *
  * <p>An instance is always well formed. The two required fields are validated on
  * construction, so a caller holding a {@code SkillData} never has to re-check

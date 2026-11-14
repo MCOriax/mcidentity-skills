@@ -7,7 +7,6 @@ import io.github.mcoriax.mcidentityskill.bukkit.commands.MCIdentitySkillCommand;
 import io.github.mcoriax.mcidentityskill.bukkit.config.AgentsSettings;
 import io.github.mcoriax.mcidentityskill.bukkit.config.MCAgentsGlobal;
 import io.github.mcoriax.mcidentityskill.bukkit.config.StorageSettingsReader;
-import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentityskill.bukkit.identity.MCIdentityProfessionSource;
 import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageManager;
 import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
@@ -57,13 +56,14 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
     /**
      * Lowest core plugin version this add-on can run on.
      *
-     * <p>MCIdentity 4.2.0 is the first release that exports the scheduler types
-     * ({@code PlatformScheduler}, {@code PlatformTask},
-     * {@code BukkitPlatformScheduler}) this add-on shares with the core instead
-     * of carrying its own copies. An older core lacks them, so the add-on refuses
-     * to enable rather than failing later with a class-loading error.</p>
+     * <p>MCIdentity 5.0.0 is the first release where a player wears one
+     * profession and owns their data by their own UUID, and it exports the
+     * scheduler types ({@code PlatformScheduler}, {@code PlatformTask},
+     * {@code BukkitPlatformScheduler}) this add-on shares with the core. An
+     * older core lacks them, so the add-on refuses to enable rather than
+     * failing later.</p>
      */
-    public static final String MINIMUM_CORE_VERSION = "4.2.0";
+    public static final String MINIMUM_CORE_VERSION = "5.0.0";
 
     /**
      * The runtime facade shared by the listeners and the command; null until
@@ -172,18 +172,15 @@ public abstract class AbstractMCIdentitySkillPlugin extends JavaPlugin {
                 () -> HardDependencies.mythicMobsEnabled(getServer().getPluginManager()));
         service = createService(professionSource.get(), caster);
 
-        // Equipped skills need the identity itself, not just its profession, so
-        // the storage layer binds to the core's session cache separately.
-        MCIdentityBridge.resolve(this, corePlugin).ifPresentOrElse(identitySource -> {
-            database = setupDatabase();
-            equipService = new SkillEquipService(
-                    identitySource, new MCIdentitySkillStorageProvider(database), service.codec());
-            // The menu is also the equip surface, so the listener needs the
-            // equip rules; without storage there is nothing for it to write to.
-            getServer().getPluginManager().registerEvents(
-                    new SkillGuiListener(equipService, service.codec()), this);
-        }, () -> getLogger().severe(
-                "Could not bind to the MCIdentity session cache; equipped skills are unavailable."));
+        // Equipped skills are keyed by the player's own UUID; the worn
+        // profession comes from the same lookup the access policy uses.
+        database = setupDatabase();
+        equipService = new SkillEquipService(
+                professionSource.get(), new MCIdentitySkillStorageProvider(database), service.codec());
+        // The menu is also the equip surface, so the listener needs the
+        // equip rules.
+        getServer().getPluginManager().registerEvents(
+                new SkillGuiListener(equipService, service.codec()), this);
 
         getCommand("skill").setExecutor(new MCIdentitySkillCommand(service, caster, equipService));
         getCommand("skill").setTabCompleter(new MCIdentitySkillTabCompleter());

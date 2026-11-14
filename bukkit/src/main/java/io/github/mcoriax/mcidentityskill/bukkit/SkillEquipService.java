@@ -1,7 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
-import io.github.mcoriax.mcidentityskill.api.IdentitySource;
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
@@ -27,14 +27,13 @@ import java.util.logging.Logger;
  * <ul>
  *   <li><strong>An equipped skill is permanent.</strong> A player may fill an
  *       empty slot but may never empty or replace a filled one.</li>
- *   <li><strong>A skill is held once.</strong> An identity may not carry the
+ *   <li><strong>A skill is held once.</strong> A player may not carry the
  *       same skill code in two slots, so the slots hold a set of distinct
  *       skills rather than somewhere to stack one skill for effect.</li>
  * </ul>
  *
- * <p>Every read and write is keyed by the identity resolved when the action
- * started, so a player who swaps identity mid-interaction cannot write to the
- * identity they just left.</p>
+ * <p>Every read and write is keyed by the player's own UUID; the worn
+ * profession is read once, when the action starts.</p>
  */
 public final class SkillEquipService {
 
@@ -44,9 +43,9 @@ public final class SkillEquipService {
     private static final Logger LOGGER = Logger.getLogger(SkillEquipService.class.getName());
 
     /**
-     * Resolves the identity a player is wearing.
+     * Resolves the profession a player is wearing.
      */
-    private final IdentitySource identitySource;
+    private final ProfessionSource professionSource;
 
     /**
      * The storage facade.
@@ -59,25 +58,31 @@ public final class SkillEquipService {
     private final EquippedSkillCodes skillCodes;
 
     /**
-     * @param identitySource Resolves the player's active identity.
-     * @param provider       The storage facade.
-     * @param codec          Reads the skill data stored on an item.
+     * @param professionSource Resolves the player's worn profession.
+     * @param provider         The storage facade.
+     * @param codec            Reads the skill data stored on an item.
      */
-    public SkillEquipService(IdentitySource identitySource, MCIdentitySkillStorageProvider provider,
+    public SkillEquipService(ProfessionSource professionSource, MCIdentitySkillStorageProvider provider,
                              SkillItemCodec codec) {
-        this.identitySource = Objects.requireNonNull(identitySource, "identitySource");
+        this.professionSource = Objects.requireNonNull(professionSource, "professionSource");
         this.provider = Objects.requireNonNull(provider, "provider");
         this.skillCodes = new EquippedSkillCodes(Objects.requireNonNull(codec, "codec"));
     }
 
     /**
-     * The identity a player is currently wearing.
+     * The profession a player is currently wearing.
      *
      * @param player The player.
-     * @return The active identity, or empty when they wear none.
+     * @return The worn profession, keyed by the player's UUID, or empty when
+     *         MCIdentity reports none.
      */
-    public Optional<ActiveIdentity> activeIdentity(Player player) {
-        return player == null ? Optional.empty() : identitySource.activeIdentity(player.getUniqueId());
+    public Optional<ActiveProfession> activeProfession(Player player) {
+        if (player == null) {
+            return Optional.empty();
+        }
+        UUID playerUuid = player.getUniqueId();
+        return professionSource.activeProfession(playerUuid)
+                .map(code -> new ActiveProfession(playerUuid, code));
     }
 
     /**
@@ -88,21 +93,21 @@ public final class SkillEquipService {
     }
 
     /**
-     * Reads the skills an identity has equipped.
+     * Reads the skills a player has equipped.
      *
-     * @param identityUuid The identity UUID.
+     * @param playerUuid The player's UUID.
      * @return A future containing slot number to Base64 skill item.
      */
-    public CompletableFuture<Map<Integer, String>> equipped(UUID identityUuid) {
-        return provider.getEquippedSkills(identityUuid);
+    public CompletableFuture<Map<Integer, String>> equipped(UUID playerUuid) {
+        return provider.getEquippedSkills(playerUuid);
     }
 
     /**
-     * Equips a skill item into an empty slot of the identity a player is wearing.
+     * Equips a skill item into an empty slot of the player a player is wearing.
      *
      * <p>Refuses when the slot number is out of range, when the player wears no
-     * identity, when that identity plays the base profession, when the slot is
-     * <strong>already occupied</strong>, or when the identity <strong>already
+     * worn, when that identity wears the base profession, when the slot is
+     * <strong>already occupied</strong>, or when the player <strong>already
      * holds this skill</strong> in another slot. The last two are the rules that
      * make an equipped skill permanent and held once.</p>
      *
@@ -115,13 +120,13 @@ public final class SkillEquipService {
         if (!SkillGuiLayout.isValidSlot(slot)) {
             return CompletableFuture.completedFuture(EquipResult.INVALID_SLOT);
         }
-        ActiveIdentity identity = activeIdentity(player).orElse(null);
-        if (identity == null) {
-            return CompletableFuture.completedFuture(EquipResult.NO_IDENTITY);
+        ActiveProfession worn = activeProfession(player).orElse(null);
+        if (worn == null) {
+            return CompletableFuture.completedFuture(EquipResult.NO_PROFESSION);
         }
         // Checked here rather than at the command, so every future caller
         // inherits it the way the rules below are inherited.
-        if (identity.isBaseProfession()) {
+        if (worn.isBaseProfession()) {
             return CompletableFuture.completedFuture(EquipResult.BASE_PROFESSION);
         }
         // Read before anything is stored: an item whose skill code cannot be
@@ -139,8 +144,8 @@ public final class SkillEquipService {
             return CompletableFuture.completedFuture(EquipResult.UNREADABLE_ITEM);
         }
 
-        UUID identityUuid = identity.identityUuid();
-        return provider.getEquippedSkills(identityUuid).thenCompose(equipped -> {
+        UUID playerUuid = worn.playerUuid();
+        return provider.getEquippedSkills(playerUuid).thenCompose(equipped -> {
             if (equipped.containsKey(slot)) {
                 return CompletableFuture.completedFuture(EquipResult.SLOT_OCCUPIED);
             }
@@ -148,7 +153,7 @@ public final class SkillEquipService {
                 if (held) {
                     return CompletableFuture.completedFuture(EquipResult.DUPLICATE_SKILL);
                 }
-                return provider.setEquippedSkill(identityUuid, slot, payload)
+                return provider.setEquippedSkill(playerUuid, slot, payload)
                         .thenApply(ignored -> EquipResult.EQUIPPED);
             });
         });
@@ -173,12 +178,12 @@ public final class SkillEquipService {
      * exists so a server owner can correct a bad row, not so a skill can be
      * taken off.</p>
      *
-     * @param identityUuid The identity UUID.
+     * @param playerUuid The player's UUID.
      * @param slot         The skill slot number.
      * @return A future that completes when cleared.
      */
-    public CompletableFuture<Void> adminClear(UUID identityUuid, int slot) {
-        return provider.setEquippedSkill(identityUuid, slot, null);
+    public CompletableFuture<Void> adminClear(UUID playerUuid, int slot) {
+        return provider.setEquippedSkill(playerUuid, slot, null);
     }
 
     /**
@@ -189,13 +194,13 @@ public final class SkillEquipService {
         EQUIPPED,
         /** The slot already holds a skill, and equipped skills are permanent. */
         SLOT_OCCUPIED,
-        /** The identity already holds this skill in another slot. */
+        /** The player already holds this skill in another slot. */
         DUPLICATE_SKILL,
         /** The slot number is outside the range the menu stores. */
         INVALID_SLOT,
-        /** The player is not wearing an identity to equip against. */
-        NO_IDENTITY,
-        /** The worn identity plays the base profession, which owns no skills. */
+        /** The player is not wearing a profession to equip against. */
+        NO_PROFESSION,
+        /** The worn profession wears the base profession, which owns no skills. */
         BASE_PROFESSION,
         /** The item could not be read or serialised for storage. */
         UNREADABLE_ITEM
