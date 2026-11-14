@@ -5,9 +5,9 @@ description: Task record for keying equipped skills by the player UUID and check
 
 # Profession wearing
 
-**Status:** in progress
+**Status:** done
 
-*Opened on project version 0.8.1.*
+*Opened on project version 0.8.1; closed on 0.9.0.*
 
 ## Goal
 
@@ -38,9 +38,9 @@ worn profession, and equipped skills belong to the player.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Record the plan | `plan/profession-wearing` | |
-| 2 | Key skills by the player and check the worn profession | `refactor/profession-wearing` | |
-| 3 | Release 0.9.0 | `release/0.9.0` | |
+| 1 | Record the plan | `plan/profession-wearing` | #48 |
+| 2 | Key skills by the player and check the worn profession | `refactor/profession-wearing` | #49 |
+| 3 | Release 0.9.0 | `release/0.9.0` | #50 |
 
 ### Task 1 — plan/profession-wearing
 
@@ -56,3 +56,8 @@ Recorded the plan.
 * The enable check needs MCIdentity 5.0.0 (`ActiveProfessionSession`).
 * Wiki, knowledge pages and config comments reworded. Compiled locally with JDK 21; all 97
   tests pass.
+
+### Task 3 — release/0.9.0
+
+Set `project-version` to 0.9.0, added `wiki/logs/0/9/0/CHANGELOG.md`, and filled the PR
+column.
