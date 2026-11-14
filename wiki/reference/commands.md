@@ -10,7 +10,7 @@ A player has one command and no arguments to remember:
 /skill
 ```
 
-It opens the skill menu of the identity you are wearing. Equipping happens
+It opens the skill menu of you. Equipping happens
 inside that menu, so nothing else is needed: hold a skill item and click an
 empty slot to equip it there. An equipped skill is permanent, so a slot that
 already holds one refuses the click and says so. A skill you already have
@@ -22,9 +22,9 @@ Every other subcommand is administrative and reaches operators only.
 
 | Command | Description | Permission |
 |---|---|---|
-| `/skill` | Open the skill menu of the identity you are wearing, and equip into it. | `mcoriax.mcidentity.skill.command.gui` |
+| `/skill` | Open the skill menu of you, and equip into it. | `mcoriax.mcidentity.skill.command.gui` |
 | `/skill info` | Show what the item in your main hand stores, and whether you can use it. | `mcoriax.mcidentity.skill.command.info` |
-| `/skill equip <slot>` | Equip the held skill item into an empty slot of the identity you are wearing. | `mcoriax.mcidentity.skill.command.equip` |
+| `/skill equip <slot>` | Equip the held skill item into an empty slot of you. | `mcoriax.mcidentity.skill.command.equip` |
 | `/skill give <player> <skill> <profession> [cooldown]` | Create a skill item and give it to a player. | `mcoriax.mcidentity.skill.command.give` |
 | `/skill clear` | Strip skill data from the item in your main hand, turning it back into an ordinary item. | `mcoriax.mcidentity.skill.command.clear` |
 
@@ -54,16 +54,16 @@ for a player whose `command.gui` node was revoked while the menu was open.
 it takes the plugin away from that player entirely; there is nothing smaller to
 revoke, because there is nothing else they can run.
 
-## The base `player` identity
+## The base `player` profession
 
-No permission opens the skill menu for the base identity. While the reserved
+No permission opens the skill menu for the base profession. While the reserved
 `player` profession is worn:
 
-* `/skill` refuses — that identity has no skill menu.
+* `/skill` refuses — the base profession has no skill menu.
 * Equipping refuses, in the menu and through `/skill equip` alike — that
-  identity cannot hold a skill in a slot.
+  base profession cannot hold a skill in a slot.
 
-Wear an identity with a profession first. See
+Wear another profession first. See
 [professions.md](../information/profession-restriction.md).
 
 ## `/skill equip`

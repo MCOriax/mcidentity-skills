@@ -21,10 +21,10 @@ does changes any data.
 
 | Tool | Returns |
 |---|---|
-| `get_my_equipped_skills` | The active identity's profession, how many of its ten skill slots are filled, and for each filled slot the skill's name, MythicMobs skill code, required profession, and its cooldown with the time left. |
+| `get_my_equipped_skills` | The worn profession, how many of its ten skill slots are filled, and for each filled slot the skill's name, MythicMobs skill code, required profession, and its cooldown with the time left. |
 | `get_my_skill_cooldowns` | For each equipped skill, whether it is ready or how many seconds remain. A skill whose item sets no cooldown is reported as timed by MythicMobs. |
 
-Both read the identity the player is wearing right now. A player wearing no identity,
+Both read the player's own equipped skills and worn profession right now. A player wearing no profession,
 or the base profession, is told so instead of being shown an empty list. If the
 equipped skills cannot be read — storage unreachable, the plugin reloading — the
 tool says so as an error rather than claiming there are none.

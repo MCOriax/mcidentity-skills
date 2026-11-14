@@ -18,7 +18,7 @@ to or removed from `wiki/` is reflected here in the same commit.
 |---|---|
 | [`../../wiki/information/overview.md`](../../wiki/information/overview.md) | What the add-on is, the two decisions that define it, and its scope boundary. |
 | [`../../wiki/information/architecture.md`](../../wiki/information/architecture.md) | Module layout and architecture. |
-| [`../../wiki/information/profession-restriction.md`](../../wiki/information/profession-restriction.md) | How an item's profession is matched against the active identity. |
+| [`../../wiki/information/profession-restriction.md`](../../wiki/information/profession-restriction.md) | How an item's profession is matched against the worn profession. |
 | [`../../wiki/information/mythicmobs.md`](../../wiki/information/mythicmobs.md) | Skill casting through MythicMobs and the boundary around it. |
 
 ## Reference

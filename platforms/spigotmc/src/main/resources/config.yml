@@ -7,7 +7,7 @@ enable: false
 # mongodb, or central (the MCIdentity central REST server configured below).
 #
 # A skill item still carries its own data in its persistent data container.
-# This database records only which item an identity has equipped in which slot,
+# This database records only which item a player has equipped in which slot,
 # stored as Base64 so the item survives the round trip intact.
 database:
   type: sqlite

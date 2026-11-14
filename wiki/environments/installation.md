@@ -4,9 +4,10 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3.x` API line.
-* **MCIdentity 4.2.0 or newer** installed and enabled — a hard dependency.
-  `4.2.0` is the first release that exports the scheduler types this plugin
-  shares with it; on an older core this plugin logs an error and disables itself.
+* **MCIdentity 5.0.0 or newer** installed and enabled — a hard dependency.
+  `5.0.0` is the first release where a player wears a profession and owns
+  their skills by their own UUID; on an older core this plugin logs an error
+  and disables itself.
   The `central` database type needs **MCIdentity 4.7.0 or newer**, which supplies
   its HTTP transport.
 * **MythicMobs** — optional, but needed to cast skills. Without it the plugin

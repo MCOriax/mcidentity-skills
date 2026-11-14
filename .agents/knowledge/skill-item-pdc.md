@@ -28,7 +28,7 @@ plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
   the other is **malformed**, and a malformed item is always denied — never
   treat a missing profession as "allowed for everyone".
 * Read the PDC of the item in hand at the moment of the check. Never cache the
-  parsed result against a player or an identity: the player can swap items
+  parsed result against a player: the player can swap items
   between two ticks.
 * Values are player-visible text, not trusted input. Normalize before comparing
   and never interpolate a PDC value into a command string.

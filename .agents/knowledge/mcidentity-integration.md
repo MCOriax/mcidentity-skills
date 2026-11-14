@@ -5,15 +5,15 @@ description: How this add-on reads the active profession from the core MCIdentit
 
 # Knowledge: MCIdentity Integration
 
-MCIdentity is a **hard dependency**. It owns identities, professions, stats, and
-sessions. This add-on reads exactly one thing from it: the profession of the
-player's currently active identity.
+MCIdentity is a **hard dependency**. It owns professions, stats, and
+sessions. This add-on reads exactly one thing from it: the profession the
+player currently wears.
 
 ## The contract
 
 * MCIdentity exposes `IdentityProvider#getActiveProfession(UUID)`, a synchronous
   RAM-only lookup backed by its active session cache. It returns empty when the
-  player has no active session — offline, or between identity swaps.
+  player has no active session — offline, or between profession swaps.
 * That single call is the entire integration surface. Never read MCIdentity's
   database, its config, or its item formats, and never write to any of them.
 

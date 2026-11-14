@@ -48,8 +48,8 @@ Consequences worth designing around:
 
 ```text
   MCIdentity ──(active profession)──▶ MCIdentitySkill ──(skill id)──▶ MythicMobs
-   identity, stats,                   who may use what                behaviour:
-   sessions                                                           damage, effects
+   professions, stats,                who may use what                behaviour:
+   worn profession                                                    damage, effects
 ```
 
 MCIdentity is a **hard dependency**, verified at enable time; without it the
@@ -57,8 +57,8 @@ plugin disables itself rather than degrading into unrestricted skills.
 MythicMobs is a **soft dependency**: without it the plugin enables and refuses
 every cast, so a skill is never let through, only never cast.
 
-* From MCIdentity this plugin reads exactly one thing: the profession of the
-  player's currently active identity, a synchronous RAM lookup from its session
+* From MCIdentity this plugin reads exactly one thing: the profession the
+  player currently wears, a synchronous RAM lookup from its session
   cache.
 * To MythicMobs this plugin sends exactly one thing: a request to cast a named
   skill with the player as caster.
