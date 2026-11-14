@@ -13,7 +13,7 @@ import java.util.Optional;
  * @param requiredProfession The profession stored on the item; null when the
  *                           item carried no usable profession.
  * @param activeProfession   The player's active profession; null when they have
- *                           no active identity.
+ *                           no worn profession.
  */
 public record SkillAccessResult(SkillAccess access, String requiredProfession, String activeProfession) {
 
@@ -37,7 +37,7 @@ public record SkillAccessResult(SkillAccess access, String requiredProfession, S
     /**
      * The profession the player is currently playing.
      * @return An Optional containing the active profession, or empty when the
-     *         player has no active identity.
+     *         player has no worn profession.
      */
     public Optional<String> activeProfessionOptional() {
         return Optional.ofNullable(activeProfession);
@@ -69,12 +69,12 @@ public record SkillAccessResult(SkillAccess access, String requiredProfession, S
     }
 
     /**
-     * Creates the result for a player with no active identity.
+     * Creates the result for a player with no worn profession.
      * @param requiredProfession The profession the item requires.
      * @return The result.
      */
-    public static SkillAccessResult noActiveIdentity(String requiredProfession) {
-        return new SkillAccessResult(SkillAccess.NO_ACTIVE_IDENTITY, requiredProfession, null);
+    public static SkillAccessResult noActiveProfession(String requiredProfession) {
+        return new SkillAccessResult(SkillAccess.NO_ACTIVE_PROFESSION, requiredProfession, null);
     }
 
     /**
@@ -96,6 +96,6 @@ public record SkillAccessResult(SkillAccess access, String requiredProfession, S
      */
     public static SkillAccessResult baseProfession(String requiredProfession) {
         return new SkillAccessResult(
-                SkillAccess.BASE_PROFESSION, requiredProfession, ActiveIdentity.BASE_PROFESSION);
+                SkillAccess.BASE_PROFESSION, requiredProfession, ActiveProfession.BASE_PROFESSION);
     }
 }

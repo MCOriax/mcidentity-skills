@@ -46,7 +46,7 @@ public interface IMCIdentitySkillDB {
      * Registers a skill type, ignoring the call if the code already exists.
      *
      * <p>The registry is the catalogue of what exists on the server. It is
-     * separate from the equipped slots, which record what an identity wears.</p>
+     * separate from the equipped slots, which record what a player wears.</p>
      *
      * @param systemCode  The unique skill code, lower-cased by the caller.
      * @param displayName The human facing name.
@@ -63,13 +63,13 @@ public interface IMCIdentitySkillDB {
     CompletableFuture<Collection<SkillType>> getSkills();
 
     /**
-     * Retrieves the skills an identity has equipped.
+     * Retrieves the skills a player has equipped.
      *
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @return A future containing a map of slot number to Base64 skill item,
-     *         empty when the identity has equipped none.
+     *         empty when the player has equipped none.
      */
-    CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID identityUuid);
+    CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid);
 
     /**
      * Equips a skill item into a slot, or clears the slot.
@@ -79,12 +79,12 @@ public interface IMCIdentitySkillDB {
      * backend performs whatever it is told, so an administrator retains a way
      * to correct a bad row.</p>
      *
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @param slot         The slot number.
      * @param skillItem    The Base64 serialised skill item, or null to clear.
      * @return A future that completes when saved.
      */
-    CompletableFuture<Void> setEquippedSkill(UUID identityUuid, int slot, String skillItem);
+    CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem);
 
     /**
      * Releases the backend's connections and worker threads.

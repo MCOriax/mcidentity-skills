@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Supplies the profession of a player's currently active identity.
+ * Supplies the profession of a player's currently worn profession.
  *
  * <p>This is the whole of what MCIdentitySkill reads from the core MCIdentity
  * plugin. Keeping it behind a pure Java interface lets the restriction logic be
@@ -19,10 +19,10 @@ import java.util.UUID;
 public interface ProfessionSource {
 
     /**
-     * Gets the profession system code of the player's active identity.
+     * Gets the profession system code of the player's worn profession.
      *
      * <p>Returns empty when the player has no active session — offline, between
-     * identity swaps, or when the core plugin could not be reached. Callers must
+     * profession swaps, or when the core plugin could not be reached. Callers must
      * treat empty as "cannot be proven allowed" and deny.</p>
      *
      * @param playerUuid The UUID of the player.

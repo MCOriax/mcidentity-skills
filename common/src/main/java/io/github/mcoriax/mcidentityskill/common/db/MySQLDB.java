@@ -57,7 +57,7 @@ public class MySQLDB extends AbstractSqlSkillDB {
     protected String[] schemaStatements() {
         return new String[] {
             "CREATE TABLE IF NOT EXISTS identity_skills (id INT PRIMARY KEY AUTO_INCREMENT, system_code VARCHAR(255) UNIQUE NOT NULL, display_name VARCHAR(255) NOT NULL, item LONGTEXT)",
-            "CREATE TABLE IF NOT EXISTS identity_equipped_skills (identity_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (identity_uuid, slot_number))"
+            "CREATE TABLE IF NOT EXISTS identity_equipped_skills (player_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (player_uuid, slot_number))"
         };
     }
 
@@ -70,7 +70,7 @@ public class MySQLDB extends AbstractSqlSkillDB {
     /** {@inheritDoc} */
     @Override
     protected String upsertEquippedSkillSql() {
-        return "INSERT INTO identity_equipped_skills (identity_uuid, skill_item, slot_number) "
+        return "INSERT INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
              + "VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE skill_item = VALUES(skill_item)";
     }
 }

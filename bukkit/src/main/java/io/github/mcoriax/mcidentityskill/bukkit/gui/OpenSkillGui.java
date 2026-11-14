@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.gui;
 
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
@@ -19,13 +19,13 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Renders the skill menu for the identity a player is currently wearing.
+ * Renders the skill menu for the player a player is currently wearing.
  *
  * <p>The slot layout is identical to MCIdentityRune's menu. Unlike that menu,
  * a filled slot shows the equipped item itself, because the item is what the
  * slot stores.</p>
  *
- * <p>The menu belongs to a chosen profession: an identity playing the reserved
+ * <p>The menu belongs to a chosen profession: an player wearing the reserved
  * base profession owns no skills, so it has no menu to open.</p>
  */
 public final class OpenSkillGui {
@@ -39,7 +39,7 @@ public final class OpenSkillGui {
     }
 
     /**
-     * Builds the menu contents for an identity's equipped skills.
+     * Builds the menu contents for a player's equipped skills.
      *
      * @param equipped Slot number to Base64 skill item.
      * @return The rendered inventory.
@@ -69,7 +69,7 @@ public final class OpenSkillGui {
     }
 
     /**
-     * Reads an identity's equipped skills and shows the menu on the player's
+     * Reads a player's equipped skills and shows the menu on the player's
      * thread once they arrive.
      *
      * <p>Re-read rather than patched in place: the stored rows are the truth
@@ -78,30 +78,30 @@ public final class OpenSkillGui {
      *
      * @param equipService The slot reads.
      * @param player       The viewer.
-     * @param identity     The identity whose slots are shown.
+     * @param worn         The player whose slots are shown.
      */
-    public static void open(SkillEquipService equipService, Player player, ActiveIdentity identity) {
-        equipService.equipped(identity.identityUuid()).thenAccept(equipped ->
-                Schedulers.runForEntity(player, () -> show(player, identity, equipped)));
+    public static void open(SkillEquipService equipService, Player player, ActiveProfession worn) {
+        equipService.equipped(worn.playerUuid()).thenAccept(equipped ->
+                Schedulers.runForEntity(player, () -> show(player, worn, equipped)));
     }
 
     /**
      * Opens the menu for a player, once their equipped skills have been read.
      *
      * @param player   The player to open the menu for.
-     * @param identity The identity whose skills are shown.
+     * @param worn     The player whose skills are shown.
      * @param equipped Slot number to Base64 skill item.
      */
-    public static void show(Player player, ActiveIdentity identity, Map<Integer, String> equipped) {
-        if (identity == null) {
-            Messages.error(player, "You must be wearing an identity to manage skills.");
+    public static void show(Player player, ActiveProfession worn, Map<Integer, String> equipped) {
+        if (worn == null) {
+            Messages.error(player, "You must be wearing a profession to manage skills.");
             return;
         }
-        // The last door into the menu: a base profession identity owns no
+        // The last door into the menu: a player wearing the base profession owns no
         // skills, so the menu never opens for one however it was reached.
-        if (identity.isBaseProfession()) {
-            Messages.error(player, "Your base " + ActiveIdentity.BASE_PROFESSION
-                    + " identity has no skill menu. Wear an identity with a profession first.");
+        if (worn.isBaseProfession()) {
+            Messages.error(player, "Your base " + ActiveProfession.BASE_PROFESSION
+                    + " profession has no skill menu. Wear another profession first.");
             return;
         }
         player.openInventory(build(equipped));

@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 
 /**
  * Reads the skill code an item carries and compares it against the items an
- * identity already holds in its slots.
+ * player already holds in their slots.
  *
  * <p>Split from {@link SkillEquipService} so the service holds the equip rules
  * and this class holds the one question they ask of items: is this the same
@@ -42,7 +42,7 @@ final class EquippedSkillCodes {
     }
 
     /**
-     * Whether an identity already holds a skill code in one of its slots.
+     * Whether a player already holds a skill code in one of its slots.
      *
      * <p>The slots hold whole items, so answering this means decoding them and
      * reading each one's code — the item is where a skill's code lives, and

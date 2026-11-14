@@ -2,7 +2,7 @@ package io.github.mcoriax.mcidentityskill.common;
 
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.api.SkillAccessPolicy;
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 
@@ -14,7 +14,7 @@ import java.util.UUID;
  * The profession restriction, and the only place it is decided.
  *
  * <p>A player may equip or use a skill item only while the profession of their
- * currently active MCIdentity identity matches the profession stored in the
+ * currently worn MCIdentity profession matches the profession stored in the
  * item's persistent data container. Listeners and commands ask this policy and
  * apply the answer; none of them re-implement the comparison.</p>
  *
@@ -22,7 +22,7 @@ import java.util.UUID;
  * owns no skills, so wearing it denies every skill item — including one stamped
  * with the base profession itself.</p>
  *
- * <p>The policy fails closed. A malformed item, an unreadable identity, or any
+ * <p>The policy fails closed. A malformed item, an unreadable profession, or any
  * other gap in what can be proven denies the action — a missing profession is
  * never read as "anyone may use this".</p>
  */
@@ -53,24 +53,24 @@ public final class DefaultSkillAccessPolicy implements SkillAccessPolicy {
         }
 
         if (playerUuid == null) {
-            return SkillAccessResult.noActiveIdentity(required);
+            return SkillAccessResult.noActiveProfession(required);
         }
 
         Optional<String> active = professionSource.activeProfession(playerUuid);
         if (active.isEmpty()) {
-            return SkillAccessResult.noActiveIdentity(required);
+            return SkillAccessResult.noActiveProfession(required);
         }
 
         String normalizedActive = ProfessionMatcher.normalize(active.get());
         if (normalizedActive == null) {
-            return SkillAccessResult.noActiveIdentity(required);
+            return SkillAccessResult.noActiveProfession(required);
         }
 
         // The base profession owns no skills, so it is answered before the
         // comparison rather than by it: an item stamped `player` would
-        // otherwise match and hand skills to the identity every player starts
+        // otherwise match and hand skills to the player every player starts
         // with.
-        if (ActiveIdentity.BASE_PROFESSION.equals(normalizedActive)) {
+        if (ActiveProfession.BASE_PROFESSION.equals(normalizedActive)) {
             return SkillAccessResult.baseProfession(required);
         }
 

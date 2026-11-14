@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.bridge.mcagents;
 
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.AbstractMCIdentitySkillPlugin;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
@@ -27,7 +27,7 @@ import java.util.logging.Logger;
 /**
  * Implements the skill tools' port against the running plugin.
  *
- * <p>The identity lookup is a RAM read from MCIdentity's session cache and the
+ * <p>The player lookup is a RAM read from MCIdentity's session cache and the
  * slot read goes through the asynchronous storage facade, so neither blocks a
  * game thread. Decoding a stored item touches the server's item factory, so it
  * hops to the thread that owns the player, exactly as the equip rules do.</p>
@@ -67,20 +67,20 @@ public final class BukkitSkillToolPort implements SkillToolPort {
             return CompletableFuture.completedFuture(Loadout.empty(State.UNAVAILABLE, null, slots));
         }
 
-        ActiveIdentity identity = equipService.activeIdentity(player).orElse(null);
-        if (identity == null) {
-            return CompletableFuture.completedFuture(Loadout.empty(State.NO_IDENTITY, null, slots));
+        ActiveProfession worn = equipService.activeProfession(player).orElse(null);
+        if (worn == null) {
+            return CompletableFuture.completedFuture(Loadout.empty(State.NO_PROFESSION, null, slots));
         }
-        if (identity.isBaseProfession()) {
+        if (worn.isBaseProfession()) {
             return CompletableFuture.completedFuture(
-                    Loadout.empty(State.BASE_PROFESSION, identity.professionCode(), slots));
+                    Loadout.empty(State.BASE_PROFESSION, worn.professionCode(), slots));
         }
 
-        return equipService.equipped(identity.identityUuid())
-                .thenCompose(equipped -> decodeOnOwner(player, skillService, identity, equipped))
+        return equipService.equipped(worn.playerUuid())
+                .thenCompose(equipped -> decodeOnOwner(player, skillService, worn, equipped))
                 .exceptionally(error -> {
                     LOGGER.log(Level.WARNING, "Equipped skills could not be read for an AI tool", error);
-                    return Loadout.empty(State.UNAVAILABLE, identity.professionCode(), slots);
+                    return Loadout.empty(State.UNAVAILABLE, worn.professionCode(), slots);
                 });
     }
 
@@ -89,16 +89,16 @@ public final class BukkitSkillToolPort implements SkillToolPort {
      *
      * @param player       The player.
      * @param skillService Supplies the codec and the cooldown guard.
-     * @param identity     The identity the slots belong to.
+     * @param worn         The player the slots belong to.
      * @param equipped     Slot number to Base64 skill item.
      * @return A future completing with the loadout.
      */
     private CompletableFuture<Loadout> decodeOnOwner(Player player, MCIdentitySkillService skillService,
-                                                     ActiveIdentity identity, Map<Integer, String> equipped) {
+                                                     ActiveProfession worn, Map<Integer, String> equipped) {
         int slots = SkillGuiLayout.slotCount();
         if (equipped == null || equipped.isEmpty()) {
             return CompletableFuture.completedFuture(
-                    new Loadout(State.READY, identity.professionCode(), slots, List.of()));
+                    new Loadout(State.READY, worn.professionCode(), slots, List.of()));
         }
         CompletableFuture<Loadout> answer = new CompletableFuture<>();
         Schedulers.runForEntity(player, () -> {
@@ -107,11 +107,11 @@ public final class BukkitSkillToolPort implements SkillToolPort {
                 for (Map.Entry<Integer, String> entry : new TreeMap<>(equipped).entrySet()) {
                     skills.add(describe(player.getUniqueId(), skillService, entry.getKey(), entry.getValue()));
                 }
-                answer.complete(new Loadout(State.READY, identity.professionCode(), slots, skills));
+                answer.complete(new Loadout(State.READY, worn.professionCode(), slots, skills));
             } catch (RuntimeException e) {
                 answer.completeExceptionally(e);
             }
-        }, () -> answer.complete(Loadout.empty(State.UNAVAILABLE, identity.professionCode(), slots)));
+        }, () -> answer.complete(Loadout.empty(State.UNAVAILABLE, worn.professionCode(), slots)));
         return answer;
     }
 

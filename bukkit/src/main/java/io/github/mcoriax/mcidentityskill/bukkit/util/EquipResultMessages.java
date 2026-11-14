@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.util;
 
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService.EquipResult;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import org.bukkit.entity.Player;
@@ -43,11 +43,11 @@ public final class EquipResultMessages {
             case DUPLICATE_SKILL -> Messages.error(player, duplicateMessage);
             case INVALID_SLOT -> Messages.error(player,
                     "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
-            case NO_IDENTITY -> Messages.error(player,
-                    "You must be wearing an identity to equip a skill.");
+            case NO_PROFESSION -> Messages.error(player,
+                    "You must be wearing a profession to equip a skill.");
             case BASE_PROFESSION -> Messages.error(player,
-                    "Your base " + ActiveIdentity.BASE_PROFESSION
-                            + " identity cannot equip skills. Wear an identity with a profession first.");
+                    "Your base " + ActiveProfession.BASE_PROFESSION
+                            + " profession cannot equip skills. Wear another profession first.");
             case UNREADABLE_ITEM -> Messages.error(player, "That item could not be stored.");
         }
         return false;

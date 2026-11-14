@@ -69,27 +69,27 @@ class DefaultSkillAccessPolicyTest {
     }
 
     @Test
-    @DisplayName("A player with no active identity is denied")
-    void testNoActiveIdentityDenies() {
+    @DisplayName("A player with no worn profession is denied")
+    void testNoActiveProfessionDenies() {
         DefaultSkillAccessPolicy policy = policyOf(Map.of());
 
         SkillAccessResult result = policy.evaluate(PLAYER, SkillData.of("quarry_sense", "miner"));
 
         assertFalse(result.isAllowed());
-        assertEquals(SkillAccess.NO_ACTIVE_IDENTITY, result.access());
+        assertEquals(SkillAccess.NO_ACTIVE_PROFESSION, result.access());
         assertEquals("miner", result.requiredProfession());
         assertTrue(result.activeProfessionOptional().isEmpty());
     }
 
     @Test
-    @DisplayName("A blank active profession is treated as no identity, never as a match")
+    @DisplayName("A blank worn profession is treated as none, never as a match")
     void testBlankActiveProfessionDenies() {
         DefaultSkillAccessPolicy policy = policyOf(Map.of(PLAYER, "   "));
 
         SkillAccessResult result = policy.evaluate(PLAYER, SkillData.of("quarry_sense", "miner"));
 
         assertFalse(result.isAllowed());
-        assertEquals(SkillAccess.NO_ACTIVE_IDENTITY, result.access());
+        assertEquals(SkillAccess.NO_ACTIVE_PROFESSION, result.access());
     }
 
     @Test
@@ -148,7 +148,7 @@ class DefaultSkillAccessPolicyTest {
         SkillAccessResult result = policy.evaluate(null, SkillData.of("quarry_sense", "miner"));
 
         assertFalse(result.isAllowed());
-        assertEquals(SkillAccess.NO_ACTIVE_IDENTITY, result.access());
+        assertEquals(SkillAccess.NO_ACTIVE_PROFESSION, result.access());
     }
 
     @Test

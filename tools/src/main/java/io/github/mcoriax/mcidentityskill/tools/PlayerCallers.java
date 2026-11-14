@@ -49,8 +49,8 @@ final class PlayerCallers {
     static String explainEmpty(SkillToolPort.Loadout loadout) {
         return switch (loadout.state()) {
             case READY -> null;
-            case NO_IDENTITY -> "You are not wearing an identity, so you have no equipped skills.";
-            case BASE_PROFESSION -> "Your active identity plays the base profession, which has no skills."
+            case NO_PROFESSION -> "You are not wearing a profession, so you have no equipped skills.";
+            case BASE_PROFESSION -> "You wear the base profession, which has no skills."
                     + " Choose a profession to equip skills.";
             case UNAVAILABLE -> "Error: Your equipped skills cannot be read right now. Try again shortly.";
         };

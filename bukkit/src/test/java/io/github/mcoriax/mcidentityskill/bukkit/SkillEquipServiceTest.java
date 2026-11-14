@@ -1,7 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
-import io.github.mcoriax.mcidentityskill.api.IdentitySource;
-import io.github.mcoriax.mcidentityskill.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemKeys;
 import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
@@ -28,17 +27,17 @@ import static org.mockito.Mockito.*;
 /**
  * Tests that {@link SkillEquipService} refuses the reserved base profession.
  *
- * <p>The base profession is the identity every player starts with and owns no
+ * <p>The base profession is the player every player starts with and owns no
  * skills, so the refusal is asserted where every caller inherits it — in the
  * service rather than in the command that happens to call it today.</p>
  */
 class SkillEquipServiceTest {
 
     private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-0000000000a1");
-    private static final UUID IDENTITY = UUID.fromString("00000000-0000-0000-0000-0000000000b2");
+    private static final UUID PLAYER_UUID = UUID.fromString("00000000-0000-0000-0000-0000000000b2");
 
     /**
-     * Builds a player the identity source can be asked about.
+     * Builds a player the player source can be asked about.
      *
      * @return The stubbed player.
      */
@@ -49,14 +48,13 @@ class SkillEquipServiceTest {
     }
 
     /**
-     * Builds an identity source reporting one fixed identity.
+     * Builds a profession source reporting one fixed worn profession.
      *
-     * @param profession The profession code the worn identity plays.
+     * @param profession The profession code the worn profession plays.
      * @return The source under test.
      */
-    private static IdentitySource wearing(String profession) {
-        ActiveIdentity identity = new ActiveIdentity(IDENTITY, profession);
-        return uuid -> Optional.of(identity);
+    private static ProfessionSource wearing(String profession) {
+        return uuid -> Optional.of(profession);
     }
 
     @Test
@@ -86,11 +84,11 @@ class SkillEquipServiceTest {
     }
 
     @Test
-    @DisplayName("An out of range slot is still refused before the identity is read")
+    @DisplayName("An out of range slot is still refused before the profession is read")
     void testInvalidSlotRefusedFirst() {
         MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
         SkillEquipService service = new SkillEquipService(uuid -> {
-            throw new AssertionError("the identity source must not be consulted");
+            throw new AssertionError("the profession source must not be consulted");
         }, provider, codec());
 
         SkillEquipService.EquipResult result =
@@ -101,7 +99,7 @@ class SkillEquipServiceTest {
     }
 
     @Test
-    @DisplayName("A player wearing no identity is refused before storage is touched")
+    @DisplayName("A player wearing no profession is refused before storage is touched")
     void testNoIdentityRefused() {
         MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
         SkillEquipService service = new SkillEquipService(uuid -> Optional.empty(), provider, codec());
@@ -109,7 +107,7 @@ class SkillEquipServiceTest {
         SkillEquipService.EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
-        assertEquals(SkillEquipService.EquipResult.NO_IDENTITY, result);
+        assertEquals(SkillEquipService.EquipResult.NO_PROFESSION, result);
         verifyNoInteractions(provider);
     }
 

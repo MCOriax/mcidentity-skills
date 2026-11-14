@@ -38,7 +38,7 @@ class SQLiteSkillRoundTripTest {
     }
 
     @Test
-    @DisplayName("An identity with nothing equipped reads back empty, not missing")
+    @DisplayName("A player with nothing equipped reads back empty, not missing")
     void testEmptyIdentity() {
         assertTrue(database.getEquippedSkills(IDENTITY).join().isEmpty());
     }
@@ -73,7 +73,7 @@ class SQLiteSkillRoundTripTest {
     }
 
     @Test
-    @DisplayName("Two identities equip skills independently")
+    @DisplayName("Two players equip skills independently")
     void testIdentitiesIsolated() {
         database.setEquippedSkill(IDENTITY, 1, "mine").join();
         database.setEquippedSkill(OTHER_IDENTITY, 1, "theirs").join();

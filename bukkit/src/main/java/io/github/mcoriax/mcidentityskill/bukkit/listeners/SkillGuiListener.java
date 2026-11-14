@@ -33,7 +33,7 @@ import java.util.Objects;
  * listener is also where a player equips: clicking a slot while holding a skill
  * item in the main hand asks {@link SkillEquipService} to fill it. The service
  * still owns every rule — an occupied slot, the base profession, and a missing
- * identity are all refused there, not here — so the menu is a way in and never
+ * profession are all refused there, not here — so the menu is a way in and never
  * a second opinion.</p>
  */
 public final class SkillGuiListener implements Listener {
@@ -132,8 +132,8 @@ public final class SkillGuiListener implements Listener {
      * @param player The player whose menu is open.
      */
     private void reopen(Player player) {
-        equipService.activeIdentity(player).ifPresent(identity ->
-                OpenSkillGui.open(equipService, player, identity));
+        equipService.activeProfession(player).ifPresent(worn ->
+                OpenSkillGui.open(equipService, player, worn));
     }
 
     /**

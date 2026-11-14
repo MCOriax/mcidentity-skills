@@ -56,7 +56,7 @@ public class PostgreSQLDB extends AbstractSqlSkillDB {
     protected String[] schemaStatements() {
         return new String[] {
             "CREATE TABLE IF NOT EXISTS identity_skills (id SERIAL PRIMARY KEY, system_code VARCHAR(255) UNIQUE NOT NULL, display_name VARCHAR(255) NOT NULL, item TEXT)",
-            "CREATE TABLE IF NOT EXISTS identity_equipped_skills (identity_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item TEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (identity_uuid, slot_number))"
+            "CREATE TABLE IF NOT EXISTS identity_equipped_skills (player_uuid VARCHAR(36) NOT NULL, slot_number INT NOT NULL, skill_item TEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (player_uuid, slot_number))"
         };
     }
 
@@ -69,8 +69,8 @@ public class PostgreSQLDB extends AbstractSqlSkillDB {
     /** {@inheritDoc} */
     @Override
     protected String upsertEquippedSkillSql() {
-        return "INSERT INTO identity_equipped_skills (identity_uuid, skill_item, slot_number) "
-             + "VALUES (?, ?, ?) ON CONFLICT (identity_uuid, slot_number) "
+        return "INSERT INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
+             + "VALUES (?, ?, ?) ON CONFLICT (player_uuid, slot_number) "
              + "DO UPDATE SET skill_item = EXCLUDED.skill_item";
     }
 }

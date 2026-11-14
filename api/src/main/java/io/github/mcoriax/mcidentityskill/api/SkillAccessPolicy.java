@@ -10,7 +10,7 @@ import java.util.UUID;
  *
  * <p>The rule is the same for both actions, so both go through this one call:
  * a player may hold and cast a skill item only while the profession of their
- * active MCIdentity identity matches the profession stored on the item.</p>
+ * worn MCIdentity profession matches the profession stored on the item.</p>
  */
 @FunctionalInterface
 public interface SkillAccessPolicy {

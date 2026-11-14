@@ -46,7 +46,7 @@ public final class SkillGuiLayout {
     }
 
     /**
-     * @return The number of skill slots an identity has.
+     * @return The number of skill slots a player has.
      */
     public static int slotCount() {
         return SLOT_ORDER.length;

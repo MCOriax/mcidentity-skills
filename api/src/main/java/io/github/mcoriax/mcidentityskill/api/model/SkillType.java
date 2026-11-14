@@ -32,7 +32,7 @@ public interface SkillType {
      *
      * <p>Optional, and separate from the equipped slots: a template declares
      * what the skill <em>looks like</em>, whereas
-     * {@code identity_equipped_skills} records what an identity actually wears.</p>
+     * {@code identity_equipped_skills} records what a player actually wears.</p>
      *
      * @return The Base64 item, or null when the type has no item template.
      */
