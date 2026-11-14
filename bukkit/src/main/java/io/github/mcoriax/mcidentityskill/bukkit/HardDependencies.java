@@ -27,10 +27,11 @@ final class HardDependencies {
 
     /**
      * The core class whose presence proves profession wearing (MCIdentity
-     * 5.0.0), where equipped skills belong to the player's own UUID.
+     * 5.0.0), where equipped skills belong to the player's own UUID. It lives
+     * in the core's bukkit module, the one this add-on compiles against.
      */
     private static final String CORE_PROFESSION_CLASS =
-            "io.github.mcoriax.mcidentity.api.model.ActiveProfessionSession";
+            "io.github.mcoriax.mcidentity.bukkit.profession.ProfessionWearing";
 
     private HardDependencies() {
     }
@@ -41,7 +42,7 @@ final class HardDependencies {
      *
      * @param loader The class loader to probe, normally this plugin's own.
      * @return True when {@code PlatformScheduler} and
-     *         {@code ActiveProfessionSession} can be found, false on a core
+     *         {@code ProfessionWearing} can be found, false on a core
      *         older than {@value AbstractMCIdentitySkillPlugin#MINIMUM_CORE_VERSION}.
      */
     static boolean coreSchedulerAvailable(ClassLoader loader) {
