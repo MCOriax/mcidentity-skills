@@ -6,7 +6,7 @@ A skill item carries its own definition in its persistent data container: the
 skill code, the profession allowed to use it, the cooldown, and the texture.
 None of that is in a database, and none of it should be.
 
-What *is* stored is narrower — **which item an identity has equipped in which
+What *is* stored is narrower — **which item a player has equipped in which
 slot**.
 
 ## Two tables
@@ -30,16 +30,16 @@ The registry and the equipped slots are **independent**. A type existing does
 not equip it, and equipping does not require a registered type: a slot stores
 the item outright, so the two can never contradict each other.
 
-### `identity_equipped_skills` — what an identity wears
+### `identity_equipped_skills` — what a player has equipped
 
 | Column | Contents |
 |---|---|
-| `identity_uuid` | The identity the slot belongs to. Never a player UUID. |
+| `player_uuid` | The player the slot belongs to: the player's own UUID. |
 | `slot_number` | The slot, `1`–`10`. Slot `10` is the ultimate slot. |
 | `skill_item` | The equipped item, serialised to Base64. |
 | `updated_at` | When the row last changed. |
 
-`(identity_uuid, slot_number)` is the primary key, so a slot holds at most one
+`(player_uuid, slot_number)` is the primary key, so a slot holds at most one
 skill. There is **no foreign key** onto an MCIdentity table, which is what lets
 the two plugins be upgraded, or backed by different databases, independently.
 
@@ -63,7 +63,7 @@ and the other add-ons offer:
 - **SQLite** (default) — a zero-configuration local file.
 - **MySQL** / MariaDB
 - **PostgreSQL**
-- **MongoDB** — one document per identity.
+- **MongoDB** — one document per player.
 - **Central server** — the MCIdentity central REST server, so a whole network
   shares one set of equipped skills.
 
@@ -75,7 +75,7 @@ and returns an empty result, and a failed schema step fails startup's check.
 
 ### MongoDB
 
-One document per identity, holding an `equipped_skills` sub-document of slot
+One document per player, holding an `equipped_skills` sub-document of slot
 number to Base64 item. There is no second collection — a slot holds the item
 itself, so nothing else needs storing.
 
@@ -90,7 +90,7 @@ can only reach the configured host.
 
 | Call | Purpose |
 |---|---|
-| `GET /v1/identities/:uuid/skills` | Read the equipped slots. |
+| `GET /v1/identities/:uuid/skills` | Read the equipped slots; `:uuid` is the player's UUID. |
 | `PUT /v1/identities/:uuid/skills/:slot` | Equip or clear one slot. |
 | `GET /health` | Startup reachability check. |
 
@@ -111,7 +111,7 @@ slot is ever emptied, and it is deliberately not reachable by a player.
 
 ## A skill is held once
 
-An identity may hold a given `skill_code` in at most one slot. Equipping a skill
+A player may hold a given `skill_code` in at most one slot. Equipping a skill
 it already holds is refused, so the slots are a set of distinct skills rather
 than somewhere to stack one skill for extra effect.
 

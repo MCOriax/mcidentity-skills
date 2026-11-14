@@ -6,7 +6,7 @@ description: How a skill item's profession is matched against the holder's activ
 # Knowledge: Profession Restriction
 
 The plugin's central rule: **a player may equip or use a skill item only while
-the profession of their currently active MCIdentity identity matches the
+the profession of their currently worn MCIdentity profession matches the
 `profession` stored in the item's PDC.**
 
 ## Matching
@@ -27,9 +27,9 @@ Every one of these denies the action:
 |---|---|
 | Item has no `profession` | Malformed item; strictness wins. |
 | Item has no `skill_code` | Nothing to cast; not a usable skill item. |
-| Player has no active identity cached | Unknown profession cannot be matched. |
+| Player has no worn profession cached | Unknown profession cannot be matched. |
 | Active profession differs from the item's | The restriction itself. |
-| Active profession is the reserved `player` base profession | The base identity owns no skills; answered before the comparison, so an item stamped `player` cannot grant it one. |
+| Active profession is the reserved `player` base profession | The base profession owns no skills; answered before the comparison, so an item stamped `player` cannot grant it one. |
 
 ## Where the rule lives
 

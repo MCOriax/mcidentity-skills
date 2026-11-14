@@ -40,7 +40,7 @@ dependencies {
 | Type | Module | Purpose |
 |---|---|---|
 | `SkillData` | `api` | What a skill item stores. A record, validated on construction: an instance always has a skill code and a profession. |
-| `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. `BASE_PROFESSION` is the denial for a player wearing the base `player` identity, which owns no skills at all. |
+| `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. `BASE_PROFESSION` is the denial for a player wearing the base `player` profession, which owns no skills at all. |
 | `SkillAccessResult` | `api` | The outcome plus the required and active professions, so you can write your own message. |
 | `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
 | `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |

@@ -3,7 +3,7 @@
 The plugin's central rule:
 
 > A player may equip or use a skill item only while the profession of their
-> currently active MCIdentity identity matches the `profession` stored in the
+> currently worn MCIdentity profession matches the `profession` stored in the
 > item's persistent data container.
 
 ## Matching
@@ -24,18 +24,18 @@ no list of alternates: a skill item belongs to exactly one profession.
 | `miner` | `mine` | denied |
 | `*` | `miner` | denied |
 | *(blank)* | `miner` | denied — malformed item |
-| `miner` | *(no active identity)* | denied |
+| `miner` | *(no worn profession)* | denied |
 | `miner` | `player` | denied — see below |
 | `player` | `player` | denied — see below |
 
-## The base `player` identity owns no skills
+## The base `player` profession owns no skills
 
-`player` is the reserved profession of the base identity every player starts
+`player` is the reserved base profession every player starts
 with. It is the one profession that never matches:
 
-* A skill item cannot be equipped or used while the base identity is worn,
+* A skill item cannot be equipped or used while the base profession is worn,
   **whatever profession the item asks for**.
-* An item stamped with `player` does not change that. The base identity is
+* An item stamped with `player` does not change that. The base profession is
   answered before the comparison, so no item can be built that grants it a
   skill.
 * `/skill` refuses to open the menu, and equipping refuses to write a slot.
@@ -43,7 +43,7 @@ with. It is the one profession that never matches:
 Skills belong to a chosen profession, so a player picks one first:
 
 ```text
-[Skill] Your base player identity has no skills. Wear an identity with a profession to use one.
+[Skill] Your base player profession has no skills. Wear another profession to use one.
 ```
 
 ## When the check runs
@@ -56,7 +56,7 @@ Skills belong to a chosen profession, so a player picks one first:
 
 The hotbar-selection case matters because an item can reach a player's hand
 without ever passing through this plugin — dropped by a mob, moved by a hopper,
-or simply still held after an identity swap.
+or simply still held after a profession swap.
 
 ## Skill items are never placeable
 
@@ -69,7 +69,7 @@ are equipment: they are held and right-clicked, never set down.
 ## Denials
 
 Every denial names the profession the item requires, so a player can tell an item
-they will never be able to use from one they only need to swap identity for:
+they will never be able to use from one they only need to swap profession for:
 
 ```text
 [Skill] This skill belongs to the miner profession, but you are playing as archer.
@@ -81,9 +81,9 @@ Anything that stops the plugin from **proving** a player is allowed denies the
 action:
 
 * The item's data is missing or unreadable.
-* The player has no active identity cached.
+* The player has no worn profession cached.
 * The active profession cannot be read from MCIdentity.
-* The active identity plays the base `player` profession.
+* The worn profession is the base `player` profession.
 
 There is no permissive default and no way to switch the restriction off. A build
 where skill items work regardless of profession is not a supported

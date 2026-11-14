@@ -34,8 +34,8 @@ worlds and its data travels with it. See [PDC layout](../reference/pdc.md).
 **2. A skill item is bound to one profession.**
 
 The PDC of every skill item carries a `profession` string. A player may only
-equip or use the item when the profession of their currently active MCIdentity
-identity matches it. See
+equip or use the item when the MCIdentity profession they currently wear
+matches it. See
 [Profession Restriction](profession-restriction.md).
 
 ## Consequences

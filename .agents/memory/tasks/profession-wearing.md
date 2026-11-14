@@ -45,3 +45,14 @@ worn profession, and equipped skills belong to the player.
 ### Task 1 — plan/profession-wearing
 
 Recorded the plan.
+
+### Task 2 — refactor/profession-wearing
+
+* `ActiveProfession(playerUuid, professionCode)` replaces `ActiveIdentity`; `IdentitySource`
+  and `MCIdentityBridge` are gone, and `SkillEquipService` reads `ProfessionSource`.
+* `identity_equipped_skills` keys by `player_uuid` on every backend; the central routes keep
+  their paths and carry the player UUID.
+* `NO_IDENTITY` and `NO_ACTIVE_IDENTITY` became `NO_PROFESSION` and `NO_ACTIVE_PROFESSION`.
+* The enable check needs MCIdentity 5.0.0 (`ActiveProfessionSession`).
+* Wiki, knowledge pages and config comments reworded. Compiled locally with JDK 21; all 97
+  tests pass.

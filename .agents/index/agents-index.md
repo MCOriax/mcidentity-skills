@@ -32,7 +32,7 @@ reflected here in the same commit.
 | File | Purpose |
 |---|---|
 | [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md) | The PDC key layout of a skill item and its types. |
-| [`../knowledge/profession-restriction.md`](../knowledge/profession-restriction.md) | How the item's profession is matched against the active identity. |
+| [`../knowledge/profession-restriction.md`](../knowledge/profession-restriction.md) | How the item's profession is matched against the worn profession. |
 | [`../knowledge/mythicmobs-integration.md`](../knowledge/mythicmobs-integration.md) | Skill casting through MythicMobs and the boundary around it. |
 | [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md) | Reading the active profession from the core plugin. |
 | [`../knowledge/folia-threading-model.md`](../knowledge/folia-threading-model.md) | Folia regions and the `PlatformScheduler` abstraction. |

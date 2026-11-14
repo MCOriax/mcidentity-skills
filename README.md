@@ -11,7 +11,7 @@ profession.
 ## Key features
 
 - Skill data carried in the `ItemStack` PDC — no table, no schema, no migration.
-- Items are usable only while the holder's active identity matches the item's
+- Items are usable only while the holder's worn profession matches the item's
   profession.
 - Skill casting through MythicMobs, confined behind a single bridge.
 - Its own `/skill` command.
