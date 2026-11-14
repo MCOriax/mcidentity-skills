@@ -53,7 +53,8 @@ Recorded the plan.
 * `identity_equipped_skills` keys by `player_uuid` on every backend; the central routes keep
   their paths and carry the player UUID.
 * `NO_IDENTITY` and `NO_ACTIVE_IDENTITY` became `NO_PROFESSION` and `NO_ACTIVE_PROFESSION`.
-* The enable check needs MCIdentity 5.0.0 (`ActiveProfessionSession`).
+* The enable check needs MCIdentity 5.0.0 (`ProfessionWearing` in the core bukkit module;
+  the first try named `ActiveProfessionSession`, which the bukkit test classpath lacks).
 * Wiki, knowledge pages and config comments reworded. Compiled locally with JDK 21; all 97
   tests pass.
 
