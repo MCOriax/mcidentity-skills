@@ -1,0 +1,47 @@
+---
+name: profession-wearing
+description: Task record for keying equipped skills by the player UUID and checking the worn profession, for MCIdentity 5.0.0 profession wearing; released as 0.9.0.
+---
+
+# Profession wearing
+
+**Status:** in progress
+
+*Opened on project version 0.8.1.*
+
+## Goal
+
+MCIdentity 5.0.0 drops identities: a player has one character, keyed by the player UUID,
+and wears one profession at a time. MCIdentitySkill follows it. Skill access checks the
+worn profession, and equipped skills belong to the player.
+
+## Objective
+
+* `DefaultSkillAccessPolicy` and `SkillEquipService` read only
+  `IdentityProvider#getActiveProfession(UUID)` through `ProfessionSource`.
+* `IdentitySource`, `ActiveIdentity` and the session cache bridge are removed;
+  `ActiveProfession(playerUuid, professionCode)` replaces `ActiveIdentity`.
+* `identity_equipped_skills` is keyed by `player_uuid` on SQLite, MySQL, PostgreSQL and
+  MongoDB; the central routes keep their paths and carry the player UUID.
+* `mcidentity-core-version` is 5.0.0.
+* No migration and no legacy support: nothing is in production yet.
+
+## Decisions taken while the owner was away
+
+| Question | Choice |
+|---|---|
+| Migration | None (owner, 2026-11-14): the column is renamed in the create statement only. |
+| Base profession | Still owns no skills: wearing `player` denies every skill item and the menu. |
+| Version | `0.9.0`: the API and the storage key change. |
+
+## Tasks
+
+| # | Title | Branch | PR |
+|---|---|---|---|
+| 1 | Record the plan | `plan/profession-wearing` | |
+| 2 | Key skills by the player and check the worn profession | `refactor/profession-wearing` | |
+| 3 | Release 0.9.0 | `release/0.9.0` | |
+
+### Task 1 — plan/profession-wearing
+
+Recorded the plan.
