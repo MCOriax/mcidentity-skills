@@ -1,6 +1,6 @@
 ---
-name: logs-index
-description: Release history of the MCIdentitySkill add-on, newest first — one row per version directory.
+name: Logs Index
+description: Release history of the MCIdentitySkill add-on, newest first, one row per version directory.
 ---
 
 # Logs Index

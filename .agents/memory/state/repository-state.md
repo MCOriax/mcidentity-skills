@@ -1,6 +1,6 @@
 ---
-name: memory-state-repository-state
-description: Current known state of the MCIdentitySkill repository — what exists, what does not, and the next obvious step.
+name: Repository State
+description: Current known state of the MCIdentitySkill repository, what exists, what does not, and the next obvious step.
 ---
 
 # Repository State

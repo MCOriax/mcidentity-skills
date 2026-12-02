@@ -1,5 +1,5 @@
 ---
-name: java-25-toolchain
+name: Java 25 Toolchain
 description: Java 25 toolchain provisioning and the language level this repository targets.
 ---
 

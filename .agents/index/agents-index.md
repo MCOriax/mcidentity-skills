@@ -1,6 +1,6 @@
 ---
-name: agents-index
-description: Index of this repository's own instruction folders — the local half of the MCIdentitySkill instruction set.
+name: Agents Index
+description: Index of this repository's own instruction folders, the local half of the MCIdentitySkill instruction set.
 ---
 
 # Agents Index

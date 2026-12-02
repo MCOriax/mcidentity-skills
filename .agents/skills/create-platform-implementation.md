@@ -1,5 +1,5 @@
 ---
-name: create-platform-implementation
+name: Create a Platform Implementation
 description: Steps for adding support for another server platform.
 ---
 

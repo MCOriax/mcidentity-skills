@@ -1,5 +1,5 @@
 ---
-name: engine-jar-export
+name: Engine Jar Export
 description: Building and exporting the universal shaded plugin jar to a test server.
 ---
 

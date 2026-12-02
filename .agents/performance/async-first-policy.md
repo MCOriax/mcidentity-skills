@@ -1,5 +1,5 @@
 ---
-name: async-first-policy
+name: Async-First Policy
 description: Rules keeping the game thread free and item writes on the correct thread.
 ---
 

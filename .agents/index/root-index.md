@@ -1,6 +1,6 @@
 ---
-name: root-index
-description: Router for the MCIdentitySkill repository — lists every index it can reach, and the shared overrides it declares.
+name: Root Index
+description: Router for the MCIdentitySkill repository, lists every index it can reach, and the shared overrides it declares.
 ---
 
 # Root Index

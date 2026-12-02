@@ -1,6 +1,6 @@
 ---
-name: project-wiki-index
-description: Index of wiki/ — the human documentation tree for the MCIdentitySkill add-on.
+name: Project Wiki Index
+description: Index of wiki/, the human documentation tree for the MCIdentitySkill add-on.
 ---
 
 # Project Wiki Index

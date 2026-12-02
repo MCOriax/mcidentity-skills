@@ -1,5 +1,5 @@
 ---
-name: pdc-tampering
+name: PDC Tampering
 description: Treating item persistent data as untrusted input that a player may have crafted.
 ---
 

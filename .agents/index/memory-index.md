@@ -1,6 +1,6 @@
 ---
-name: memory-index
-description: Index of .agents/memory/ — task records and live repository state for the MCIdentitySkill repository.
+name: Memory Index
+description: Index of .agents/memory/, task records and live repository state for the MCIdentitySkill repository.
 ---
 
 # Memory Index

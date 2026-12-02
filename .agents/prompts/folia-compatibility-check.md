@@ -1,5 +1,5 @@
 ---
-name: folia-compatibility-check
+name: Folia Compatibility Check
 description: Review template for finding region-threading violations in a change.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: skill-item-pdc
+name: Skill Item PDC Layout
 description: The persistent data container layout of a skill item, its keys, and their types.
 ---
 

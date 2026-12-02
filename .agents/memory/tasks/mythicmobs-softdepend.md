@@ -1,5 +1,5 @@
 ---
-name: mythicmobs-softdepend
+name: MythicMobs as a Soft Dependency
 description: Task record for letting MCIdentitySkill enable without MythicMobs, so the server loads it and writes its data folder; released as 0.8.1.
 ---
 

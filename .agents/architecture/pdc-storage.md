@@ -1,5 +1,5 @@
 ---
-name: pdc-storage
+name: PDC Storage
 description: The iron rule that all skill data lives in the item Persistent Data Container and never in a database.
 ---
 

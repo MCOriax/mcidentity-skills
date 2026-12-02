@@ -1,5 +1,5 @@
 ---
-name: folia-threading-model
+name: Folia Threading Model
 description: Folia's regionised threading and the PlatformScheduler abstraction used to stay correct on it.
 ---
 
