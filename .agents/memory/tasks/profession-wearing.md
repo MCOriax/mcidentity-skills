@@ -1,5 +1,5 @@
 ---
-name: profession-wearing
+name: Profession Wearing
 description: Task record for keying equipped skills by the player UUID and checking the worn profession, for MCIdentity 5.0.0 profession wearing; released as 0.9.0.
 ---
 

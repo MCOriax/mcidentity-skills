@@ -1,5 +1,5 @@
 ---
-name: hard-dependencies
+name: Hard Plugin Dependencies
 description: Policy for the hard plugin dependency MCIdentity, and the soft dependency MythicMobs.
 ---
 

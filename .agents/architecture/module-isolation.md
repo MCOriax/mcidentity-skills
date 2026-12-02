@@ -1,5 +1,5 @@
 ---
-name: module-isolation
+name: Module Isolation
 description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to platform modules.
 ---
 

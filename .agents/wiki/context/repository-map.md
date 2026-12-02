@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-context-repository-map
-description: Orientation for an agent working in MCIdentitySkill — module layout, commands, entry points, generated paths, and gotchas.
+name: Repository Map
+description: Orientation for an agent working in MCIdentitySkill, module layout, commands, entry points, generated paths, and gotchas.
 ---
 
 # Repository Map

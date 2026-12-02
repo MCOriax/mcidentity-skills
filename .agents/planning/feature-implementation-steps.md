@@ -1,5 +1,5 @@
 ---
-name: feature-implementation-steps
+name: Feature Implementation Steps
 description: Bottom-up planning template for implementing a feature in this repository.
 ---
 

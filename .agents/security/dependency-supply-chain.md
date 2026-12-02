@@ -1,5 +1,5 @@
 ---
-name: dependency-supply-chain
+name: Dependency Supply Chain
 description: Supply chain rules for the plugin's dependencies and the shaded engine jar.
 ---
 

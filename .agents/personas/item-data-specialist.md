@@ -1,5 +1,5 @@
 ---
-name: item-data-specialist
+name: Item Data Specialist
 description: Persona for designing and evolving persistent data container layouts on items.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: mythicmobs-integration
+name: MythicMobs Integration
 description: How skill items reach MythicMobs, and the boundary this plugin must not cross.
 ---
 

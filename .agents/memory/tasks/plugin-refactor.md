@@ -1,5 +1,5 @@
 ---
-name: memory-task-plugin-refactor
+name: Plugin Refactor Task
 description: Record of the command permission audit and the single-responsibility split of the oversized classes, closed by release 0.7.0.
 ---
 

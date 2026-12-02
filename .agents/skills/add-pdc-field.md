@@ -1,5 +1,5 @@
 ---
-name: add-pdc-field
+name: Add a PDC Field
 description: Steps for adding a new field to the skill item persistent data container layout.
 ---
 

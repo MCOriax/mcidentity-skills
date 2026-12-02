@@ -1,5 +1,5 @@
 ---
-name: skill-item-generator
+name: Skill Item Generator
 description: Few-shot template for proposing coherent skill items for a profession.
 ---
 

@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-index
-description: Index of .agents/wiki/ — knowledge written for agents working in the MCIdentitySkill repository.
+name: Agent Wiki Index
+description: Index of .agents/wiki/, knowledge written for agents working in the MCIdentitySkill repository.
 ---
 
 # Agent Wiki Index

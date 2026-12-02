@@ -1,5 +1,5 @@
 ---
-name: license-headers
+name: License Headers
 description: License and attribution rules for source files in this repository.
 ---
 

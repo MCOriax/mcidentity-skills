@@ -1,5 +1,5 @@
 ---
-name: mc-plugin-architect
+name: Minecraft Plugin Architect
 description: Senior Minecraft Java plugin developer persona for cross-platform add-on work.
 ---
 

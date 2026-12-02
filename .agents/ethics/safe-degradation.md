@@ -1,5 +1,5 @@
 ---
-name: safe-degradation
+name: Safe Degradation
 description: Fail-closed policy for restriction checks and fail-soft policy for skill execution.
 ---
 

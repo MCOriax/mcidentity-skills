@@ -1,5 +1,5 @@
 ---
-name: ci-pipeline
+name: CI Pipeline
 description: What continuous integration must verify for every change.
 ---
 

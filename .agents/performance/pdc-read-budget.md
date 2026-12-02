@@ -1,5 +1,5 @@
 ---
-name: pdc-read-budget
+name: PDC Read Budget
 description: Guidance on how often and where skill item PDC reads may happen.
 ---
 

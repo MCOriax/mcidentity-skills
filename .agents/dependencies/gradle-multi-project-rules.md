@@ -1,5 +1,5 @@
 ---
-name: gradle-multi-project-rules
+name: Gradle Multi-Project Rules
 description: Dependency scoping and shading rules for the Gradle multi-project build.
 ---
 

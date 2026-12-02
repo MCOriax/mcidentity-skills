@@ -1,6 +1,6 @@
 ---
-name: memory-tasks-agents-setup
-description: Adopting the shared instruction set — the connector bootstrap, the index tree, both wiki trees, and the seed memory.
+name: Adopt the Shared Agent Instruction System Task
+description: Adopting the shared instruction set, the connector bootstrap, the index tree, both wiki trees, and the seed memory.
 ---
 
 # Task — adopt the shared agent instruction system

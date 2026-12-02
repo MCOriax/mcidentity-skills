@@ -1,5 +1,5 @@
 ---
-name: shared-scheduler
+name: Shared Scheduler Types Decision
 description: Why add-ons share the core's scheduler interface types but keep their own Schedulers registry, and the linking trap behind EngineSchedulers.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: profession-restriction
+name: Profession Restriction
 description: How a skill item's profession is matched against the holder's active MCIdentity profession.
 ---
 

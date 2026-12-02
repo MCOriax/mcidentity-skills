@@ -1,5 +1,5 @@
 ---
-name: create-skill-item
+name: Create a Skill Item
 description: Steps for producing a new profession restricted skill item end to end.
 ---
 
