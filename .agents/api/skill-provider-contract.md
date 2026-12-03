@@ -26,4 +26,5 @@ published surface.
   implementors. Prefer a default method, or a new interface.
 * Renaming a record component changes the accessor name and breaks callers.
   Treat the shape of `SkillData` as stable once released.
-* Every change here needs a matching update to `wiki/api.md` and a version bump.
+* A change here updates [`../../wiki/reference/api.md`](../../wiki/reference/api.md) in
+  the same commit.

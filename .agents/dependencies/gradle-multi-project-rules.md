@@ -1,33 +1,41 @@
 ---
-name: Gradle Multi-Project Rules
-description: Dependency scoping and shading rules for the Gradle multi-project build.
+name: Gradle Build Rules
+description: The MCIdentitySkill module list, dependency scopes, repositories, and shading rules the Gradle build relies on.
 ---
 
-# Dependencies: Gradle Multi-Project Rules
+# Gradle Build Rules
+
+## Modules
+
+`settings.gradle` includes eight: `api`, `common`, `tools`, `bukkit`,
+`platforms:foliamc`, `platforms:papermc`, `platforms:spigotmc`, `platforms:engine`.
+
+## Build logic
+
+* The root `build.gradle` applies the `io.github.mcengine.build-logic` convention plugin
+  (group and version from `gradle.properties`, Java 25 toolchain, UTF-8, GitHub Packages
+  publishing, Shadow) and pins `com.gradleup.shadow` 9.6.1. The foojay resolver in
+  `settings.gradle` downloads the JDK, so `--offline` fails on a cold cache.
+* Configuration cache, parallel execution and build cache are on in `gradle.properties`.
+
+## Repositories and credentials
+
+The convention plugin resolves from GitHub Packages (`MCEngine/gradle-plugin`), and the root
+build adds `MCOriax/mcidentity` restricted to `mcidentity-common` and `mcidentity-bukkit`.
+Both read `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs them. MythicMobs
+(`io.lumine:Mythic-Dist`) comes from the Lumine repository declared in `bukkit`; platform
+APIs from the SpigotMC and PaperMC repositories.
 
 ## Scoping
 
-* Platform APIs (`spigot-api`, `paper-api`, `folia-api`) are always
-  `compileOnly`. The server provides them.
-* MythicMobs (`io.lumine:Mythic-Dist`) is always `compileOnly`. It is a hard
-  runtime dependency declared in `plugin.yml`, and the server always provides
-  its own copy — bundling it would load a second, conflicting MythicMobs.
-* `api`, `common`, and `bukkit` are `compileOnly` inside each `platforms:*`
-  module. They are shaded exactly once, by the engine jar, so bundling them
-  again would put duplicate classes in the universal jar.
+* Platform APIs, MythicMobs and the MCIdentity artifacts are always `compileOnly`; the
+  server provides them. Bundling MythicMobs would load a second, conflicting copy.
+* Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml`.
+* `api`, `common` and `bukkit` are `compileOnly` inside each `platforms:*` module and
+  shaded exactly once, by `platforms:engine`, which also bundles `tools`.
 
 ## Shading
 
-* Only `platforms:engine` produces a distributable artifact. The three platform
-  modules disable their thin jar and emit a shadowJar that the engine bundles.
-* The engine keeps only its own `plugin.yml` and excludes every copy pulled in
-  from a bundled platform jar.
-
-## Versions
-
-* Keep every module on the same version of a shared dependency. A version bump
-  is a repository-wide change, not a per-module one.
-* Prefer the newest published release of each dependency, and keep the Gradle
-  wrapper and the Shadow plugin current with it.
-* Never add a database driver, an ORM, or a serialization framework — this
-  repository stores nothing outside the item PDC.
+* Only `platforms:engine` produces a distributable artifact. The platform modules disable
+  their thin jar and emit a shadow jar that the engine bundles.
+* The engine keeps only its own `plugin.yml` and excludes every copy from a bundled jar.

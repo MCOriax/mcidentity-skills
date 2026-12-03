@@ -17,10 +17,11 @@ skills or the PDC changes.
    entity-bound work onto whatever owns the entity there.
 4. **Add the entry point** extending `AbstractMCIdentitySkillPlugin` and
    returning the new scheduler from `createScheduler()`.
-5. **Add `plugin.yml` and `config.yml`,** keeping both hard dependencies under
-   `depend:`.
+5. **Add `plugin.yml` and `config.yml`,** mirroring the engine's `depend` and
+   `softdepend` lists.
 6. **Wire the engine.** Extend platform detection and bundle the module, keeping
    the single-`plugin.yml` rule intact.
 7. **Test.** Add the structure test asserting the entry point is a concrete
    public `JavaPlugin` with lifecycle hooks.
-8. **Document** the platform in `wiki/installation.md` and `INDEX.md`.
+8. **Document** the platform in
+   [`../../wiki/environments/installation.md`](../../wiki/environments/installation.md).

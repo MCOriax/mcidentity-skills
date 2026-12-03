@@ -1,16 +1,14 @@
 ---
 name: Safe Degradation
-description: Fail-closed policy for restriction checks and fail-soft policy for skill execution.
+description: How MCIdentitySkill fails, with restriction checks failing closed and skill casts and storage failing soft.
 ---
 
-# Ethics: Safe Degradation
-
-Two different failure modes, two different rules.
+# Safe Degradation
 
 ## Restriction checks fail closed
 
-Anything that prevents the plugin from **proving** a player is allowed to use a
-skill item denies the action:
+Anything that stops the plugin from proving a player may use a skill item denies the
+action:
 
 * The active profession cannot be read from MCIdentity.
 * The item's PDC is missing a required key or holds an unparseable value.
@@ -18,19 +16,23 @@ skill item denies the action:
 
 Never invent a permissive default. "Unknown" means "no".
 
-## Skill execution fails soft
+## Casts fail soft
 
-Once a player is allowed, a failure to actually cast must not break the game
-thread:
+Once a player is allowed, a failure to cast must not break the game thread:
 
-* An unknown MythicMobs skill ID logs a warning and tells the player the skill
-  could not be cast.
-* An exception thrown by MythicMobs is caught at the bridge, never propagated
-  into a listener.
-* A cast failure is never retried in a loop.
+* MythicMobs absent: every cast is refused and the reason logged once.
+* An unknown MythicMobs skill ID logs a warning and tells the player the skill could not be
+  cast.
+* An exception from MythicMobs is caught in `MythicSkillCaster`, never propagated into a
+  listener, and never retried in a loop.
+
+## Storage fails soft, schema fails loud
+
+A failed read of equipped slots shows "nothing equipped"; a failed write logs. Schema
+initialization fails loudly so startup reports it
+([`../architecture/storage-backends.md`](../architecture/storage-backends.md)).
 
 ## Startup
 
-Missing hard dependencies disable the plugin with a severe log message. Running
-without MCIdentity or MythicMobs would mean either unrestricted skills or skills
-that do nothing, and both are worse than not loading.
+A missing or too old MCIdentity disables the plugin with a severe log message
+([`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md)).

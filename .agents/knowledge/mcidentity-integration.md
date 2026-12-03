@@ -1,36 +1,35 @@
 ---
 name: MCIdentity Integration
-description: How this add-on reads the active profession from the core MCIdentity plugin.
+description: What MCIdentitySkill reads from the core MCIdentity plugin, how the lookup is bound, and the core artifacts it compiles against.
 ---
 
-# Knowledge: MCIdentity Integration
+# MCIdentity Integration
 
-MCIdentity is a **hard dependency**. It owns professions, stats, and
-sessions. This add-on reads exactly one thing from it: the profession the
-player currently wears.
+MCIdentity is the core plugin and a hard dependency. It owns professions, stats and
+sessions. This add-on reads one thing from it at runtime: the profession the player
+currently wears.
 
-## The contract
+## The lookup
 
-* MCIdentity exposes `IdentityProvider#getActiveProfession(UUID)`, a synchronous
-  RAM-only lookup backed by its active session cache. It returns empty when the
-  player has no active session — offline, or between profession swaps.
-* That single call is the entire integration surface. Never read MCIdentity's
-  database, its config, or its item formats, and never write to any of them.
+* `api/ProfessionSource` is the pure-Java contract; `api` and `common` never name an
+  MCIdentity type.
+* `bukkit/identity/MCIdentityProfessionSource` binds it to the core's
+  `IdentityProvider#getActiveProfession(UUID)`, a synchronous RAM-only lookup, resolved
+  reflectively through the MCIdentity plugin's classloader once at enable time. It returns
+  empty when the player has no active session.
+* Any resolution failure means "no active profession", which denies, never allows.
+* Never read or write MCIdentity's database, config or item formats.
 
-## The binding
+## Keyed by the player
 
-* `common` depends on the pure `ProfessionSource` interface, never on a
-  MCIdentity type, so the restriction logic stays testable without the core
-  plugin present.
-* `bukkit` binds that interface to the live plugin at enable time and resolves
-  the provider reflectively through the MCIdentity plugin's own classloader.
-  This keeps the build free of a credentialed GitHub Packages dependency and
-  keeps a core version bump from breaking this jar at compile time.
-* Resolve once at enable, cache the handle, and treat any resolution failure as
-  "no active profession" — which denies, never allows.
+Since MCIdentity 5.0.0 a player has one character, keyed by their own UUID, wearing one
+profession at a time. Equipped slots are keyed by the player UUID
+(`ActiveProfession.playerUuid()`); the worn profession is read once when an action starts.
 
-## Version coupling
+## Compile-time artifacts
 
-* Adding a call to MCIdentity means adding a documented reflective lookup here
-  and a note in `wiki/api.md`. Prefer widening what MCIdentity already exposes
-  over reaching into its internals.
+`common` compiles against `io.github.mcoriax:mcidentity-common` (`CentralHttpClient` for
+the central backend) and `bukkit` and the platform modules against
+`io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
+`transitive = false`, never shaded, at `mcidentity-core-version` in `gradle.properties`.
+The version floor is in [`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md).

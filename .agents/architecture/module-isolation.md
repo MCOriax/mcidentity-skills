@@ -9,10 +9,10 @@ Strict architectural constraint on module boundaries.
 
 ## Rule
 
-* The `api` and `common` modules are **pure Java**. They must NEVER import a
-  Bukkit, Paper, Spigot, Folia, or MythicMobs type.
-* All Minecraft-specific logic — reading and writing the PDC, listeners,
-  commands, and the MythicMobs bridge — is confined to the `bukkit` module and
+* The `api`, `common` and `tools` modules are **pure Java**. They must never import a
+  Bukkit, Paper, Spigot, Folia or MythicMobs type.
+* All Minecraft-specific logic (reading and writing the PDC, listeners,
+  commands, the MythicMobs and MCAgents bridges) is confined to the `bukkit` module and
   the `platforms:*` entry points.
 
 ## Why
@@ -26,7 +26,7 @@ Strict architectural constraint on module boundaries.
 
 * If core logic seems to need a Minecraft type, invert the dependency: expose a
   pure abstraction from `api` and implement it in `bukkit`. The active
-  profession lookup is the reference example — `common` depends on the
+  profession lookup is the reference example: `common` depends on the
   `ProfessionSource` interface, and `bukkit` binds it to the live MCIdentity
   plugin.
 * Threading concerns belong to the `PlatformScheduler` abstraction, not to

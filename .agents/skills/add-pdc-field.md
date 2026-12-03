@@ -21,9 +21,8 @@ inventories. Treat it as a compatibility-sensitive change.
 5. **Extend the model record** in `api`, remembering that a component rename
    breaks integrators.
 6. **Test** the round trip, the absent-key fallback, and a malformed value.
-7. **Document** it in `wiki/pdc.md` and
-   [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md), then bump
-   the version and tag the pull request as a PDC layout change.
+7. **Document** it in [`../../wiki/reference/pdc.md`](../../wiki/reference/pdc.md) and
+   [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md).
 
 ## Never
 
