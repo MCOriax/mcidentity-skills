@@ -38,10 +38,10 @@ description: Index of MCIdentitySkill's local rules, architecture, knowledge, pr
 
 | File | Purpose |
 |---|---|
-| [`../skills/feature-implementation-steps.md`](../skills/feature-implementation-steps.md) | Bottom-up order for a feature across the modules. |
-| [`../skills/create-skill-item.md`](../skills/create-skill-item.md) | Produce a new profession-restricted skill item end to end. |
-| [`../skills/add-pdc-field.md`](../skills/add-pdc-field.md) | Add a field to the item PDC layout compatibly. |
-| [`../skills/create-platform-implementation.md`](../skills/create-platform-implementation.md) | Add support for another server platform. |
+| [`../skills/features/feature-implementation-steps.md`](../skills/features/feature-implementation-steps.md) | Bottom-up order for a feature across the modules. |
+| [`../skills/skill-items/create-skill-item.md`](../skills/skill-items/create-skill-item.md) | Produce a new profession-restricted skill item end to end. |
+| [`../skills/skill-items/add-pdc-field.md`](../skills/skill-items/add-pdc-field.md) | Add a field to the item PDC layout compatibly. |
+| [`../skills/platforms/create-platform-implementation.md`](../skills/platforms/create-platform-implementation.md) | Add support for another server platform. |
 
 ## Prompts
 

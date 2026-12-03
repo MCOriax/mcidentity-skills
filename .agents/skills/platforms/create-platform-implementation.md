@@ -24,4 +24,4 @@ skills or the PDC changes.
 7. **Test.** Add the structure test asserting the entry point is a concrete
    public `JavaPlugin` with lifecycle hooks.
 8. **Document** the platform in
-   [`../../wiki/environments/installation.md`](../../wiki/environments/installation.md).
+   [`../../wiki/environments/installation.md`](../../../wiki/environments/installation.md).
