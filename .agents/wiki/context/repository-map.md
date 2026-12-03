@@ -1,82 +1,59 @@
 ---
 name: Repository Map
-description: Orientation for an agent working in MCIdentitySkill, module layout, commands, entry points, generated paths, and gotchas.
+description: Orientation for MCIdentitySkill, covering the modules, where the main classes live, the commands, the entry points and the tests.
 ---
 
 # Repository Map
 
-Read this before touching anything. It says what lives where and what will bite you. The
-facts a human contributor needs live in
-[`../../../wiki/information/architecture.md`](../../../wiki/information/architecture.md);
-this page is the agent's operating view and links out rather than restating.
+The "where is what" page. The narrative for humans is
+[`../../../wiki/information/architecture.md`](../../../wiki/information/architecture.md).
 
-## What this repository is
+## What this is
 
-**MCIdentitySkill** — a Gradle multi-project Java 25 plugin shipping profession-restricted
-skill items across SpigotMC, PaperMC, and Folia from one universal shaded jar. It is an
-**add-on** to the core [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, not a
-fork of it.
+MCIdentitySkill, an add-on to the core [MCIdentity](https://github.com/MCOriax/mcidentity)
+plugin: profession-restricted skill items that cast MythicMobs skills, plus ten permanent
+equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar. Remote
+`MCOriax/mcidentity-skill`, default branch `master`, group `io.github.mcoriax`, Java 25.
 
-The shared instruction set resolves through the `lxagents-agents-base` connector; this
-repository carries only what is its own.
+## Modules
 
-## Module layout
-
-| Module | Holds | Constraint |
-|---|---|---|
-| `api` | Published contracts — `SkillType`, `SkillData`, `SkillAccess`, `ProfessionSource`, `IMCIdentitySkillDB`. | Pure Java. No platform type, no MythicMobs type. |
-| `common` | Platform-independent logic and the persistence backends under `common/…/db/`. | Pure Java. Same import ban as `api`. |
-| `bukkit` | Everything touching the server API — listeners, GUI, PDC codec, commands, scheduler registry. | Platform types live here, not below. |
-| `platforms:spigotmc`, `platforms:papermc`, `platforms:foliamc` | Per-platform entry points. | Folia supplies its own scheduler; Spigot and Paper use the core's. |
-| `platforms:engine` | The universal shaded jar that ships. | Produces and exports the artifact. |
-
-Declared in `settings.gradle`. Package root is
-`io.github.mcoriax.mcidentityskill.{module}`.
+| Module | Holds |
+|---|---|
+| `api` | `ProfessionSource`, `SkillAccessPolicy`, `db/IMCIdentitySkillDB`, and the models `SkillData`, `SkillType`, `SkillAccess`, `SkillAccessResult`, `ActiveProfession`. |
+| `common` | `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `MCIdentitySkillStorageManager` and `MCIdentitySkillStorageProvider`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
+| `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool`, with the reflective `MCAgentsToolAdapter`. Shaded, not published. |
+| `bukkit` | `AbstractMCIdentitySkillPlugin`, `HardDependencies`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/`, `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `identity/MCIdentityProfessionSource`, `config/`, `scheduler/Schedulers`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `EquipResultMessages`), `bridge/mcagents/`. |
+| `platforms:spigotmc`, `platforms:papermc` | `MCIdentitySkillPlugin` entry point. |
+| `platforms:foliamc` | Entry point plus `scheduler/FoliaPlatformScheduler`. |
+| `platforms:engine` | `MCIdentitySkillEnginePlugin` and `EngineSchedulers`: the universal jar. |
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
-| `./gradlew build` | Compile every module and run the full test suite — 31 tasks. |
-| `./gradlew :common:test` | Data-layer tests only. |
-| `./gradlew :platforms:engine:shadowJar` | Build the universal shaded jar. |
-| `./gradlew :platforms:engine:exportJar` | Export `MCIdentitySkill-{version}.jar` to the root `build/` directory. |
+| `./gradlew build` | Compile every module, run the tests, shade and export the jar. |
+| `./gradlew :common:test` | Logic and storage tests only. |
+| `./gradlew :platforms:engine:shadowJar` | Build the universal jar. |
+| `./gradlew publish` | Publish `api`, `common` and `bukkit`. |
 
-The Gradle wrapper is committed. **Never invoke a system-installed `gradle`.**
-
-## Generated paths — leave alone
-
-`build/` at the root and in every module, and `.gradle/`. Both are gitignored. The
-exported jar lands in the root `build/` directory and is a build product, never committed.
-
-## Gotchas
-
-* **`--offline` does not work.** `settings.gradle` applies the `foojay-resolver-convention`
-  plugin, which must be resolved from the plugin portal on a cold cache. A build that fails
-  on that plugin is a network problem, not a code problem.
-* **Java 25 toolchain**, set in `build.gradle` via `JavaLanguageVersion.of(25)` and
-  downloaded by Foojay. Do not lower it to make something compile.
-* **Version lives in `gradle.properties`** as `project-version`, and is never changed
-  without explicit user approval — `agents://rules/versioning.md`.
-* **The storage boundary is narrow and easy to get wrong.** Equipped-slot assignments are
-  persisted; a skill's own definition stays in the item's Persistent Data Container. See
-  [`../../rules/repository.md`](../../rules/repository.md) before adding any database call.
-* **Folia is region-threaded.** Item and inventory work routes through `PlatformScheduler`,
-  never `Bukkit.getScheduler()`. See
-  [`../../knowledge/folia-threading-model.md`](../../knowledge/folia-threading-model.md).
-* **`SkillGuiLayoutTest` asserts menu positions literally**, so the menu cannot silently
-  drift from MCIdentityRune's. A layout change is a deliberate test change.
+Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN`
+([`../../dependencies/gradle-multi-project-rules.md`](../../dependencies/gradle-multi-project-rules.md)).
 
 ## Entry points
 
-Per-platform plugin classes under `platforms:*`, all extending
-`AbstractMCIdentitySkillPlugin` in `bukkit`, which wires the plugin and delegates the
-hard-dependency checks to `HardDependencies` and the `database` block to
-`config.StorageSettingsReader`. The command surface is `MCIdentitySkillCommand`, a router
-that checks each subcommand's node before calling its handler in `commands.subcommands`
-(`MenuSubcommand`, `InfoSubcommand`, `EquipSubcommand`, `GiveSubcommand`,
-`ClearSubcommand`); the menu click and `/skill equip` share `util.EquipResultMessages`.
-`SkillEquipService` holds the equip rules and `EquippedSkillCodes` the skill-code
-comparison they rely on. In `common.db`, `DatabaseTasks` is the worker pool every backend
-shares and `StoredSkillType` the registry row they read back. The public integration
-surface is the `api` module.
+* Runtime: `MCIdentitySkillEnginePlugin`, the `main` in
+  `platforms/engine/src/main/resources/plugin.yml`.
+* Command: `/skill` opens the menu; admins use `info`, `equip`, `give` and `clear`. Nodes
+  under `mcoriax.mcidentity.skill.*`.
+* AI tools: `get_my_equipped_skills`, `get_my_skill_cooldowns`.
+* Config: `config.yml` blocks `database`, `central_server` and `agents`.
+
+## Tests
+
+JUnit 5, run by `./gradlew build`: `api` (`SkillDataTest`), `common` (`ProfessionMatcherTest`,
+`DefaultSkillAccessPolicyTest`, `SkillKeysTest`, `SQLiteSkillRoundTripTest`,
+`MCIdentitySkillCentralServerTest`), `tools` (`SkillToolsTest`, `ToolPermissionTest`),
+`bukkit` (equip service, GUI layout, codec, command, tab completer, listener, caster,
+config and `SharedSchedulerTest`), a structure test per platform, `PluginDescriptorTest`
+and `EnginePluginLinkingTest`. Human-facing instructions:
+[`../../../wiki/guides/testing.md`](../../../wiki/guides/testing.md).

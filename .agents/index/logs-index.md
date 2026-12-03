@@ -8,10 +8,7 @@ description: Release history of the MCIdentitySkill add-on, newest first, one ro
 **Scope:** `wiki/logs/`
 **Parent:** [`root-index.md`](root-index.md)
 
-Versions are listed **newest first**, one row per version directory. Creating a new
-version directory is itself a version claim and requires explicit user approval — see
-`agents://rules/versioning.md`. Any version directory added is reflected here in the same
-commit.
+Versions are listed newest first, one row per version directory.
 
 ## Versions
 

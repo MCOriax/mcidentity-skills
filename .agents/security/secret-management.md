@@ -1,17 +1,15 @@
 ---
 name: Secret Management
-description: Rules for handling credentials used by the build and release process.
+description: Where MCIdentitySkill's database credentials, central server token and build credentials come from, and how they must never leak.
 ---
 
-# Security: Secret Management
+# Secret Management
 
-* This plugin has no runtime secrets. It connects to nothing: no database, no
-  REST API, no telemetry.
-* The only credentials in the repository are the GitHub Packages publishing
-  credentials, read from the `GITHUB_ACTOR` and `GITHUB_TOKEN` environment
-  variables. Never hardcode them, never commit them, and never echo them in a
-  build log.
-* Do not create a `.env.example`. Document environment variables in
-  `wiki/environment.md` using placeholder values such as `your_github_token`.
-* If a runtime integration ever needs a token, it belongs in `config.yml` read
-  at enable time — never in a constant and never in a PDC value.
+* Database credentials and `central_server.token` live in `config.yml` and are read at
+  enable time by `StorageSettingsReader`. Never hardcode them and never commit a filled-in
+  config.
+* Never log a connection string, a password or a bearer token.
+* Build and publish credentials are `GITHUB_ACTOR` and `GITHUB_TOKEN`, read from the
+  environment ([`../dependencies/gradle-multi-project-rules.md`](../dependencies/gradle-multi-project-rules.md)).
+* A secret never goes into a constant or a PDC value. Environment variables are documented
+  on the page named in [`../rules/documentation-placement.md`](../rules/documentation-placement.md).

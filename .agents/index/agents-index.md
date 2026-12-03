@@ -1,62 +1,53 @@
 ---
 name: Agents Index
-description: Index of this repository's own instruction folders, the local half of the MCIdentitySkill instruction set.
+description: Index of MCIdentitySkill's local rules, architecture, knowledge, procedures and tool specs under .agents/.
 ---
 
 # Agents Index
 
-**Scope:** `.agents/` instruction folders
+**Scope:** `.agents/` rule and knowledge folders
 **Parent:** [`root-index.md`](root-index.md)
-
-This index lists this repository's own instructions only. Branching, commits, pull
-requests, the task workflow, the creators, the directory architecture, and the versioning
-rule are read from the shared set over the `lxagents-agents-base` connector, addressed as
-`agents://{folder}/{file}.md`. Any file added to or removed from a folder below is
-reflected here in the same commit.
 
 ## Rules
 
 | File | Purpose |
 |---|---|
-| [`../rules/repository.md`](../rules/repository.md) | Rules specific to this repository — storage boundary, permanence, module and build constraints. |
+| [`../rules/repository.md`](../rules/repository.md) | The rules for every change, each linked to its owning file, plus repository conventions. |
+| [`../rules/documentation-placement.md`](../rules/documentation-placement.md) | Which wiki page covers which surface, and where config keys live. |
 
 ## Architecture
 
 | File | Purpose |
 |---|---|
-| [`../architecture/pdc-storage.md`](../architecture/pdc-storage.md) | The iron rule: skill definitions live in the item PDC. |
-| [`../architecture/module-isolation.md`](../architecture/module-isolation.md) | `api`/`common` must never import a platform or MythicMobs type. |
+| [`../architecture/pdc-storage.md`](../architecture/pdc-storage.md) | Skill definitions live in the item PDC; the database holds equipped slots. |
+| [`../architecture/storage-backends.md`](../architecture/storage-backends.md) | The backends behind `IMCIdentitySkillDB`, selection and failure semantics. |
+| [`../architecture/module-isolation.md`](../architecture/module-isolation.md) | `api`, `common` and `tools` never import a platform or MythicMobs type. |
 
 ## Knowledge
 
 | File | Purpose |
 |---|---|
 | [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md) | The PDC key layout of a skill item and its types. |
+| [`../knowledge/equipped-skills.md`](../knowledge/equipped-skills.md) | The ten slots, permanence and no-duplicate rules, and the menu layout. |
 | [`../knowledge/profession-restriction.md`](../knowledge/profession-restriction.md) | How the item's profession is matched against the worn profession. |
 | [`../knowledge/mythicmobs-integration.md`](../knowledge/mythicmobs-integration.md) | Skill casting through MythicMobs and the boundary around it. |
-| [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md) | Reading the active profession from the core plugin. |
-| [`../knowledge/folia-threading-model.md`](../knowledge/folia-threading-model.md) | Folia regions and the `PlatformScheduler` abstraction. |
-
-## Planning
-
-| File | Purpose |
-|---|---|
-| [`../planning/feature-implementation-steps.md`](../planning/feature-implementation-steps.md) | Bottom-up implementation planning template. |
-
-## Prompts
-
-| File | Purpose |
-|---|---|
-| [`../prompts/folia-compatibility-check.md`](../prompts/folia-compatibility-check.md) | Region-threading violation review template. |
-| [`../prompts/skill-item-generator.md`](../prompts/skill-item-generator.md) | Few-shot skill item proposal template. |
+| [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md) | Reading the worn profession from the core plugin and the core artifacts compiled against. |
+| [`../knowledge/folia-threading-model.md`](../knowledge/folia-threading-model.md) | Never blocking, the `Schedulers` registry, and a Folia review checklist. |
 
 ## Skills
 
 | File | Purpose |
 |---|---|
-| [`../skills/create-skill-item.md`](../skills/create-skill-item.md) | Produce a new profession restricted skill item end to end. |
+| [`../skills/feature-implementation-steps.md`](../skills/feature-implementation-steps.md) | Bottom-up order for a feature across the modules. |
+| [`../skills/create-skill-item.md`](../skills/create-skill-item.md) | Produce a new profession-restricted skill item end to end. |
 | [`../skills/add-pdc-field.md`](../skills/add-pdc-field.md) | Add a field to the item PDC layout compatibly. |
 | [`../skills/create-platform-implementation.md`](../skills/create-platform-implementation.md) | Add support for another server platform. |
+
+## Prompts
+
+| File | Purpose |
+|---|---|
+| [`../prompts/skill-item-generator.md`](../prompts/skill-item-generator.md) | Few-shot template for proposing skill items for a profession. |
 
 ## API
 
@@ -69,66 +60,43 @@ reflected here in the same commit.
 | File | Purpose |
 |---|---|
 | [`../security/pdc-tampering.md`](../security/pdc-tampering.md) | Item data is untrusted input authored by players. |
-| [`../security/dependency-supply-chain.md`](../security/dependency-supply-chain.md) | Dependency sourcing and shaded-jar integrity. |
-| [`../security/secret-management.md`](../security/secret-management.md) | Build credentials from the environment only. |
+| [`../security/secret-management.md`](../security/secret-management.md) | Credentials from config and environment only, never logged. |
 
 ## Performance
 
 | File | Purpose |
 |---|---|
-| [`../performance/async-first-policy.md`](../performance/async-first-policy.md) | Never block a game or region thread. |
 | [`../performance/pdc-read-budget.md`](../performance/pdc-read-budget.md) | Read the PDC once per action, never per tick. |
 
 ## Dependencies
 
 | File | Purpose |
 |---|---|
-| [`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md) | MCIdentity and MythicMobs policy. |
-| [`../dependencies/gradle-multi-project-rules.md`](../dependencies/gradle-multi-project-rules.md) | `compileOnly` scoping and shading rules. |
-| [`../dependencies/java-25-toolchain.md`](../dependencies/java-25-toolchain.md) | Java 25 features and the Foojay toolchain. |
+| [`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md) | MCIdentity as the hard dependency, its minimum version, and the soft dependencies. |
+| [`../dependencies/gradle-multi-project-rules.md`](../dependencies/gradle-multi-project-rules.md) | Modules, build logic, repositories, scopes and shading. |
 
 ## Deploy
 
 | File | Purpose |
 |---|---|
-| [`../deploy/github-packages-publishing.md`](../deploy/github-packages-publishing.md) | Publish the library jars to the GitHub Maven registry. |
-| [`../deploy/engine-jar-export.md`](../deploy/engine-jar-export.md) | Export the shaded universal jar to a test server. |
+| [`../deploy/github-packages-publishing.md`](../deploy/github-packages-publishing.md) | The published libraries, their coordinates, and the publish workflow. |
+| [`../deploy/engine-jar-export.md`](../deploy/engine-jar-export.md) | Export the universal jar to a test server and check it. |
 
 ## Workflows
 
 | File | Purpose |
 |---|---|
-| [`../workflows/ci-pipeline.md`](../workflows/ci-pipeline.md) | Build, test, shading, and documentation gates. |
-
-## Docs
-
-| File | Purpose |
-|---|---|
-| [`../docs/wiki-sync-rules.md`](../docs/wiki-sync-rules.md) | Keep `wiki/` in sync with user-facing changes. |
-| [`../docs/index-maintenance.md`](../docs/index-maintenance.md) | Keep every index current with structural changes. |
-
-## Personas
-
-| File | Purpose |
-|---|---|
-| [`../personas/mc-plugin-architect.md`](../personas/mc-plugin-architect.md) | Senior cross-platform Minecraft plugin developer persona. |
-| [`../personas/item-data-specialist.md`](../personas/item-data-specialist.md) | Persona owning an item data format already in the wild. |
+| [`../workflows/ci-pipeline.md`](../workflows/ci-pipeline.md) | Local verification gates and what the GitHub workflows run. |
 
 ## Ethics
 
 | File | Purpose |
 |---|---|
-| [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md) | Restriction checks fail closed; skill execution fails soft. |
-
-## Compliance
-
-| File | Purpose |
-|---|---|
-| [`../compliance/license-headers.md`](../compliance/license-headers.md) | License headers and no source copying between repositories. |
+| [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md) | Restriction checks fail closed; casts and storage fail soft. |
 
 ## Tools
 
 | File | Purpose |
 |---|---|
-| [`../tools/pdc-key-validator.json`](../tools/pdc-key-validator.json) | Validate PDC keys are declared once, namespaced, and documented. |
+| [`../tools/pdc-key-validator.json`](../tools/pdc-key-validator.json) | Validate PDC keys are declared once, namespaced and documented. |
 | [`../tools/mythic-skill-linter.json`](../tools/mythic-skill-linter.json) | Keep MythicMobs access confined to the bridge and failing softly. |

@@ -18,6 +18,5 @@ and one read per handler is measurable.
 * Never read the PDC inside a per-tick task, a movement handler, or a loop over
   the whole inventory. Restriction checks are event-driven: equip, use, and
   inventory interaction only.
-* Do not cache parsed skill data against a player or identity. Caching is what
-  the database architecture did; the item is authoritative and can change
-  between ticks.
+* Do not cache parsed skill data against a player. The item is authoritative and can
+  change between ticks.

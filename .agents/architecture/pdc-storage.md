@@ -1,34 +1,34 @@
 ---
-name: PDC Storage
-description: The iron rule that all skill data lives in the item Persistent Data Container and never in a database.
+name: Storage Boundary
+description: What MCIdentitySkill keeps in an item's persistent data container, what it keeps in its database tables, and why the two must not overlap.
 ---
 
-# Architecture: PDC Storage
+# Storage Boundary
 
-## Rule
+## The item is the skill definition
 
-**All skill data is stored in the `ItemStack` Persistent Data Container (PDC).**
-This repository has no database, no schema, no migrations, and no abilities or
-skills table. The item is the record.
+A skill's own definition (skill code, profession, display name, skin, cooldown) lives in
+the `ItemStack` Persistent Data Container and nowhere else
+([`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md)). Skill items can be
+traded, dropped and stored; their data travels with them because it is them. Read the PDC
+of the item at the moment of a check, never a copy.
 
-## Why
+## The database holds equipped slots
 
-* Skill items are ordinary items. They can be traded, dropped, stored in chests,
-  and moved between worlds; their data travels with them because it *is* them.
-* No row can be orphaned by a duplicated or destroyed item, and no lookup can
-  disagree with what the player is holding.
-* The core MCIdentity plugin stays focused on identity, stats, and sessions.
-  Decoupling the skill system removed the abilities table from that schema, and
-  reintroducing one here would undo the split.
+`identity_equipped_skills` records which skill item a player has equipped in which slot:
+`player_uuid`, `slot_number`, `skill_item` (the whole item serialised to Base64 by
+`bukkit/util/ItemStackSerializer`), `updated_at`, primary key `(player_uuid, slot_number)`.
+The equip rules are in [`../knowledge/equipped-skills.md`](../knowledge/equipped-skills.md);
+the backends are in [`storage-backends.md`](storage-backends.md).
 
-## Enforcement
+The schema and `IMCIdentitySkillDB` also carry a skill-type registry, `identity_skills`
+(`system_code`, `display_name`, `item`), behind `createSkill` and `getSkills`. No plugin
+code calls them today; only the backend tests do. Do not start treating that registry as
+the source of a skill's definition.
 
-* Never add a JDBC driver, a Mongo driver, an ORM, a `.db` file, or a YAML store
-  of skill records to this repository.
-* Never cache skill data keyed by player or by identity UUID. Read the PDC of
-  the item in hand at the moment of the check; that is the only source of truth.
-* Configuration (`config.yml`) may hold plugin settings. It must never hold a
-  registry of skill items.
-* Write PDC keys through the shared key holder so every key is namespaced to
-  this plugin and spelled once. See
-  [`../knowledge/skill-item-pdc.md`](../knowledge/skill-item-pdc.md).
+## Rules
+
+* Never move a skill definition field into a table or into `config.yml`.
+* Never cache parsed skill data against a player; the item can change between ticks.
+* This plugin touches only `identity_equipped_skills` and `identity_skills`, never a table
+  owned by the core plugin or another add-on.

@@ -17,4 +17,4 @@ is reflected here in the same commit.
 
 | File | Purpose |
 |---|---|
-| [`../wiki/context/repository-map.md`](../wiki/context/repository-map.md) | Orientation before touching anything — module layout, build and test commands, entry points, generated paths, and known gotchas. |
+| [`../wiki/context/repository-map.md`](../wiki/context/repository-map.md) | Read first: modules, main classes, commands, entry points and tests. |
