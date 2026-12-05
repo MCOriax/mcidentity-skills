@@ -1,31 +1,49 @@
 ---
 name: Create a Skill Item
-description: Steps for producing a new profession restricted skill item end to end.
+description: Produce an item that casts a MythicMobs skill and is restricted to one profession. Use when authoring or testing a skill item.
+tags:
+  - agents/skill
+  - area/skill-items
+related:
+  - "[[skill-item-pdc]]"
+  - "[[profession-restriction]]"
+  - "[[mythicmobs-integration]]"
+updated: 2026-12-05
 ---
 
-# Skill: Create a Skill Item
+# Create a Skill Item
 
-Produces an item that casts a MythicMobs skill and is restricted to one
-profession.
+Produces an item whose PDC carries a MythicMobs skill code and exactly one profession.
+
+## When to Use
+
+- A skill item must be built in code or in a test.
+
+## Prerequisites
+
+- A MythicMobs skill ID that MythicMobs can resolve.
+- A profession system code registered in MCIdentity, spelled as in its profession YAML.
 
 ## Steps
 
-1. **Confirm the MythicMobs skill exists.** The `skill_code` must match a skill
-   ID MythicMobs can resolve. A skill item pointing at a missing ID is denied at
-   cast time, not at creation.
-2. **Confirm the profession exists.** The `profession` must match a system code
-   MCIdentity has registered, spelled exactly as in its profession YAML.
-3. **Build the item.** Set the material, display name, and any model data, then
-   write the PDC keys through the shared key holder — never with string
-   literals. `skill_code` and `profession` are both mandatory.
-4. **Verify the round trip.** Read the item back through the codec and assert
-   the parsed model equals what was written.
-5. **Verify the restriction.** With a matching active profession the item
-   equips and casts; with any other profession both are denied with a message
-   naming the required profession.
+1. Confirm the MythicMobs skill exists. An item pointing at a missing ID is denied at cast time, not at creation.
+2. Confirm the profession exists.
+3. Build the item: material, display name and model data, then write the PDC keys through `SkillItemKeys`, never with string literals. `skill_code` and `profession` are both mandatory ([[skill-item-pdc]]).
+4. Read the item back through `SkillItemCodec` and assert the parsed model equals what was written.
+5. Check the restriction: with a matching worn profession the item equips and casts. With any other profession both are denied with a message naming the required profession ([[profession-restriction]]).
 
-## Do not
+## Verification
 
-* Record the item anywhere outside the item itself.
-* Add a per-item config entry, registry, or lookup table.
-* Grant access when the profession key is missing.
+```bash
+./gradlew :bukkit:test
+```
+
+## Troubleshooting
+
+> [!warning] Do not record the item anywhere outside the item
+> Add no per-item config entry, registry or lookup table. Never grant access when the profession key is missing.
+
+## Related
+
+- [[add-pdc-field|Add a PDC Field]]
+- [[propose-skill-items|Propose Skill Items]]
