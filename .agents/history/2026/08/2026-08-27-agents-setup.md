@@ -1,9 +1,13 @@
 ---
-name: Adopt the Shared Agent Instruction System Task
+name: 2026-08-27 Adopt the Shared Agent Instruction System
 description: Adopting the shared instruction set, the connector bootstrap, the index tree, both wiki trees, and the seed memory.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-08-27
 ---
 
-# Task — adopt the shared agent instruction system
+# 2026-08-27 Adopt the Shared Agent Instruction System
 
 ## 2026-08-27
 

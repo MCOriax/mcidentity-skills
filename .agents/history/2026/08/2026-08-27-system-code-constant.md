@@ -1,9 +1,13 @@
 ---
-name: system_code Constant and Duplicate Instruction Cleanup Task
+name: 2026-08-27 system_code Constant and Duplicate Instruction Cleanup
 description: Task record for the SonarQube system_code constant fix and the shared-set duplicate cleanup.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-08-27
 ---
 
-# Task — system_code constant and duplicate instruction cleanup
+# 2026-08-27 system_code Constant and Duplicate Instruction Cleanup
 
 Status: done
 

@@ -1,9 +1,13 @@
 ---
-name: MythicMobs as a Soft Dependency
+name: 2026-11-13 MythicMobs as a Soft Dependency
 description: Task record for letting MCIdentitySkill enable without MythicMobs, so the server loads it and writes its data folder; released as 0.8.1.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-11-13
 ---
 
-# MythicMobs as a soft dependency
+# 2026-11-13 MythicMobs as a Soft Dependency
 
 **Status:** done
 

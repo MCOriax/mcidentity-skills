@@ -1,9 +1,13 @@
 ---
-name: Plugin Refactor Task
+name: 2026-10-30 Plugin Refactor
 description: Record of the command permission audit and the single-responsibility split of the oversized classes, closed by release 0.7.0.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-10-30
 ---
 
-# Task — Plugin Refactor
+# 2026-10-30 Plugin Refactor
 
 *Opened on project version 0.6.0.*
 

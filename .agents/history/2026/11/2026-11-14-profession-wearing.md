@@ -1,9 +1,13 @@
 ---
-name: Profession Wearing
+name: 2026-11-14 Profession Wearing
 description: Task record for keying equipped skills by the player UUID and checking the worn profession, for MCIdentity 5.0.0 profession wearing; released as 0.9.0.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-11-14
 ---
 
-# Profession wearing
+# 2026-11-14 Profession Wearing
 
 **Status:** done
 
