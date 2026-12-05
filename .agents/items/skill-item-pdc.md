@@ -1,0 +1,45 @@
+---
+name: Skill Item PDC Layout
+description: The persistent data container layout of a skill item, its keys, and their types.
+tags:
+  - agents/domain
+  - area/items
+related:
+  - "[[pdc-read-budget]]"
+  - "[[add-pdc-field]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
+---
+
+# Skill Item PDC Layout
+
+A skill item is any `ItemStack` whose `ItemMeta` persistent data container
+carries this plugin's keys. There is no registry of skill items — an item is a
+skill item exactly when its PDC says so.
+
+## Keys
+
+Every key is namespaced to this plugin (`mcidentityskill:<key>`), so no other
+plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `skill_code` | `STRING` | yes | The MythicMobs skill ID cast when the item is used. |
+| `profession` | `STRING` | yes | The MCIdentity profession system code allowed to hold and cast the item. |
+| `display_name` | `STRING` | no | Human facing name shown in messages; falls back to the skill code. |
+| `skill_skin` | `STRING` | no | Model ID used for the item's visual; falls back to the default skin. |
+| `cooldown_seconds` | `INTEGER` | no | Local re-use guard in seconds; `0` or absent leaves cooldown entirely to MythicMobs. |
+
+## Rules
+
+* `skill_code` and `profession` are both mandatory. An item carrying one but not
+  the other is **malformed**, and a malformed item is always denied — never
+  treat a missing profession as "allowed for everyone".
+* Read the PDC of the item in hand at the moment of the check; the read budget is in
+  [[pdc-read-budget]].
+* Values are player-visible text, not trusted input. Normalize before comparing
+  and never interpolate a PDC value into a command string.
+* Add a new field only by extending the shared key holder and this table
+  together, following
+  [[add-pdc-field]].

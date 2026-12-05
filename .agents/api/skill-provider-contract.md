@@ -1,9 +1,17 @@
 ---
 name: Skill Provider Contract
 description: Design standards for the public contracts other plugins compile against.
+tags:
+  - agents/domain
+  - area/api
+related:
+  - "[[module-isolation]]"
+source-paths:
+  - api/
+updated: 2026-12-05
 ---
 
-# API: Skill Provider Contract
+# Skill Provider Contract
 
 The `api` module is what integrating plugins compile against. Treat it as a
 published surface.
@@ -26,5 +34,5 @@ published surface.
   implementors. Prefer a default method, or a new interface.
 * Renaming a record component changes the accessor name and breaks callers.
   Treat the shape of `SkillData` as stable once released.
-* A change here updates [`../../wiki/reference/api.md`](../../wiki/reference/api.md) in
+* A change here updates `wiki/reference/api.md` in
   the same commit.

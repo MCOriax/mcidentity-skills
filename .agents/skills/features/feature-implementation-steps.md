@@ -1,27 +1,43 @@
 ---
-name: Feature Implementation Steps
-description: The bottom-up order for implementing an MCIdentitySkill feature across api, common, bukkit and the platform modules.
+name: Implement a Feature
+description: Build a feature in MCIdentitySkill bottom-up through api, common, bukkit and the platform modules. Use for any change that adds behaviour.
+tags:
+  - agents/skill
+  - area/features
+related:
+  - "[[module-isolation]]"
+  - "[[pdc-storage]]"
+  - "[[documentation-placement]]"
+updated: 2026-12-05
 ---
 
-# Feature Implementation Steps
+# Implement a Feature
 
-Work bottom-up so each layer is testable before the next depends on it.
+Adds behaviour layer by layer so each layer is testable before the next depends on it.
 
-1. **Contract (`api`).** Add or extend the model or interface. No Bukkit, Folia or
-   MythicMobs imports.
-2. **Logic (`common`).** Implement the decision in pure Java and unit test it. Profession
-   matching and access decisions always land here (`ProfessionMatcher`,
-   `DefaultSkillAccessPolicy`).
-3. **PDC (`bukkit/pdc`).** If the feature adds an item field, follow
-   [`add-pdc-field.md`](../skill-items/add-pdc-field.md).
-4. **Platform wiring (`bukkit`).** Listeners, commands, events and the MythicMobs bridge,
-   following [`../knowledge/folia-threading-model.md`](../../knowledge/folia-threading-model.md).
-5. **Entry points (`platforms:*`).** Only if the feature needs new registration or a new
-   `plugin.yml` entry.
-6. **Docs.** Update the page named in
-   [`../rules/documentation-placement.md`](../../rules/documentation-placement.md) and the
-   index for any agent file added or removed, in the same commit.
+## When to Use
 
-Before starting, check where the data belongs
-([`../architecture/pdc-storage.md`](../../architecture/pdc-storage.md)) and whether the
-behaviour belongs in a MythicMobs skill definition instead.
+- A change adds or alters behaviour in any module.
+
+## Prerequisites
+
+- Decide where the data belongs ([[pdc-storage]]) and whether the behaviour belongs in a MythicMobs skill definition instead ([[mythicmobs-integration]]).
+
+## Steps
+
+1. Contract in `api`: add or extend the model or interface. No Bukkit, Folia or MythicMobs imports ([[module-isolation]]).
+2. Logic in `common`: implement the decision in pure Java and unit test it. Profession matching and access decisions land here (`ProfessionMatcher`, `DefaultSkillAccessPolicy`).
+3. PDC in `bukkit/pdc`: if the feature adds an item field, follow [[add-pdc-field]].
+4. Platform wiring in `bukkit`: listeners, commands, events and the MythicMobs bridge, following [[folia-threading-model]].
+5. Entry points in `platforms:*`: only if the feature needs new registration or a `plugin.yml` entry.
+6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([[maintain-agent-docs]]).
+
+## Verification
+
+```bash
+./gradlew build
+```
+
+## Related
+
+- [[build-and-test|Build and Test]]
