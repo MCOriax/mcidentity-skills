@@ -1,9 +1,17 @@
 ---
 name: PDC Tampering
 description: Treating item persistent data as untrusted input that a player may have crafted.
+tags:
+  - agents/domain
+  - area/items
+related:
+  - "[[skill-item-pdc]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
-# Security: PDC Tampering
+# PDC Tampering
 
 Item data can be authored by anyone with NBT access — a creative-mode player, a
 permissive item editor plugin, or an imported schematic. Treat every PDC value

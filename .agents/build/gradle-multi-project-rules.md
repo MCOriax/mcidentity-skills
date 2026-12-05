@@ -1,6 +1,16 @@
 ---
 name: Gradle Build Rules
 description: The MCIdentitySkill module list, dependency scopes, repositories, and shading rules the Gradle build relies on.
+tags:
+  - agents/domain
+  - area/build
+related:
+  - "[[engine-jar-export]]"
+source-paths:
+  - build.gradle
+  - settings.gradle
+  - gradle.properties
+updated: 2026-12-05
 ---
 
 # Gradle Build Rules

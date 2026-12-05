@@ -1,9 +1,17 @@
 ---
 name: MythicMobs Integration
 description: How skill items reach MythicMobs, and the boundary this plugin must not cross.
+tags:
+  - agents/domain
+  - area/integrations
+related:
+  - "[[safe-degradation]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
-# Knowledge: MythicMobs Integration
+# MythicMobs Integration
 
 MythicMobs is a **soft dependency**. It owns every skill behaviour; this plugin
 owns only who may cast what.
@@ -29,6 +37,6 @@ owns only who may cast what.
 * An unknown or misspelled skill ID is a **runtime** condition and must degrade
   safely: log it, tell the player the skill could not be cast, and never let the
   exception escape onto the game thread. See
-  [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md).
+  [[safe-degradation]].
 * Access MythicMobs through the single bridge class in `bukkit`. No listener or
   command should import a MythicMobs type directly.

@@ -1,6 +1,15 @@
 ---
 name: Plugin Dependencies
 description: The plugins MCIdentitySkill depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
+tags:
+  - agents/domain
+  - area/integrations
+related:
+  - "[[mcidentity-integration]]"
+source-paths:
+  - platforms/engine/src/main/resources/plugin.yml
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Plugin Dependencies

@@ -1,6 +1,15 @@
 ---
 name: Equipped Skills
 description: The MCIdentitySkill equip model, covering the ten slots, the permanence and no-duplicate rules, and the menu layout shared with MCIdentityRune.
+tags:
+  - agents/domain
+  - area/access
+related:
+  - "[[profession-restriction]]"
+  - "[[pdc-storage]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Equipped Skills
@@ -9,7 +18,7 @@ description: The MCIdentitySkill equip model, covering the ten slots, the perman
 
 A player has ten skill slots; slot 10 is the ultimate slot (`SkillGuiLayout.ULTIMATE_SLOT`).
 Slots are stored per player in `identity_equipped_skills`
-([`../architecture/pdc-storage.md`](../architecture/pdc-storage.md)).
+([[pdc-storage]]).
 
 ## Rules in `SkillEquipService`
 
@@ -18,7 +27,7 @@ Slots are stored per player in `identity_equipped_skills`
 * **A skill is held once.** A player may not carry the same skill code in two slots
   (`EquippedSkillCodes` does the comparison).
 * The profession restriction applies to every equip
-  ([`profession-restriction.md`](profession-restriction.md)).
+  ([[profession-restriction]]).
 * The rules live in the service, not the menu, so the menu click, `/skill equip` and any
   future API caller inherit them. Both callers share `util/EquipResultMessages`.
 * Only an administrator can clear a slot (`adminClear`, `/skill clear`), to fix a bad row

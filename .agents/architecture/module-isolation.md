@@ -1,9 +1,20 @@
 ---
 name: Module Isolation
 description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to platform modules.
+tags:
+  - agents/domain
+  - area/architecture
+related:
+  - "[[safe-degradation]]"
+source-paths:
+  - api/
+  - common/
+  - tools/
+  - bukkit/
+updated: 2026-12-05
 ---
 
-# Architecture: Module Isolation
+# Module Isolation
 
 Strict architectural constraint on module boundaries.
 

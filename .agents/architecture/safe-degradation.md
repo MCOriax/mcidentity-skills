@@ -1,6 +1,15 @@
 ---
 name: Safe Degradation
 description: How MCIdentitySkill fails, with restriction checks failing closed and skill casts and storage failing soft.
+tags:
+  - agents/domain
+  - area/architecture
+related:
+  - "[[hard-dependencies]]"
+  - "[[storage-backends]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Safe Degradation
@@ -30,9 +39,9 @@ Once a player is allowed, a failure to cast must not break the game thread:
 
 A failed read of equipped slots shows "nothing equipped"; a failed write logs. Schema
 initialization fails loudly so startup reports it
-([`../architecture/storage-backends.md`](../architecture/storage-backends.md)).
+([[storage-backends]]).
 
 ## Startup
 
 A missing or too old MCIdentity disables the plugin with a severe log message
-([`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md)).
+([[hard-dependencies]]).

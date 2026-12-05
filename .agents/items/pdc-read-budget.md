@@ -1,9 +1,17 @@
 ---
 name: PDC Read Budget
 description: Guidance on how often and where skill item PDC reads may happen.
+tags:
+  - agents/domain
+  - area/items
+related:
+  - "[[skill-item-pdc]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
-# Performance: PDC Read Budget
+# PDC Read Budget
 
 Reading a persistent data container is cheap but not free: it deserializes the
 item's `ItemMeta`. On a busy server the difference between one read per action

@@ -1,6 +1,15 @@
 ---
 name: Storage Backends
 description: The MCIdentitySkill database backends behind IMCIdentitySkillDB, how one is selected, and how they fail.
+tags:
+  - agents/domain
+  - area/storage
+related:
+  - "[[pdc-storage]]"
+source-paths:
+  - api/
+  - common/
+updated: 2026-12-05
 ---
 
 # Storage Backends

@@ -1,19 +1,20 @@
 ---
 name: Repository Map
 description: Orientation for MCIdentitySkill, covering the modules, where the main classes live, the commands, the entry points and the tests.
+tags:
+  - agents/domain
+  - area/architecture
+related:
+  - "[[build-and-test]]"
+source-paths:
+  - settings.gradle
+  - platforms/
+updated: 2026-12-05
 ---
 
 # Repository Map
 
-The "where is what" page. The narrative for humans is
-[`../../../wiki/information/architecture.md`](../../../wiki/information/architecture.md).
-
-## What this is
-
-MCIdentitySkill, an add-on to the core [MCIdentity](https://github.com/MCOriax/mcidentity)
-plugin: profession-restricted skill items that cast MythicMobs skills, plus ten permanent
-equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar. Remote
-`MCOriax/mcidentity-skill`, default branch `master`, group `io.github.mcoriax`, Java 25.
+Where each class lives, the runtime entry points and the tests. Human narrative: `wiki/information/architecture.md`.
 
 ## Modules
 
@@ -27,17 +28,7 @@ equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar. R
 | `platforms:foliamc` | Entry point plus `scheduler/FoliaPlatformScheduler`. |
 | `platforms:engine` | `MCIdentitySkillEnginePlugin` and `EngineSchedulers`: the universal jar. |
 
-## Commands
-
-| Command | Purpose |
-|---|---|
-| `./gradlew build` | Compile every module, run the tests, shade and export the jar. |
-| `./gradlew :common:test` | Logic and storage tests only. |
-| `./gradlew :platforms:engine:shadowJar` | Build the universal jar. |
-| `./gradlew publish` | Publish `api`, `common` and `bukkit`. |
-
-Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN`
-([`../../dependencies/gradle-multi-project-rules.md`](../../dependencies/gradle-multi-project-rules.md)).
+Build and test commands are in [[build-and-test]]. Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
 ## Entry points
 
@@ -55,5 +46,4 @@ JUnit 5, run by `./gradlew build`: `api` (`SkillDataTest`), `common` (`Professio
 `MCIdentitySkillCentralServerTest`), `tools` (`SkillToolsTest`, `ToolPermissionTest`),
 `bukkit` (equip service, GUI layout, codec, command, tab completer, listener, caster,
 config and `SharedSchedulerTest`), a structure test per platform, `PluginDescriptorTest`
-and `EnginePluginLinkingTest`. Human-facing instructions:
-[`../../../wiki/guides/testing.md`](../../../wiki/guides/testing.md).
+and `EnginePluginLinkingTest`. Human-facing test guide: `wiki/guides/testing.md`.

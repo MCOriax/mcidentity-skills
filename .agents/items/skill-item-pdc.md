@@ -1,9 +1,18 @@
 ---
 name: Skill Item PDC Layout
 description: The persistent data container layout of a skill item, its keys, and their types.
+tags:
+  - agents/domain
+  - area/items
+related:
+  - "[[pdc-read-budget]]"
+  - "[[add-pdc-field]]"
+source-paths:
+  - bukkit/
+updated: 2026-12-05
 ---
 
-# Knowledge: Skill Item PDC Layout
+# Skill Item PDC Layout
 
 A skill item is any `ItemStack` whose `ItemMeta` persistent data container
 carries this plugin's keys. There is no registry of skill items — an item is a
@@ -28,9 +37,9 @@ plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
   the other is **malformed**, and a malformed item is always denied — never
   treat a missing profession as "allowed for everyone".
 * Read the PDC of the item in hand at the moment of the check; the read budget is in
-  [`../performance/pdc-read-budget.md`](../performance/pdc-read-budget.md).
+  [[pdc-read-budget]].
 * Values are player-visible text, not trusted input. Normalize before comparing
   and never interpolate a PDC value into a command string.
 * Add a new field only by extending the shared key holder and this table
   together, following
-  [`../skills/skill-items/add-pdc-field.md`](../skills/skill-items/add-pdc-field.md).
+  [[add-pdc-field]].

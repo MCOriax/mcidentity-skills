@@ -1,6 +1,15 @@
 ---
 name: Secret Management
 description: Where MCIdentitySkill's database credentials, central server token and build credentials come from, and how they must never leak.
+tags:
+  - agents/domain
+  - area/security
+related:
+  - "[[gradle-multi-project-rules]]"
+source-paths:
+  - bukkit/
+  - gradle.properties
+updated: 2026-12-05
 ---
 
 # Secret Management
@@ -10,6 +19,6 @@ description: Where MCIdentitySkill's database credentials, central server token 
   config.
 * Never log a connection string, a password or a bearer token.
 * Build and publish credentials are `GITHUB_ACTOR` and `GITHUB_TOKEN`, read from the
-  environment ([`../dependencies/gradle-multi-project-rules.md`](../dependencies/gradle-multi-project-rules.md)).
+  environment ([[gradle-multi-project-rules]]).
 * A secret never goes into a constant or a PDC value. Environment variables are documented
-  on the page named in [`../rules/documentation-placement.md`](../rules/documentation-placement.md).
+  on the page named in [[documentation-placement]].

@@ -1,6 +1,16 @@
 ---
 name: MCIdentity Integration
 description: What MCIdentitySkill reads from the core MCIdentity plugin, how the lookup is bound, and the core artifacts it compiles against.
+tags:
+  - agents/domain
+  - area/integrations
+related:
+  - "[[hard-dependencies]]"
+source-paths:
+  - bukkit/
+  - common/
+  - gradle.properties
+updated: 2026-12-05
 ---
 
 # MCIdentity Integration
@@ -32,4 +42,4 @@ profession at a time. Equipped slots are keyed by the player UUID
 the central backend) and `bukkit` and the platform modules against
 `io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
 `transitive = false`, never shaded, at `mcidentity-core-version` in `gradle.properties`.
-The version floor is in [`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md).
+The version floor is in [[hard-dependencies]].

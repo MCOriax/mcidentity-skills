@@ -1,9 +1,18 @@
 ---
 name: Profession Restriction
 description: How a skill item's profession is matched against the holder's active MCIdentity profession.
+tags:
+  - agents/domain
+  - area/access
+related:
+  - "[[equipped-skills]]"
+  - "[[mcidentity-integration]]"
+source-paths:
+  - common/
+updated: 2026-12-05
 ---
 
-# Knowledge: Profession Restriction
+# Profession Restriction
 
 The plugin's central rule: **a player may equip or use a skill item only while
 the profession of their currently worn MCIdentity profession matches the

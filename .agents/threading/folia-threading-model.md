@@ -1,6 +1,15 @@
 ---
 name: Threading and Async Work
 description: How MCIdentitySkill keeps blocking work off game threads and routes item and inventory work through its own Schedulers registry.
+tags:
+  - agents/domain
+  - area/threading
+related:
+  - "[[pdc-read-budget]]"
+source-paths:
+  - bukkit/
+  - platforms/
+updated: 2026-12-05
 ---
 
 # Threading and Async Work
