@@ -1,13 +1,10 @@
 ---
-name: Create a Platform Implementation
+name: create-platform-implementation
 description: Add a new server platform module to MCIdentitySkill by supplying a scheduler and an entry point. Use when a platform beyond SpigotMC, PaperMC and Folia is needed.
-tags:
-  - agents/skill
-  - area/platforms
-related:
-  - "[[folia-threading-model]]"
-  - "[[engine-jar-export]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/platforms
+  related: "folia-threading-model engine-jar-export"
+  updated: "2026-12-14"
 ---
 
 # Create a Platform Implementation

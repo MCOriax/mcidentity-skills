@@ -1,14 +1,10 @@
 ---
-name: Create a Skill Item
+name: create-skill-item
 description: Produce an item that casts a MythicMobs skill and is restricted to one profession. Use when authoring or testing a skill item.
-tags:
-  - agents/skill
-  - area/skill-items
-related:
-  - "[[skill-item-pdc]]"
-  - "[[profession-restriction]]"
-  - "[[mythicmobs-integration]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/skill-items
+  related: "skill-item-pdc profession-restriction mythicmobs-integration"
+  updated: "2026-12-14"
 ---
 
 # Create a Skill Item
@@ -45,5 +41,5 @@ Produces an item whose PDC carries a MythicMobs skill code and exactly one profe
 
 ## Related
 
-- [[add-pdc-field|Add a PDC Field]]
-- [[propose-skill-items|Propose Skill Items]]
+- [Add a PDC Field](../add-pdc-field/SKILL.md)
+- [Propose Skill Items](../propose-skill-items/SKILL.md)

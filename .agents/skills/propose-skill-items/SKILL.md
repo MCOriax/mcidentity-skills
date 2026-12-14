@@ -1,13 +1,10 @@
 ---
-name: Propose Skill Items
+name: propose-skill-items
 description: Draft skill item definitions that fit a profession before building them. Use when asked for skill item ideas for a profession.
-tags:
-  - agents/skill
-  - area/skill-items
-related:
-  - "[[create-skill-item]]"
-  - "[[skill-item-pdc]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/skill-items
+  related: "create-skill-item skill-item-pdc"
+  updated: "2026-12-14"
 ---
 
 # Propose Skill Items
@@ -28,7 +25,7 @@ Produces item definitions as data. Behaviour is authored in MythicMobs, not in t
 2. Restrict every item to exactly one profession. No wildcards ([[profession-restriction]]).
 3. Describe only what the skill is, not how it is implemented.
 4. Propose nothing that needs state outside the item ([[pdc-storage]]).
-5. Build accepted items with [[create-skill-item]].
+5. Build accepted items with [Create a Skill Item](../create-skill-item/SKILL.md).
 
 ## Verification
 
