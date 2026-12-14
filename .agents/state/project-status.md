@@ -19,7 +19,7 @@ updated: 2026-12-05
 - Storage on SQLite, MySQL, PostgreSQL, MongoDB and the central server: complete, see [[storage-backends]]
 - MythicMobs casting through `MythicSkillCaster`: complete, see [[mythicmobs-integration]]
 - MCAgents AI tools `get_my_equipped_skills` and `get_my_skill_cooldowns`: complete, see [[repository-map]]
-- Publish and Release workflows: complete, see [[publish-release]]
+- Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 
 ## Build and Test Health
 
