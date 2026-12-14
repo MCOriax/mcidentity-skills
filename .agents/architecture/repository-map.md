@@ -5,7 +5,7 @@ tags:
   - agents/domain
   - area/architecture
 related:
-  - "[[build-and-test]]"
+  - "[Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md)"
 source-paths:
   - settings.gradle
   - platforms/
@@ -28,7 +28,7 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | `platforms:foliamc` | Entry point plus `scheduler/FoliaPlatformScheduler`. |
 | `platforms:engine` | `MCIdentitySkillEnginePlugin` and `EngineSchedulers`: the universal jar. |
 
-Build and test commands are in [[build-and-test]]. Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
+Build and test commands are in [Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
 ## Entry points
 

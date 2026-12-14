@@ -1,14 +1,10 @@
 ---
-name: Publish a Release
+name: publish-release
 description: Publish the api, common and bukkit modules to GitHub Packages and create the GitHub release through a release branch. Use only when the owner approves a release.
-tags:
-  - agents/skill
-  - area/release
-related:
-  - "[[ci-pipeline]]"
-  - "[[engine-jar-export]]"
-  - "[[repository-rules]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/release
+  related: "ci-pipeline engine-jar-export repository-rules"
+  updated: "2026-12-14"
 ---
 
 # Publish a Release
@@ -22,7 +18,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Prerequisites
 
 - Owner approval for the version change ([[repository-rules]]).
-- A green `./gradlew build` ([[build-and-test]]).
+- A green `./gradlew build` ([Build and Test MCIdentitySkill](../build-and-test/SKILL.md)).
 
 ## Steps
 

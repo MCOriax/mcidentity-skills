@@ -6,7 +6,7 @@ tags:
   - area/items
 related:
   - "[[pdc-read-budget]]"
-  - "[[add-pdc-field]]"
+  - "[Add a PDC Field](../skills/add-pdc-field/SKILL.md)"
 source-paths:
   - bukkit/
 updated: 2026-12-05
@@ -42,4 +42,4 @@ plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
   and never interpolate a PDC value into a command string.
 * Add a new field only by extending the shared key holder and this table
   together, following
-  [[add-pdc-field]].
+  [Add a PDC Field](../skills/add-pdc-field/SKILL.md).

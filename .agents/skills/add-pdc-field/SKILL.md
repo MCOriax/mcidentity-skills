@@ -1,13 +1,10 @@
 ---
-name: Add a PDC Field
+name: add-pdc-field
 description: Add a field to the skill item PDC layout without breaking items that already exist in player inventories. Use when a skill item needs a new stored value.
-tags:
-  - agents/skill
-  - area/skill-items
-related:
-  - "[[skill-item-pdc]]"
-  - "[[pdc-tampering]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/skill-items
+  related: "skill-item-pdc pdc-tampering"
+  updated: "2026-12-14"
 ---
 
 # Add a PDC Field
@@ -45,4 +42,4 @@ Extends the PDC layout as a compatibility-sensitive change, because the format a
 
 ## Related
 
-- [[create-skill-item|Create a Skill Item]]
+- [Create a Skill Item](../create-skill-item/SKILL.md)

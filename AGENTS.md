@@ -84,14 +84,14 @@ updated: 2026-12-05
 
 ## Skills
 
-- [Build and Test MCIdentitySkill](.agents/skills/build/build-and-test.md): build, test, jar
-- [Implement a Feature](.agents/skills/features/feature-implementation-steps.md): layer by layer
-- [Create a Platform Implementation](.agents/skills/platforms/create-platform-implementation.md): new platform module
-- [Add a PDC Field](.agents/skills/skill-items/add-pdc-field.md): extend the item layout
-- [Create a Skill Item](.agents/skills/skill-items/create-skill-item.md): build a restricted item
-- [Propose Skill Items](.agents/skills/skill-items/propose-skill-items.md): draft definitions
-- [Publish a Release](.agents/skills/release/publish-release.md): release branch and publishing
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): keep these docs current
+- [Build and Test MCIdentitySkill](.agents/skills/build-and-test/SKILL.md): build, test, jar
+- [Implement a Feature](.agents/skills/feature-implementation-steps/SKILL.md): layer by layer
+- [Create a Platform Implementation](.agents/skills/create-platform-implementation/SKILL.md): new platform module
+- [Add a PDC Field](.agents/skills/add-pdc-field/SKILL.md): extend the item layout
+- [Create a Skill Item](.agents/skills/create-skill-item/SKILL.md): build a restricted item
+- [Propose Skill Items](.agents/skills/propose-skill-items/SKILL.md): draft definitions
+- [Publish a Release](.agents/skills/publish-release/SKILL.md): release branch and publishing
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
 
 ## State and History
 
@@ -104,4 +104,4 @@ updated: 2026-12-05
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).

@@ -1,14 +1,10 @@
 ---
-name: Build and Test MCIdentitySkill
+name: build-and-test
 description: Build every module, run the tests and build the universal jar with the committed Gradle wrapper. Use before reporting any code change complete.
-tags:
-  - agents/skill
-  - area/build
-related:
-  - "[[gradle-multi-project-rules]]"
-  - "[[engine-jar-export]]"
-  - "[[ci-pipeline]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/build
+  related: "gradle-multi-project-rules engine-jar-export ci-pipeline"
+  updated: "2026-12-14"
 ---
 
 # Build and Test MCIdentitySkill

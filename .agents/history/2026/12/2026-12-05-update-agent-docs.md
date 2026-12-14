@@ -6,7 +6,7 @@ tags:
   - area/agent-docs
 date: 2026-12-05
 related:
-  - "[[maintain-agent-docs]]"
+  - "[Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md)"
 ---
 
 # 2026-12-05 Update Agent Docs
@@ -27,12 +27,12 @@ Reorganized `AGENTS.md` and `.agents/` into domain folders, skills, state, decis
 
 ## Agent Docs Updated
 
-- Created: [[maintain-agent-docs]], [[build-and-test]], [[publish-release]], [[propose-skill-items]], [[project-status]], [[open-work]], [[known-issues]], [[decisions-index]] with records 0001 to 0005, [[history-index]].
+- Created: [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md), [Build and Test MCIdentitySkill](../../../skills/build-and-test/SKILL.md), [Publish a Release](../../../skills/publish-release/SKILL.md), [Propose Skill Items](../../../skills/propose-skill-items/SKILL.md), [[project-status]], [[open-work]], [[known-issues]], [[decisions-index]] with records 0001 to 0005, [[history-index]].
 - Moved and rewritten from `knowledge/`, `rules/`, `ethics/`, `performance/`, `dependencies/`, `deploy/`, `workflows/`, `security/`, `wiki/context/`: [[profession-restriction]], [[equipped-skills]], [[skill-item-pdc]], [[mcidentity-integration]], [[mythicmobs-integration]], [[hard-dependencies]], [[folia-threading-model]], [[pdc-read-budget]], [[pdc-tampering]], [[repository-rules]], [[repository-map]], [[safe-degradation]], [[storage-backends]], [[gradle-multi-project-rules]], [[engine-jar-export]], [[ci-pipeline]], [[documentation-placement]].
 - Updated in place: [[skill-provider-contract]], [[module-isolation]], [[pdc-storage]], [[secret-management]].
-- Updated skills: [[feature-implementation-steps]], [[create-platform-implementation]], [[add-pdc-field]], [[create-skill-item]].
+- Updated skills: [Implement a Feature](../../../skills/feature-implementation-steps/SKILL.md), [Create a Platform Implementation](../../../skills/create-platform-implementation/SKILL.md), [Add a PDC Field](../../../skills/add-pdc-field/SKILL.md), [Create a Skill Item](../../../skills/create-skill-item/SKILL.md).
 - Migrated task records from `.agents/memory/tasks/` into history: [[2026-08-27-agents-setup]], [[2026-08-27-system-code-constant]], [[2026-10-25-agents-config]], [[2026-10-25-plugin-unification]], [[2026-10-30-plugin-refactor]], [[2026-11-08-gradle-plugin-adoption]], [[2026-11-12-tool-permissions]], [[2026-11-13-mythicmobs-softdepend]], [[2026-11-14-profession-wearing]], [[2026-11-14-softdepend-universe]].
-- Removed: `.agents/index/`, `.agents/tools/*.json` (tool definitions with no implementation in the repository), `.agents/memory/state/repository-state.md` and `.agents/memory/decisions/shared-scheduler.md` (folded into state and decision 0001), `.agents/deploy/github-packages-publishing.md` (folded into [[publish-release]]), and the emptied `rules/`, `knowledge/`, `ethics/`, `performance/`, `dependencies/`, `deploy/`, `workflows/`, `prompts/`, `memory/` folders.
+- Removed: `.agents/index/`, `.agents/tools/*.json` (tool definitions with no implementation in the repository), `.agents/memory/state/repository-state.md` and `.agents/memory/decisions/shared-scheduler.md` (folded into state and decision 0001), `.agents/deploy/github-packages-publishing.md` (folded into [Publish a Release](../../../skills/publish-release/SKILL.md)), and the emptied `rules/`, `knowledge/`, `ethics/`, `performance/`, `dependencies/`, `deploy/`, `workflows/`, `prompts/`, `memory/` folders.
 
 ## Follow-ups
 
