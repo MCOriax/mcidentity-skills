@@ -34,7 +34,7 @@ Keeps `AGENTS.md` and `.agents/**` accurate whenever this repository changes.
 | `.agents/threading/` | Folia threading model. |
 | `.agents/build/`, `.agents/ci/` | Gradle rules, engine jar, verification gates. |
 | `.agents/security/`, `.agents/wiki/` | Secret handling, wiki placement. |
-| `.agents/skills/` | Procedures: `agent-docs/`, `build/`, `features/`, `platforms/`, `release/`, `skill-items/`. |
+| `.agents/skills/{skill-name}/SKILL.md` | Procedures, one folder per skill. |
 | `.agents/state/` | `project-status.md`, `open-work.md`, `known-issues.md`. |
 | `.agents/history/` | `history-index.md` and `{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`. |
 | `.agents/decisions/` | `decisions-index.md` and `{NNNN}-{slug}.md`. |
