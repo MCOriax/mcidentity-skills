@@ -45,14 +45,9 @@ warning. Every skill cast is refused until MythicMobs is installed.
 ```
 
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
-needed. The universal jar is produced by the `platforms:engine` module and
-copied into the root `build/` directory.
+needed. The universal jar is `platforms/engine/build/libs/MCIdentitySkill-<version>.jar`.
 
 The build compiles against the core plugin's published `common` module from GitHub
 Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token
 with `read:packages`). Offline, run `./gradlew publishToMavenLocal` in the
 MCIdentity checkout first and add `mavenLocal()` through a Gradle init script.
-
-To copy the built jar straight into a test server, set `ENGINE_PLUGIN_JAR_PATH`
-to that server's `plugins/` folder before building — see
-[`environment.md`](env.md).

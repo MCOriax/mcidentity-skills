@@ -4,7 +4,7 @@ description: Publish the api, common and bukkit modules to GitHub Packages and c
 metadata:
   tags: agents/skill area/release
   related: "ci-pipeline engine-jar-export repository-rules"
-  updated: "2026-12-14"
+  updated: "2026-12-22"
 ---
 
 # Publish a Release
@@ -35,7 +35,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Verification
 
 - The Publish and Release runs are green.
-- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skill` package repository. `tools` and the platform modules are never published ([[engine-jar-export]]).
+- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skill` package repository. `tools` and `platforms:engine` are never published ([[engine-jar-export]]).
 
 ## Troubleshooting
 

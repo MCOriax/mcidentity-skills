@@ -10,7 +10,7 @@ source-paths:
   - bukkit/
   - common/
   - gradle.properties
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # MCIdentity Integration
@@ -39,7 +39,7 @@ profession at a time. Equipped slots are keyed by the player UUID
 ## Compile-time artifacts
 
 `common` compiles against `io.github.mcoriax:mcidentity-common` (`CentralHttpClient` for
-the central backend) and `bukkit` and the platform modules against
+the central backend) and `bukkit` and `platforms:engine` against
 `io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
 `transitive = false`, never shaded, at `mcidentity-core-version` in `gradle.properties`.
 The version floor is in [[hard-dependencies]].

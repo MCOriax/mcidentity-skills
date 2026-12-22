@@ -3,7 +3,6 @@ package io.github.mcoriax.mcidentityskill.engine;
 import io.github.mcoriax.mcidentity.bukkit.scheduler.BukkitPlatformScheduler;
 import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.engine.MCIdentitySkillEnginePlugin.ServerPlatform;
-import io.github.mcoriax.mcidentityskill.foliamc.scheduler.FoliaPlatformScheduler;
 import org.bukkit.plugin.Plugin;
 
 /**

@@ -16,7 +16,7 @@ updated: 2026-12-05
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` and Shadow 9.6.1 (`build.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.3.0 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
 - Version 0.9.1 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
@@ -28,8 +28,7 @@ updated: 2026-12-05
 | `common/` | Profession matching, access policy, storage backends, central client. Published. |
 | `tools/` | MCAgents AI tools, bound reflectively. Bundled, not published. |
 | `bukkit/` | Shared plugin core: lifecycle, commands, GUI, PDC codec, bridges, scheduling. Published. |
-| `platforms/spigotmc/`, `platforms/papermc/`, `platforms/foliamc/` | Thin entry points. |
-| `platforms/engine/` | Universal entry point and the only distributed jar. |
+| `platforms/engine/` | Entry point, Folia scheduler, `plugin.yml`, `config.yml` and the only distributed jar. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
@@ -86,7 +85,6 @@ updated: 2026-12-05
 
 - [Build and Test MCIdentitySkill](.agents/skills/build-and-test/SKILL.md): build, test, jar
 - [Implement a Feature](.agents/skills/feature-implementation-steps/SKILL.md): layer by layer
-- [Create a Platform Implementation](.agents/skills/create-platform-implementation/SKILL.md): new platform module
 - [Add a PDC Field](.agents/skills/add-pdc-field/SKILL.md): extend the item layout
 - [Create a Skill Item](.agents/skills/create-skill-item/SKILL.md): build a restricted item
 - [Propose Skill Items](.agents/skills/propose-skill-items/SKILL.md): draft definitions
