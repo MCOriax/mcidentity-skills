@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands;
 
 import io.github.mcengine.mclibs.bukkit.message.Messages;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.CreateSkillItem;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
@@ -25,14 +26,18 @@ public final class GiveSubcommand implements SkillSubcommand {
      * Used to validate skill IDs at creation time.
      */
     private final MythicSkillCaster caster;
+    private final PlatformScheduler scheduler;
 
     /**
-     * @param service The runtime facade.
-     * @param caster  Used to validate skill IDs at creation time.
+     * @param service   The runtime facade.
+     * @param caster    Used to validate skill IDs at creation time.
+     * @param scheduler Reaches the thread that owns the target.
      */
-    public GiveSubcommand(MCIdentitySkillService service, MythicSkillCaster caster) {
+    public GiveSubcommand(MCIdentitySkillService service, MythicSkillCaster caster,
+                          PlatformScheduler scheduler) {
         this.service = service;
         this.caster = caster;
+        this.scheduler = scheduler;
     }
 
     @Override
@@ -63,7 +68,7 @@ public final class GiveSubcommand implements SkillSubcommand {
             }
         }
 
-        if (CreateSkillItem.execute(service, caster, target, args[2], args[3], cooldown)
+        if (CreateSkillItem.execute(service, caster, scheduler, sender, target, args[2], args[3], cooldown)
                 && !sender.equals(target)) {
             CHAT.success(sender, "Gave a " + Messages.plain(args[3])
                     + " skill item to " + target.getName() + ".");
