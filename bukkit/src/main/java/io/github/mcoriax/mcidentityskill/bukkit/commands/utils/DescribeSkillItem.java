@@ -1,11 +1,13 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.utils;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Reports what the item in a player's main hand actually stores, for
@@ -29,24 +31,24 @@ public final class DescribeSkillItem {
         ItemStack held = player.getInventory().getItemInMainHand();
 
         if (!service.isSkillItem(held)) {
-            Messages.info(player, "The item in your hand is not a skill item.");
+            CHAT.info(player, "The item in your hand is not a skill item.");
             return;
         }
 
         SkillData skill = service.codec().read(held).orElse(null);
         if (skill == null) {
-            Messages.error(player, "This item carries skill data that could not be read. "
+            CHAT.error(player, "This item carries skill data that could not be read. "
                     + "It is treated as unusable.");
             return;
         }
 
         MCIdentitySkillService.Evaluation evaluation = service.check(player, held);
 
-        Messages.info(player, "Skill item stored on this " + held.getType().name().toLowerCase() + ":");
+        CHAT.info(player, "Skill item stored on this " + held.getType().name().toLowerCase() + ":");
         player.sendMessage(ChatColor.GRAY + "  Skill code: " + ChatColor.WHITE
-                + Messages.sanitize(skill.skillCode()));
+                + Messages.plain(skill.skillCode()));
         player.sendMessage(ChatColor.GRAY + "  Profession: " + ChatColor.WHITE
-                + Messages.sanitize(skill.profession()));
+                + Messages.plain(skill.profession()));
         player.sendMessage(ChatColor.GRAY + "  Cooldown: " + ChatColor.WHITE
                 + (skill.hasCooldown() ? skill.cooldownSeconds() + "s" : "handled by MythicMobs"));
         player.sendMessage(ChatColor.GRAY + "  Usable by you: " + (evaluation.isAllowed()

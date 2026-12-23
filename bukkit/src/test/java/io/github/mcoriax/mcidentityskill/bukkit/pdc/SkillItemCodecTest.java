@@ -1,7 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.pdc;
 
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
-import io.github.mcoriax.mcidentityskill.common.SkillKeys;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -15,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -190,7 +190,8 @@ class SkillItemCodecTest {
         for (NamespacedKey key : new NamespacedKey[] {keys.skillCode(), keys.profession(),
                 keys.displayName(), keys.skillSkin(), keys.cooldownSeconds()}) {
             assertEquals("mcidentityskill", key.getNamespace());
-            assertTrue(SkillKeys.isValid(key.getKey()), key.getKey() + " should be a documented key");
+            assertTrue(Set.of("skill_code", "profession", "display_name", "skill_skin", "cooldown_seconds")
+                    .contains(key.getKey()), key.getKey() + " should be a documented key");
         }
     }
 }

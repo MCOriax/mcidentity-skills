@@ -80,6 +80,15 @@ class PluginDescriptorTest {
     }
 
     @Test
+    @DisplayName("The descriptor names the plugin class and the plugins it needs")
+    void testMainAndDependencies() throws Exception {
+        YamlConfiguration descriptor = resource("plugin.yml");
+
+        assertEquals(MCIdentitySkillPlugin.class.getName(), descriptor.getString("main"));
+        assertEquals(List.of("MCLibs", "MCIdentity"), descriptor.getStringList("depend"));
+    }
+
+    @Test
     @DisplayName("The plugin ships disabled")
     void testShipsDisabled() throws Exception {
         assertEquals(false, resource("config.yml").get("enable"));

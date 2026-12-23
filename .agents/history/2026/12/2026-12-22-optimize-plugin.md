@@ -32,3 +32,10 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - `platforms/spigotmc`, `platforms/papermc` and `platforms/foliamc` are gone. Only the engine jar was ever shipped, and their copies of the resources were identical. The Folia scheduler moved to `platforms/engine`, and `PluginDescriptorTest` to `bukkit`, where it reads the one descriptor.
 - `exportJar` and `ENGINE_PLUGIN_JAR_PATH` are gone; the GitHub release ships the jar.
 - `./gradlew build` passes, and the engine jar holds the same resources and classes as before apart from the removed entry points.
+
+### Task 2: refactor/single-responsibility
+
+- The scheduler, chat messages, agent settings and AI tool registration come from MCLibs; the storage worker, settings reader, schema retry, central client and profession lookup come from MCIdentity 6.0.0 ([[0006-shared-code-from-mclibs]]).
+- One plugin class, `MCIdentitySkillPlugin`, replaces the abstract class and the engine subclass. `platforms/engine` holds resources only. Services receive the scheduler and storage they use; the static registries are gone.
+- The skill type registry (`createSkill`, `getSkills`, `SkillType`) had no caller and is gone. Its table stays in existing databases.
+- Changed on the way: PostgreSQL reads its own `database.postgresql` settings, where it read the MySQL ones before; an unknown `database.type` disables the plugin, where it fell back to SQLite; a failed schema step is tried again; shutdown waits for queued writes.

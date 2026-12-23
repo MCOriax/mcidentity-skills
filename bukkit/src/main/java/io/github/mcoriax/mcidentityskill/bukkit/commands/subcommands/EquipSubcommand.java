@@ -1,14 +1,15 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.EquipResultMessages;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * {@code /skill equip <slot>}: equips the held skill item into a slot.
@@ -33,18 +34,20 @@ public final class EquipSubcommand implements SkillSubcommand {
      */
     private final MCIdentitySkillService service;
 
-    /**
-     * Equip rules, or null when storage is unavailable.
-     */
     private final SkillEquipService equipService;
+
+    private final PlatformScheduler scheduler;
 
     /**
      * @param service      The runtime facade.
-     * @param equipService Equipped-skill rules, or null when storage is unavailable.
+     * @param equipService The equip rules.
+     * @param scheduler    Reaches the thread that owns a player.
      */
-    public EquipSubcommand(MCIdentitySkillService service, SkillEquipService equipService) {
+    public EquipSubcommand(MCIdentitySkillService service, SkillEquipService equipService,
+                           PlatformScheduler scheduler) {
         this.service = service;
         this.equipService = equipService;
+        this.scheduler = scheduler;
     }
 
     @Override
@@ -55,33 +58,29 @@ public final class EquipSubcommand implements SkillSubcommand {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can equip a skill.");
-            return;
-        }
-        if (equipService == null) {
-            Messages.error(player, "Equipped skills are unavailable: storage is not connected.");
+            CHAT.error(sender, "Only a player can equip a skill.");
             return;
         }
         if (args.length < 2) {
-            Messages.error(player, "Usage: /skill equip <slot>");
+            CHAT.error(player, "Usage: /skill equip <slot>");
             return;
         }
         int slot;
         try {
             slot = Integer.parseInt(args[1].trim());
         } catch (NumberFormatException e) {
-            Messages.error(player, "Slot must be a number.");
+            CHAT.error(player, "Slot must be a number.");
             return;
         }
 
         ItemStack held = player.getInventory().getItemInMainHand();
         if (!service.codec().isSkillItem(held)) {
-            Messages.error(player, "Hold the skill item you want to equip.");
+            CHAT.error(player, "Hold the skill item you want to equip.");
             return;
         }
 
         equipService.equip(player, slot, held).thenAccept(result ->
-                Schedulers.runForEntity(player, () ->
+                scheduler.runForEntity(player, () ->
                         EquipResultMessages.apply(player, held, slot, result, DUPLICATE_MESSAGE)));
     }
 }

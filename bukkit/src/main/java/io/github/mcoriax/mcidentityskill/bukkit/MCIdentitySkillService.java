@@ -5,19 +5,19 @@ import io.github.mcoriax.mcidentityskill.api.model.SkillAccess;
 import io.github.mcoriax.mcidentityskill.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.event.MCIdentitySkillEquipEvent;
+import io.github.mcoriax.mcidentityskill.bukkit.event.MCIdentitySkillEvent;
 import io.github.mcoriax.mcidentityskill.bukkit.event.MCIdentitySkillUseEvent;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
+import io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages;
 import io.github.mcoriax.mcidentityskill.bukkit.util.SkillCooldowns;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Cancellable;
-import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
-import java.util.function.Supplier;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * The runtime facade every listener and command goes through.
@@ -147,13 +147,13 @@ public final class MCIdentitySkillService {
         }
 
         if (!evaluation.isAllowed()) {
-            Messages.denied(player, evaluation.result());
+            SkillMessages.denied(player, evaluation.result());
             return false;
         }
 
         MCIdentitySkillEquipEvent event =
                 new MCIdentitySkillEquipEvent(player, item, evaluation.skill());
-        return passes(player, event, event::getCancelReason);
+        return passes(player, event);
     }
 
     /**
@@ -172,7 +172,7 @@ public final class MCIdentitySkillService {
         }
 
         if (!evaluation.isAllowed()) {
-            Messages.denied(player, evaluation.result());
+            SkillMessages.denied(player, evaluation.result());
             return false;
         }
 
@@ -180,18 +180,18 @@ public final class MCIdentitySkillService {
 
         long remaining = cooldowns.remainingMillis(player.getUniqueId(), skill.skillCode());
         if (remaining > 0L) {
-            Messages.error(player, "That skill is on cooldown for another "
+            CHAT.error(player, "That skill is on cooldown for another "
                     + SkillCooldowns.format(remaining) + ".");
             return false;
         }
 
         MCIdentitySkillUseEvent event = new MCIdentitySkillUseEvent(player, item, skill);
-        if (!passes(player, event, event::getCancelReason)) {
+        if (!passes(player, event)) {
             return false;
         }
 
         if (!caster.cast(player, skill)) {
-            Messages.error(player, "That skill could not be cast right now.");
+            CHAT.error(player, "That skill could not be cast right now.");
             return false;
         }
 
@@ -208,14 +208,13 @@ public final class MCIdentitySkillService {
      * @param <E>          The event type.
      * @return True when no listener cancelled the action.
      */
-    private <E extends Event & Cancellable> boolean passes(Player player, E event,
-                                                            Supplier<String> cancelReason) {
+    private boolean passes(Player player, MCIdentitySkillEvent event) {
         plugin.getServer().getPluginManager().callEvent(event);
         if (!event.isCancelled()) {
             return true;
         }
-        if (cancelReason.get() != null) {
-            Messages.error(player, cancelReason.get());
+        if (event.getCancelReason() != null) {
+            CHAT.error(player, event.getCancelReason());
         }
         return false;
     }

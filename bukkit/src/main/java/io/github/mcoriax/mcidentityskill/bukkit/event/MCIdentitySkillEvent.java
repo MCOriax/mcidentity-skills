@@ -3,14 +3,15 @@ package io.github.mcoriax.mcidentityskill.bukkit.event;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Base class for all MCIdentitySkill related events.
+ * Base class for all MCIdentitySkill related events. Every one can be cancelled with a reason.
  * Supports Folia's asynchronous execution context.
  */
-public abstract class MCIdentitySkillEvent extends Event {
+public abstract class MCIdentitySkillEvent extends Event implements Cancellable {
 
     /**
      * The player the event concerns.
@@ -26,6 +27,16 @@ public abstract class MCIdentitySkillEvent extends Event {
      * The skill data read from the item's persistent data container.
      */
     private final SkillData skill;
+
+    /**
+     * Whether the event is cancelled.
+     */
+    private boolean cancelled;
+
+    /**
+     * The reason for cancellation, shown to the player when set.
+     */
+    private String cancelReason;
 
     /**
      * Creates a new skill event.
@@ -63,5 +74,31 @@ public abstract class MCIdentitySkillEvent extends Event {
      */
     public SkillData getSkill() {
         return skill;
+    }
+
+    /**
+     * Gets the reason for cancellation.
+     * @return The cancel reason, or null when none was set.
+     */
+    public String getCancelReason() {
+        return cancelReason;
+    }
+
+    /**
+     * Sets the reason for cancellation, shown to the player.
+     * @param cancelReason The cancel reason.
+     */
+    public void setCancelReason(String cancelReason) {
+        this.cancelReason = cancelReason;
+    }
+
+    @Override
+    public boolean isCancelled() {
+        return cancelled;
+    }
+
+    @Override
+    public void setCancelled(boolean cancel) {
+        this.cancelled = cancel;
     }
 }

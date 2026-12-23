@@ -34,12 +34,10 @@ restart; MythicMobs keeps its own cooldowns (see [MythicMobs](../information/myt
 
 ## How the binding works
 
-The tools live in the pure Java `tools` module and do not compile against MCAgents.
-At enable time the `bukkit` module looks up the MCAgents plugin, loads its
-`AITool` interface from that plugin's class loader, wraps each tool in a proxy of
-that interface, and calls `registerTool` on the MCAgents provider. The slot read is
-asynchronous and stored items are decoded on the thread that owns the player, so the
-tools are safe on Folia.
+The tools live in the pure Java `tools` module and implement the agent contract of MCLibs.
+MCAgents provides the service behind that contract, and the add-on registers its tools
+with it at enable time. The slot read is asynchronous and stored items are decoded on the
+thread that owns the player, so the tools are safe on Folia.
 
 ## Permissions
 

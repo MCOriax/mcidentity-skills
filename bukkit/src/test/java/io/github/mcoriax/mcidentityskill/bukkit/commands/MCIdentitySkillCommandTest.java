@@ -27,7 +27,7 @@ class MCIdentitySkillCommandTest {
      * @return The executor under test.
      */
     private static MCIdentitySkillCommand command(MCIdentitySkillService service) {
-        return new MCIdentitySkillCommand(service, mock(MythicSkillCaster.class), null);
+        return new MCIdentitySkillCommand(service, mock(MythicSkillCaster.class), null, null, null);
     }
 
     /**

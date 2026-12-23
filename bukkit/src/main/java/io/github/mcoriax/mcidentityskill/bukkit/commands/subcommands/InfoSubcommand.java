@@ -3,9 +3,10 @@ package io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.DescribeSkillItem;
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * {@code /skill info}: shows what the held item stores.
@@ -32,7 +33,7 @@ public final class InfoSubcommand implements SkillSubcommand {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can inspect a held item.");
+            CHAT.error(sender, "Only a player can inspect a held item.");
             return;
         }
         DescribeSkillItem.execute(service, player);

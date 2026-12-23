@@ -9,7 +9,7 @@ related:
   - "[[pdc-storage]]"
 source-paths:
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Equipped Skills
@@ -30,8 +30,8 @@ Slots are stored per player in `identity_equipped_skills`
   ([[profession-restriction]]).
 * The rules live in the service, not the menu, so the menu click, `/skill equip` and any
   future API caller inherit them. Both callers share `util/EquipResultMessages`.
-* Only an administrator can clear a slot (`adminClear`, `/skill clear`), to fix a bad row
-  rather than to take a skill off. The backend itself performs whatever it is told.
+* No command or API clears a slot. `/skill clear` strips the held item, not a slot; a bad
+  row is corrected in the database.
 
 ## The menu mirrors MCIdentityRune
 

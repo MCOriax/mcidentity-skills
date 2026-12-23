@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in mcidentity-skill. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Agent Entry File
@@ -26,9 +26,9 @@ updated: 2026-12-05
 |------|---------|
 | `api/` | Pure Java contracts and models. Published. |
 | `common/` | Profession matching, access policy, storage backends, central client. Published. |
-| `tools/` | MCAgents AI tools, bound reflectively. Bundled, not published. |
-| `bukkit/` | Shared plugin core: lifecycle, commands, GUI, PDC codec, bridges, scheduling. Published. |
-| `platforms/engine/` | Entry point, Folia scheduler, `plugin.yml`, `config.yml` and the only distributed jar. |
+| `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
+| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. |
+| `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
@@ -42,7 +42,8 @@ updated: 2026-12-05
 
 ## External Integrations
 
-- MCIdentity core, hard dependency (5.0.0 or newer): [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MCLibs, hard dependency: shared code, never copied or shaded. See [Decision 0006](.agents/decisions/0006-shared-code-from-mclibs.md).
+- MCIdentity core, hard dependency (6.0.0 or newer): [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MythicMobs, soft dependency that owns every skill effect: [MythicMobs Integration](.agents/integrations/mythicmobs-integration.md).
 - MCAgents and the other soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 

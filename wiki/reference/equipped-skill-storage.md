@@ -9,26 +9,7 @@ None of that is in a database, and none of it should be.
 What *is* stored is narrower — **which item a player has equipped in which
 slot**.
 
-## Two tables
-
-### `identity_skills` — the type registry
-
-Mirrors `identity_runes` in MCIdentityRune exactly.
-
-| Column | Contents |
-|---|---|
-| `id` | Surrogate key. |
-| `system_code` | The unique skill code. |
-| `display_name` | The human facing name. |
-| `item` | An optional item template, serialised to Base64. |
-
-Registering a type does not give it to anybody — it declares that the type
-exists, so a skill can be handed out, inspected, or browsed as a real item
-later.
-
-The registry and the equipped slots are **independent**. A type existing does
-not equip it, and equipping does not require a registered type: a slot stores
-the item outright, so the two can never contradict each other.
+## The table
 
 ### `identity_equipped_skills` — what a player has equipped
 
@@ -37,23 +18,23 @@ the item outright, so the two can never contradict each other.
 | `player_uuid` | The player the slot belongs to: the player's own UUID. |
 | `slot_number` | The slot, `1`–`10`. Slot `10` is the ultimate slot. |
 | `skill_item` | The equipped item, serialised to Base64. |
-| `updated_at` | When the row last changed. |
+| `updated_at` | When the row was written. |
 
 `(player_uuid, slot_number)` is the primary key, so a slot holds at most one
 skill. There is **no foreign key** onto an MCIdentity table, which is what lets
-the two plugins be upgraded, or backed by different databases, independently.
+the two plugins be backed by different databases.
+
+Databases created before 0.10.0 also hold an unused `identity_skills` table. The
+plugin no longer uses it, and never drops it.
 
 ### Why the item, and not a reference
 
-The item *is* the record. Storing a reference into a registry would create a
-second copy of a skill's definition, and two copies can disagree — an item
-edited by an admin would no longer match the row claiming to describe it.
-Storing the serialised item means an equipped skill is exactly the item that was
-equipped.
+The item *is* the record. A reference into a registry would be a second copy of
+a skill's definition, and two copies can disagree. Storing the serialised item
+means an equipped skill is exactly the item that was equipped.
 
 The column is `TEXT` (`LONGTEXT` on MySQL) because a serialised `ItemStack` with
-a populated data container runs to kilobytes. A bounded `VARCHAR` would truncate
-it into something that no longer decodes.
+a populated data container runs to kilobytes.
 
 ## Backends
 
@@ -67,11 +48,10 @@ and the other add-ons offer:
 - **Central server** — the MCIdentity central REST server, so a whole network
   shares one set of equipped skills.
 
-The three SQL dialects share every query through `AbstractSqlSkillDB` and differ
-only in schema DDL and upsert syntax. Schema creation is idempotent and runs on
-every start. Every backend, MongoDB included, runs its calls on its own worker
-pool through `DatabaseTasks`: a failed write is logged, a failed read is logged
-and returns an empty result, and a failed schema step fails startup's check.
+The SQL backends share every query and differ only in connection settings, column
+type and upsert syntax. Schema creation is idempotent and runs on every start. When it
+fails, the plugin logs it and tries again. Every backend runs its calls on its own
+worker threads, and stopping the server waits for writes that are still queued.
 
 ### MongoDB
 
@@ -91,12 +71,8 @@ can only reach the configured host.
 | Call | Purpose |
 |---|---|
 | `GET /v1/identities/:uuid/skills` | Read the equipped slots; `:uuid` is the player's UUID. |
-| `PUT /v1/identities/:uuid/skills/:slot` | Equip or clear one slot. |
+| `PUT /v1/identities/:uuid/skills/:slot` | Equip one slot. |
 | `GET /health` | Startup reachability check. |
-
-> **Not yet served.** These paths are what this client calls; the central server
-> does not implement them yet. Point `database.type` at `central` only once it
-> does.
 
 ## An equipped skill is permanent
 
@@ -106,8 +82,7 @@ A player may fill an empty slot. A player may never empty a filled one.
 - `SkillEquipService` refuses to write to an occupied slot, so no command or API
   path can replace one either.
 
-An administrator can clear a slot to correct a bad row. That is the only way a
-slot is ever emptied, and it is deliberately not reachable by a player.
+No command empties a slot. An administrator corrects a bad row in the database.
 
 ## A skill is held once
 
@@ -131,5 +106,4 @@ Two things count as "already held" even though neither is a plain match:
 
 Reads fall back to "nothing equipped" and writes complete after logging, so a
 briefly unreachable database degrades the menu rather than breaking the server.
-Only schema creation fails loudly, because a server with no schema cannot store
-anything.
+A failed schema creation is logged and tried again.

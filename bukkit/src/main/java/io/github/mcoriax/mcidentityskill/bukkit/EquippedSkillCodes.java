@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -15,7 +15,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Reads the skill code an item carries and compares it against the items an
+ * Reads the skill code an item carries and compares it against the items a
  * player already holds in their slots.
  *
  * <p>Split from {@link SkillEquipService} so the service holds the equip rules
@@ -35,10 +35,17 @@ final class EquippedSkillCodes {
     private final SkillItemCodec codec;
 
     /**
-     * @param codec Reads the skill data stored on an item.
+     * Reaches the thread that owns a player.
      */
-    EquippedSkillCodes(SkillItemCodec codec) {
+    private final PlatformScheduler scheduler;
+
+    /**
+     * @param codec     Reads the skill data stored on an item.
+     * @param scheduler Reaches the thread that owns a player.
+     */
+    EquippedSkillCodes(SkillItemCodec codec, PlatformScheduler scheduler) {
         this.codec = codec;
+        this.scheduler = scheduler;
     }
 
     /**
@@ -66,7 +73,7 @@ final class EquippedSkillCodes {
         }
 
         CompletableFuture<Boolean> answer = new CompletableFuture<>();
-        Schedulers.runForEntity(player, () -> {
+        scheduler.runForEntity(player, () -> {
             for (Map.Entry<Integer, String> entry : equipped.entrySet()) {
                 ItemStack stored;
                 try {

@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the mcidentity-skill repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Project Status
@@ -30,10 +30,10 @@ updated: 2026-12-05
 ## Versions and Environment
 
 - Project version 0.9.1: `project-version` in `gradle.properties`.
-- Core plugin compiled against, 5.0.0: `mcidentity-core-version` in `gradle.properties`.
-- Convention plugin `io.github.mcengine.build-logic` 0.1.0 and Shadow 9.6.1: `build.gradle`.
+- Compiled against MCLibs 0.1.0 and MCIdentity 6.0.0: the module build files.
+- Convention plugin `io.github.mcengine.build-logic` 0.3.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-05-update-agent-docs|Update Agent Docs]]
+- [[2026-12-22-optimize-plugin|Optimize Plugin]], in progress

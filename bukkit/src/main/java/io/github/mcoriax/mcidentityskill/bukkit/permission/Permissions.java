@@ -22,17 +22,7 @@ public final class Permissions {
     /**
      * The prefix every node in this plugin shares.
      */
-    public static final String ROOT = "mcoriax.mcidentity.skill";
-
-    /**
-     * Grants every administrative command in this plugin.
-     */
-    public static final String ADMIN = ROOT + ".admin";
-
-    /**
-     * Grants every command in this plugin, player and administrative alike.
-     */
-    public static final String ALL = ROOT + ".*";
+    private static final String ROOT = "mcoriax.mcidentity.skill";
 
     /**
      * Permission for the bare {@code /skill} menu. Granted to every player by

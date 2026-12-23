@@ -1,4 +1,0 @@
-dependencies {
-    // The scheduler types come from the core plugin at runtime.
-    compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
-}

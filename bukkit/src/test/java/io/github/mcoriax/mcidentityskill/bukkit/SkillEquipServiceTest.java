@@ -1,9 +1,10 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
+import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemKeys;
-import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -60,55 +61,55 @@ class SkillEquipServiceTest {
     @Test
     @DisplayName("The base profession cannot equip a skill, and storage is never asked")
     void testBaseProfessionCannotEquip() {
-        MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
-        SkillEquipService service = new SkillEquipService(wearing("player"), provider, codec());
+        IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
+        SkillEquipService service = new SkillEquipService(wearing("player"), storage, codec(), mock(PlatformScheduler.class));
 
         SkillEquipService.EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
         assertEquals(SkillEquipService.EquipResult.BASE_PROFESSION, result);
-        verifyNoInteractions(provider);
+        verifyNoInteractions(storage);
     }
 
     @Test
     @DisplayName("The base profession is refused whatever casing MCIdentity reports it in")
     void testBaseProfessionRefusedAfterNormalization() {
-        MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
-        SkillEquipService service = new SkillEquipService(wearing("  PLAYER "), provider, codec());
+        IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
+        SkillEquipService service = new SkillEquipService(wearing("  PLAYER "), storage, codec(), mock(PlatformScheduler.class));
 
         SkillEquipService.EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
         assertEquals(SkillEquipService.EquipResult.BASE_PROFESSION, result);
-        verifyNoInteractions(provider);
+        verifyNoInteractions(storage);
     }
 
     @Test
     @DisplayName("An out of range slot is still refused before the profession is read")
     void testInvalidSlotRefusedFirst() {
-        MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
+        IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(uuid -> {
             throw new AssertionError("the profession source must not be consulted");
-        }, provider, codec());
+        }, storage, codec(), mock(PlatformScheduler.class));
 
         SkillEquipService.EquipResult result =
                 service.equip(player(), 0, mock(ItemStack.class)).join();
 
         assertEquals(SkillEquipService.EquipResult.INVALID_SLOT, result);
-        verifyNoInteractions(provider);
+        verifyNoInteractions(storage);
     }
 
     @Test
     @DisplayName("A player wearing no profession is refused before storage is touched")
     void testNoIdentityRefused() {
-        MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
-        SkillEquipService service = new SkillEquipService(uuid -> Optional.empty(), provider, codec());
+        IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
+        SkillEquipService service = new SkillEquipService(uuid -> Optional.empty(), storage, codec(), mock(PlatformScheduler.class));
 
         SkillEquipService.EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
         assertEquals(SkillEquipService.EquipResult.NO_PROFESSION, result);
-        verifyNoInteractions(provider);
+        verifyNoInteractions(storage);
     }
 
     /**
@@ -160,34 +161,32 @@ class SkillEquipServiceTest {
     @Test
     @DisplayName("An item carrying no skill code is refused before storage is touched")
     void testItemWithoutCodeRefused() {
-        MCIdentitySkillStorageProvider provider = mock(MCIdentitySkillStorageProvider.class);
-        SkillEquipService service = new SkillEquipService(wearing("miner"), provider, codec());
+        IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
+        SkillEquipService service = new SkillEquipService(wearing("miner"), storage, codec(), mock(PlatformScheduler.class));
 
         SkillEquipService.EquipResult result =
                 service.equip(player(), 1, itemWithCode(null)).join();
 
         assertEquals(SkillEquipService.EquipResult.UNREADABLE_ITEM, result);
-        verifyNoInteractions(provider);
+        verifyNoInteractions(storage);
     }
 
     @Test
     @DisplayName("A slot holding the same skill matches whatever casing either side was typed in")
     void testSameSkillMatchesAcrossCasing() {
-        SkillEquipService service = new SkillEquipService(
-                wearing("miner"), mock(MCIdentitySkillStorageProvider.class), codec());
+        EquippedSkillCodes codes = new EquippedSkillCodes(codec(), mock(PlatformScheduler.class));
 
-        assertTrue(service.matchesSkillCode(itemWithCode("Quarry_Sense"), "quarry_sense"));
-        assertTrue(service.matchesSkillCode(itemWithCode("  QUARRY_SENSE  "), "quarry_sense"));
+        assertTrue(codes.matches(itemWithCode("Quarry_Sense"), "quarry_sense"));
+        assertTrue(codes.matches(itemWithCode("  QUARRY_SENSE  "), "quarry_sense"));
     }
 
     @Test
     @DisplayName("A slot holding a different skill, or no skill at all, does not match")
     void testDifferentSkillDoesNotMatch() {
-        SkillEquipService service = new SkillEquipService(
-                wearing("miner"), mock(MCIdentitySkillStorageProvider.class), codec());
+        EquippedSkillCodes codes = new EquippedSkillCodes(codec(), mock(PlatformScheduler.class));
 
-        assertFalse(service.matchesSkillCode(itemWithCode("tunnel_vision"), "quarry_sense"));
-        assertFalse(service.matchesSkillCode(itemWithCode(null), "quarry_sense"));
-        assertFalse(service.matchesSkillCode(null, "quarry_sense"));
+        assertFalse(codes.matches(itemWithCode("tunnel_vision"), "quarry_sense"));
+        assertFalse(codes.matches(itemWithCode(null), "quarry_sense"));
+        assertFalse(codes.matches(null, "quarry_sense"));
     }
 }

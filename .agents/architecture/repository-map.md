@@ -20,17 +20,17 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 
 | Module | Holds |
 |---|---|
-| `api` | `ProfessionSource`, `SkillAccessPolicy`, `db/IMCIdentitySkillDB`, and the models `SkillData`, `SkillType`, `SkillAccess`, `SkillAccessResult`, `ActiveProfession`. |
-| `common` | `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `MCIdentitySkillStorageManager` and `MCIdentitySkillStorageProvider`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
-| `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool`, with the reflective `MCAgentsToolAdapter`. Shaded, not published. |
-| `bukkit` | `AbstractMCIdentitySkillPlugin`, `HardDependencies`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/`, `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `identity/MCIdentityProfessionSource`, `config/`, `scheduler/Schedulers`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `EquipResultMessages`), `bridge/mcagents/`. |
-| `platforms:engine` | `MCIdentitySkillEnginePlugin`, `EngineSchedulers`, `FoliaPlatformScheduler`, `plugin.yml` and `config.yml`: the universal jar. |
+| `api` | `ProfessionSource`, `SkillAccessPolicy`, `db/IMCIdentitySkillDB`, and the models `SkillData`, `SkillAccess`, `SkillAccessResult`, `ActiveProfession`. |
+| `common` | `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `SkillStorageFactory`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
+| `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool` on `OwnSkillsTool`, and the `SkillToolPort` they read through. Shaded, not published. |
+| `bukkit` | `MCIdentitySkillPlugin`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/` (`SkillMenu`, `SkillGuiLayout`), `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `SkillMessages`, `EquipResultMessages`), `bridge/mcagents/BukkitSkillToolPort`. |
+| `platforms:engine` | `plugin.yml`, `config.yml` and the universal jar. No Java. |
 
 Build and test commands are in [Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
 ## Entry points
 
-* Runtime: `MCIdentitySkillEnginePlugin`, the `main` in
+* Runtime: `MCIdentitySkillPlugin`, the `main` in
   `platforms/engine/src/main/resources/plugin.yml`.
 * Command: `/skill` opens the menu; admins use `info`, `equip`, `give` and `clear`. Nodes
   under `mcoriax.mcidentity.skill.*`.
@@ -43,5 +43,4 @@ JUnit 5, run by `./gradlew build`: `api` (`SkillDataTest`), `common` (`Professio
 `DefaultSkillAccessPolicyTest`, `SkillKeysTest`, `SQLiteSkillRoundTripTest`,
 `MCIdentitySkillCentralServerTest`), `tools` (`SkillToolsTest`, `ToolPermissionTest`),
 `bukkit` (equip service, GUI layout, codec, command, tab completer, listener, caster,
-config, `PluginDescriptorTest` and `SharedSchedulerTest`) and `platforms:engine`
-(`EnginePluginLinkingTest`). Human-facing test guide: `wiki/guides/testing.md`.
+`PluginDescriptorTest` and `PluginLinkingTest`). Human-facing test guide: `wiki/guides/testing.md`.

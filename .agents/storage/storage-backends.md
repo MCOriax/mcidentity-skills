@@ -9,31 +9,31 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Storage Backends
 
-All persistence goes through `api/db/IMCIdentitySkillDB`, created by
-`MCIdentitySkillStorageManager` and reached through `MCIdentitySkillStorageProvider` in
-`common`.
-`database.type` in `config.yml` selects one, read by `bukkit/config/StorageSettingsReader`:
+All persistence goes through `api/db/IMCIdentitySkillDB`, created by `SkillStorageFactory`
+in `common`. `database.type` in `config.yml` selects one; MCIdentity's `DatabaseOptions`
+reads the settings block of that type:
 
 | Type | Class |
 |---|---|
 | `sqlite` (default) | `common/db/SQLiteDB` |
 | `mysql` | `common/db/MySQLDB` |
 | `postgresql` | `common/db/PostgreSQLDB` |
-| `mongodb` | `common/db/MongoDB` (collections of the same names) |
-| `central` | `common/central/MCIdentitySkillCentralServer`, over the core's `CentralHttpClient` |
+| `mongodb` | `common/db/MongoDB` (a collection of the same name) |
+| `central` | `common/central/MCIdentitySkillCentralServer`, over the core's `CentralStorageClient` |
 
 ## Rules
 
-* The SQL backends share query logic in `AbstractSqlSkillDB`; each supplies its connection
-  and DDL. All backends run on the `DatabaseTasks` worker pool.
+* The SQL backends share every query in `AbstractSqlSkillDB`; each supplies its driver, URL,
+  item column type and upsert. All backends run on MCIdentity's `DatabaseWorker`, whose
+  shutdown waits for queued writes.
 * Every method returns a `CompletableFuture`. Reads log and resolve to a fallback ("nothing
   equipped"), writes log and complete normally, and schema initialization completes
-  exceptionally so startup reports it.
+  exceptionally, which makes `StorageRetry` log it and try again.
 * Bind every value; never format a caller's string into SQL.
 * A contract or schema change lands in every backend, including the central client, in the
   same change. Drivers are `compileOnly` and listed under `libraries` in `plugin.yml`.

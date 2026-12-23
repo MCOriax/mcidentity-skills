@@ -23,8 +23,10 @@ Strict architectural constraint on module boundaries.
 * The `api`, `common` and `tools` modules are **pure Java**. They must never import a
   Bukkit, Paper, Spigot, Folia or MythicMobs type.
 * All Minecraft-specific logic (reading and writing the PDC, listeners,
-  commands, the MythicMobs and MCAgents bridges) is confined to the `bukkit` module and
-  the `platforms:engine` entry point.
+  commands, the MythicMobs bridge, the plugin class) is confined to the `bukkit` module.
+  `platforms:engine` holds resources and no Java.
+* Code that more than one plugin needs belongs in MCLibs or the MCIdentity libraries, never
+  here ([[0006-shared-code-from-mclibs]]).
 
 ## Why
 
@@ -40,5 +42,4 @@ Strict architectural constraint on module boundaries.
   profession lookup is the reference example: `common` depends on the
   `ProfessionSource` interface, and `bukkit` binds it to the live MCIdentity
   plugin.
-* Threading concerns belong to the `PlatformScheduler` abstraction, not to
-  `common`.
+* Threading concerns belong to the MCLibs `PlatformScheduler`, not to `common`.

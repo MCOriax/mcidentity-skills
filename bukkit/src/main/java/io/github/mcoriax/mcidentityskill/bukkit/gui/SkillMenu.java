@@ -1,10 +1,9 @@
 package io.github.mcoriax.mcidentityskill.bukkit.gui;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -18,24 +17,38 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
+
 /**
- * Renders the skill menu for the player a player is currently wearing.
+ * The skill menu of a player.
  *
  * <p>The slot layout is identical to MCIdentityRune's menu. Unlike that menu,
  * a filled slot shows the equipped item itself, because the item is what the
  * slot stores.</p>
  *
- * <p>The menu belongs to a chosen profession: an player wearing the reserved
- * base profession owns no skills, so it has no menu to open.</p>
+ * <p>The reserved base profession owns no skills, so a player wearing it has no
+ * menu to open.</p>
  */
-public final class OpenSkillGui {
+public final class SkillMenu {
 
     /**
      * Logger for items that fail to decode.
      */
-    private static final Logger LOGGER = Logger.getLogger(OpenSkillGui.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(SkillMenu.class.getName());
 
-    private OpenSkillGui() {
+    private final SkillEquipService equipService;
+
+    private final PlatformScheduler scheduler;
+
+    /**
+     * Creates the menu.
+     *
+     * @param equipService Reads the worn profession and the equipped slots.
+     * @param scheduler    Reaches the thread that owns a player.
+     */
+    public SkillMenu(SkillEquipService equipService, PlatformScheduler scheduler) {
+        this.equipService = equipService;
+        this.scheduler = scheduler;
     }
 
     /**
@@ -44,7 +57,7 @@ public final class OpenSkillGui {
      * @param equipped Slot number to Base64 skill item.
      * @return The rendered inventory.
      */
-    public static Inventory build(Map<Integer, String> equipped) {
+    private static Inventory build(Map<Integer, String> equipped) {
         Inventory gui = Bukkit.createInventory(null, SkillGuiLayout.SIZE, SkillGuiLayout.TITLE);
 
         ItemStack filler = pane(Material.BLACK_STAINED_GLASS_PANE, "");
@@ -69,42 +82,26 @@ public final class OpenSkillGui {
     }
 
     /**
-     * Reads a player's equipped skills and shows the menu on the player's
-     * thread once they arrive.
+     * Opens the menu, or tells the player why they have none.
      *
-     * <p>Re-read rather than patched in place: the stored rows are the truth
-     * about what is equipped, and a menu built from anything else could show a
-     * slot as filled that storage never accepted.</p>
+     * <p>The slots are read again every time: the stored rows are the truth, so the
+     * menu can never show something the storage does not hold.</p>
      *
-     * @param equipService The slot reads.
-     * @param player       The viewer.
-     * @param worn         The player whose slots are shown.
+     * @param player The player. Must be called on the thread that owns them.
      */
-    public static void open(SkillEquipService equipService, Player player, ActiveProfession worn) {
-        equipService.equipped(worn.playerUuid()).thenAccept(equipped ->
-                Schedulers.runForEntity(player, () -> show(player, worn, equipped)));
-    }
-
-    /**
-     * Opens the menu for a player, once their equipped skills have been read.
-     *
-     * @param player   The player to open the menu for.
-     * @param worn     The player whose skills are shown.
-     * @param equipped Slot number to Base64 skill item.
-     */
-    public static void show(Player player, ActiveProfession worn, Map<Integer, String> equipped) {
+    public void open(Player player) {
+        ActiveProfession worn = equipService.activeProfession(player).orElse(null);
         if (worn == null) {
-            Messages.error(player, "You must be wearing a profession to manage skills.");
+            CHAT.error(player, "You must be wearing a profession to manage skills.");
             return;
         }
-        // The last door into the menu: a player wearing the base profession owns no
-        // skills, so the menu never opens for one however it was reached.
         if (worn.isBaseProfession()) {
-            Messages.error(player, "Your base " + ActiveProfession.BASE_PROFESSION
+            CHAT.error(player, "Your base " + ActiveProfession.BASE_PROFESSION
                     + " profession has no skill menu. Wear another profession first.");
             return;
         }
-        player.openInventory(build(equipped));
+        equipService.equipped(worn.playerUuid()).thenAccept(equipped ->
+                scheduler.runForEntity(player, () -> player.openInventory(build(equipped))));
     }
 
     /**
