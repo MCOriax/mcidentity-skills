@@ -1,6 +1,6 @@
 ---
 name: feature-implementation-steps
-description: Build a feature in MCIdentitySkill bottom-up through api, common, bukkit and the engine module. Use for any change that adds behaviour.
+description: Build a feature in MCIdentitySkills bottom-up through api, common, bukkit and the engine module. Use for any change that adds behaviour.
 metadata:
   tags: agents/skill area/features
   related: "module-isolation pdc-storage documentation-placement"
@@ -25,7 +25,7 @@ Adds behaviour layer by layer so each layer is testable before the next depends 
 2. Logic in `common`: implement the decision in pure Java and unit test it. Profession matching and access decisions land here (`ProfessionMatcher`, `DefaultSkillAccessPolicy`).
 3. PDC in `bukkit/pdc`: if the feature adds an item field, follow [Add a PDC Field](../add-pdc-field/SKILL.md).
 4. Platform wiring in `bukkit`: listeners, commands, events and the MythicMobs bridge, following [[folia-threading-model]].
-5. Registration in `MCIdentitySkillPlugin`, and `plugin.yml` in `platforms:engine` when the feature needs an entry there.
+5. Registration in `MCIdentitySkillsPlugin`, and `plugin.yml` in `platforms:engine` when the feature needs an entry there.
 6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([Maintain Agent Docs](../maintain-agent-docs/SKILL.md)).
 
 ## Verification

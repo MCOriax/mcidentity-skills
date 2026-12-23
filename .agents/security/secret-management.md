@@ -1,6 +1,6 @@
 ---
 name: Secret Management
-description: Where MCIdentitySkill's database credentials, central server token and build credentials come from, and how they must never leak.
+description: Where MCIdentitySkills's database credentials, central server token and build credentials come from, and how they must never leak.
 tags:
   - agents/domain
   - area/security

@@ -15,13 +15,13 @@ The library modules are published to the GitHub Maven registry under the
 | `mcidentity-skill-common` | Pure Java logic: profession matching and the access policy. |
 | `mcidentity-skill-bukkit` | The Bukkit layer: PDC codec, listeners, commands, and the MythicMobs bridge. |
 
-Declare them `compileOnly` and add `MCIdentitySkill` to your `plugin.yml` `depend` or
+Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depend` or
 `softdepend` list; the server provides the classes at runtime.
 
 ```groovy
 // build.gradle
 dependencies {
-    // MCIdentitySkill — provided by the server at runtime, so compileOnly only.
+    // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
     compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.1.0'
     compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.1.0'
     compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.1.0'

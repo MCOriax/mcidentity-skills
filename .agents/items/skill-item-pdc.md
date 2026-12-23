@@ -9,7 +9,7 @@ related:
   - "[Add a PDC Field](../skills/add-pdc-field/SKILL.md)"
 source-paths:
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Skill Item PDC Layout
@@ -20,8 +20,9 @@ skill item exactly when its PDC says so.
 
 ## Keys
 
-Every key is namespaced to this plugin (`mcidentityskill:<key>`), so no other
-plugin can collide with it and no key of ours can be mistaken for a vanilla tag.
+Every key has the fixed namespace `mcidentityskill` (`mcidentityskill:<key>`), so no other
+plugin can collide with it and no key of ours can be mistaken for a vanilla tag. The
+namespace never follows the plugin name ([[0007-fix-the-item-key-namespace]]).
 
 | Key | Type | Required | Meaning |
 |---|---|---|---|

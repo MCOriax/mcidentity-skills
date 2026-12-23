@@ -14,3 +14,4 @@ updated: 2026-12-22
 - 0004: [[0004-key-equipped-skills-by-player-uuid|Key Equipped Skills by Player UUID]] (accepted)
 - 0005: [[0005-adopt-the-shared-gradle-convention-plugin|Adopt the Shared Gradle Convention Plugin]] (accepted)
 - 0006: [[0006-shared-code-from-mclibs|Shared Code from MCLibs and MCIdentity]] (accepted)
+- 0007: [[0007-fix-the-item-key-namespace|Fix the Item Key Namespace]] (accepted)

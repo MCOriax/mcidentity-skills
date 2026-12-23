@@ -6,8 +6,9 @@ row behind one: **an item is a skill item exactly when its PDC says so.**
 
 ## Keys
 
-Every key is namespaced to this plugin, so it reads as `mcidentityskill:<key>`
-in NBT. Another plugin writing `profession` onto an item cannot be mistaken for
+Every key has the fixed namespace `mcidentityskill`, so it reads as
+`mcidentityskill:<key>` in NBT. The namespace is not the plugin name: items created
+before the plugin was renamed to `MCIdentitySkills` keep working. Another plugin writing `profession` onto an item cannot be mistaken for
 one of these.
 
 | Key | Type | Required | Meaning |

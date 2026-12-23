@@ -1,6 +1,6 @@
 ---
 name: Repository Rules
-description: The rules that hold for every change in MCIdentitySkill and the file that owns each one.
+description: The rules that hold for every change in MCIdentitySkills and the file that owns each one.
 tags:
   - agents/domain
   - area/architecture
@@ -31,6 +31,9 @@ Orientation is in [[repository-map]].
 
 * Package root `io.github.mcoriax.mcidentityskill`, then the module name.
 * Always the committed Gradle wrapper, never a system `gradle`.
+* The plugin is named `MCIdentitySkills`. The repository, the published artifacts, the Java
+  packages, the item key namespace and the storage names keep `mcidentity-skill` and
+  `mcidentityskill`.
 * `project-version` in `gradle.properties` is the only version carrier; never change it
   without the owner's approval.
 * `build/`, `**/build/` and `.gradle/` are generated and git-ignored; the exported jar is a

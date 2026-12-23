@@ -44,9 +44,9 @@ Consequences worth designing around:
 ## Integration boundaries
 
 ```text
-  MCIdentity ──(active profession)──▶ MCIdentitySkill ──(skill id)──▶ MythicMobs
-   professions, stats,                who may use what                behaviour:
-   worn profession                                                    damage, effects
+  MCIdentity ──(active profession)──▶ MCIdentitySkills ──(skill id)──▶ MythicMobs
+   professions, stats,                who may use what                 behaviour:
+   worn profession                                                     damage, effects
 ```
 
 MCIdentity is a **hard dependency**, verified at enable time; without it the

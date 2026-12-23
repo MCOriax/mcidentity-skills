@@ -7,7 +7,7 @@ metadata:
   updated: "2026-12-22"
 ---
 
-# Build and Test MCIdentitySkill
+# Build and Test MCIdentitySkills
 
 Compiles all five modules, runs the JUnit 5 suites and produces the engine jar.
 

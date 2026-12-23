@@ -1,6 +1,6 @@
 ---
 name: Gradle Build Rules
-description: The MCIdentitySkill module list, dependency scopes, repositories, and shading rules the Gradle build relies on.
+description: The MCIdentitySkills module list, dependency scopes, repositories, and shading rules the Gradle build relies on.
 tags:
   - agents/domain
   - area/build

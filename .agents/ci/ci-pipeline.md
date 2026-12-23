@@ -1,6 +1,6 @@
 ---
 name: Verification Gates
-description: The checks an MCIdentitySkill change must pass locally, and what the GitHub workflows actually run.
+description: The checks an MCIdentitySkills change must pass locally, and what the GitHub workflows actually run.
 tags:
   - agents/domain
   - area/ci

@@ -2,7 +2,6 @@ package io.github.mcoriax.mcidentityskill.bukkit.pdc;
 
 import io.github.mcoriax.mcidentityskill.common.SkillKeys;
 import org.bukkit.NamespacedKey;
-import org.bukkit.plugin.Plugin;
 
 /**
  * The namespaced persistent data container keys written onto a skill item.
@@ -11,11 +10,17 @@ import org.bukkit.plugin.Plugin;
  * names in {@link SkillKeys}. No listener, command, or codec constructs a key of
  * its own — a string literal key elsewhere in the code base is a bug.</p>
  *
- * <p>Namespacing to this plugin is what keeps the data ours: another plugin
+ * <p>The namespace is what keeps the data ours: another plugin
  * writing {@code profession} onto an item cannot be mistaken for one of these,
  * and none of these can collide with a vanilla tag.</p>
  */
 public final class SkillItemKeys {
+
+    /**
+     * Part of every skill item players own. Never derive it from the plugin name,
+     * which has changed once already.
+     */
+    private static final String NAMESPACE = "mcidentityskill";
 
     private final NamespacedKey skillCode;
     private final NamespacedKey profession;
@@ -24,14 +29,14 @@ public final class SkillItemKeys {
     private final NamespacedKey cooldownSeconds;
 
     /**
-     * @param plugin The plugin owning the key namespace.
+     * Creates the keys.
      */
-    public SkillItemKeys(Plugin plugin) {
-        this.skillCode = new NamespacedKey(plugin, SkillKeys.SKILL_CODE);
-        this.profession = new NamespacedKey(plugin, SkillKeys.PROFESSION);
-        this.displayName = new NamespacedKey(plugin, SkillKeys.DISPLAY_NAME);
-        this.skillSkin = new NamespacedKey(plugin, SkillKeys.SKILL_SKIN);
-        this.cooldownSeconds = new NamespacedKey(plugin, SkillKeys.COOLDOWN_SECONDS);
+    public SkillItemKeys() {
+        this.skillCode = new NamespacedKey(NAMESPACE, SkillKeys.SKILL_CODE);
+        this.profession = new NamespacedKey(NAMESPACE, SkillKeys.PROFESSION);
+        this.displayName = new NamespacedKey(NAMESPACE, SkillKeys.DISPLAY_NAME);
+        this.skillSkin = new NamespacedKey(NAMESPACE, SkillKeys.SKILL_SKIN);
+        this.cooldownSeconds = new NamespacedKey(NAMESPACE, SkillKeys.COOLDOWN_SECONDS);
     }
 
     /**

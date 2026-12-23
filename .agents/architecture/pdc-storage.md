@@ -1,6 +1,6 @@
 ---
 name: Storage Boundary
-description: What MCIdentitySkill keeps in an item's persistent data container, what it keeps in its database tables, and why the two must not overlap.
+description: What MCIdentitySkills keeps in an item's persistent data container, what it keeps in its database tables, and why the two must not overlap.
 tags:
   - agents/domain
   - area/storage

@@ -1,6 +1,6 @@
 ---
 name: Plugin Dependencies
-description: The plugins MCIdentitySkill depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
+description: The plugins MCIdentitySkills depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
 tags:
   - agents/domain
   - area/integrations
@@ -24,7 +24,7 @@ updated: 2026-12-22
 
 ## Rules
 
-* The minimum core is **6.0.0**. `MCIdentitySkillPlugin#coreSupported` looks for a class
+* The minimum core is **6.0.0**. `MCIdentitySkillsPlugin#coreSupported` looks for a class
   only that version has and the plugin disables itself with one severe message on an older
   core. `PluginLinkingTest` proves the plugin class loads without the core classes, so
   never name a core type in one of its fields or signatures unless that test still passes.

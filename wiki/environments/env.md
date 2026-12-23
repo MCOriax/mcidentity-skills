@@ -17,7 +17,7 @@ commit them.
 
 ## config.yml
 
-Written to `plugins/MCIdentitySkill/config.yml` on first start.
+Written to `plugins/MCIdentitySkills/config.yml` on first start.
 
 ```yaml
 # Master switch. The plugin generates no data files and registers nothing
@@ -30,7 +30,7 @@ is nothing to configure a backend for.
 
 ## AI agent model and key
 
-The `agents` block chooses the AI model and the OpenRouter API key MCIdentitySkill's agent
+The `agents` block chooses the AI model and the OpenRouter API key MCIdentitySkills's agent
 work runs on:
 
 ```yaml
@@ -53,7 +53,7 @@ model per modality. Any other value is used as written: an OpenRouter model id s
 `openrouter/free` for a modality, or an OpenRouter API key for `token`. A blank value
 counts as `global`. Without MCAgents a `global` value is empty.
 
-Other plugins read the resolved pair from `MCIdentitySkillPlugin#getAgentsModel()` and
+Other plugins read the resolved pair from `MCIdentitySkillsPlugin#getAgentsModel()` and
 `#getAgentsToken()`; `#getAgentsSettings()` returns the block as configured. On enable
 the plugin logs `AI agent model: global (MCAgents)` or the explicit model. The key is
 never logged.

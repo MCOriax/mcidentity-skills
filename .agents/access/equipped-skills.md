@@ -1,6 +1,6 @@
 ---
 name: Equipped Skills
-description: The MCIdentitySkill equip model, covering the ten slots, the permanence and no-duplicate rules, and the menu layout shared with MCIdentityRune.
+description: The MCIdentitySkills equip model, covering the ten slots, the permanence and no-duplicate rules, and the menu layout shared with MCIdentityRune.
 tags:
   - agents/domain
   - area/access

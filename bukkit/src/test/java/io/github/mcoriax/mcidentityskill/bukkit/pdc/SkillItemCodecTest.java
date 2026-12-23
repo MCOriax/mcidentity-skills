@@ -6,7 +6,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,10 +38,7 @@ class SkillItemCodecTest {
 
     @BeforeEach
     void setUp() {
-        Plugin plugin = mock(Plugin.class);
-        when(plugin.getName()).thenReturn("MCIdentitySkill");
-
-        keys = new SkillItemKeys(plugin);
+        keys = new SkillItemKeys();
         codec = new SkillItemCodec(keys);
         stored = new HashMap<>();
         item = itemBackedBy(stored);
@@ -185,7 +181,7 @@ class SkillItemCodecTest {
     }
 
     @Test
-    @DisplayName("Every documented key name is namespaced to this plugin")
+    @DisplayName("The keys keep the namespace existing skill items carry, whatever the plugin is called")
     void testKeysAreNamespaced() {
         for (NamespacedKey key : new NamespacedKey[] {keys.skillCode(), keys.profession(),
                 keys.displayName(), keys.skillSkin(), keys.cooldownSeconds()}) {

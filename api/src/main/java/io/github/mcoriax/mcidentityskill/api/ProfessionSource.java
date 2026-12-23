@@ -6,7 +6,7 @@ import java.util.UUID;
 /**
  * Supplies the profession of a player's currently worn profession.
  *
- * <p>This is the whole of what MCIdentitySkill reads from the core MCIdentity
+ * <p>This is the whole of what MCIdentitySkills reads from the core MCIdentity
  * plugin. Keeping it behind a pure Java interface lets the restriction logic be
  * tested without a running server, and keeps the core plugin's types out of the
  * {@code api} and {@code common} modules.</p>

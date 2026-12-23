@@ -15,9 +15,9 @@ No database is required, because the plugin has none.
 
 ## Installing
 
-1. Place `MCIdentitySkill-<version>.jar` into the server's `plugins/` folder,
+1. Place `MCIdentitySkills-<version>.jar` into the server's `plugins/` folder,
    alongside MCIdentity and MythicMobs.
-2. Start the server once. The plugin writes `plugins/MCIdentitySkill/config.yml`
+2. Start the server once. The plugin writes `plugins/MCIdentitySkills/config.yml`
    and then disables itself, because `enable` defaults to `false`.
 3. Set `enable: true` in that file.
 4. Restart the server.
@@ -41,7 +41,7 @@ warning. Every skill cast is refused until MythicMobs is installed.
 ```
 
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
-needed. The universal jar is `platforms/engine/build/libs/MCIdentitySkill-<version>.jar`.
+needed. The universal jar is `platforms/engine/build/libs/MCIdentitySkills-<version>.jar`.
 
 The build compiles against the published MCIdentity and MCLibs libraries from GitHub
 Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token

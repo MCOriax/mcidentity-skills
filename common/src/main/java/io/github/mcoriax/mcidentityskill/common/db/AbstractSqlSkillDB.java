@@ -47,7 +47,7 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
      */
     AbstractSqlSkillDB(int poolSize, String driver, String url, String username, String password,
                        String itemColumnType, String upsertSql) {
-        this.worker = new DatabaseWorker(poolSize, "MCIdentitySkill-" + getClass().getSimpleName(),
+        this.worker = new DatabaseWorker(poolSize, "MCIdentitySkills-" + getClass().getSimpleName(),
                 LOGGER, SQLException.class);
         this.url = url;
         this.username = username;

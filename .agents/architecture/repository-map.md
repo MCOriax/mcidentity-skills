@@ -1,11 +1,11 @@
 ---
 name: Repository Map
-description: Orientation for MCIdentitySkill, covering the modules, where the main classes live, the commands, the entry points and the tests.
+description: Orientation for MCIdentitySkills, covering the modules, where the main classes live, the commands, the entry points and the tests.
 tags:
   - agents/domain
   - area/architecture
 related:
-  - "[Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md)"
+  - "[Build and Test MCIdentitySkills](../skills/build-and-test/SKILL.md)"
 source-paths:
   - settings.gradle
   - platforms/
@@ -23,14 +23,14 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | `api` | `ProfessionSource`, `SkillAccessPolicy`, `db/IMCIdentitySkillDB`, and the models `SkillData`, `SkillAccess`, `SkillAccessResult`, `ActiveProfession`. |
 | `common` | `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `SkillStorageFactory`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
 | `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool` on `OwnSkillsTool`, and the `SkillToolPort` they read through. Shaded, not published. |
-| `bukkit` | `MCIdentitySkillPlugin`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/` (`SkillMenu`, `SkillGuiLayout`), `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `SkillMessages`, `EquipResultMessages`), `bridge/mcagents/BukkitSkillToolPort`. |
+| `bukkit` | `MCIdentitySkillsPlugin`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/` (`SkillMenu`, `SkillGuiLayout`), `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `SkillMessages`, `EquipResultMessages`), `bridge/mcagents/BukkitSkillToolPort`. |
 | `platforms:engine` | `plugin.yml`, `config.yml` and the universal jar. No Java. |
 
-Build and test commands are in [Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
+Build and test commands are in [Build and Test MCIdentitySkills](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
 ## Entry points
 
-* Runtime: `MCIdentitySkillPlugin`, the `main` in
+* Runtime: `MCIdentitySkillsPlugin`, the `main` in
   `platforms/engine/src/main/resources/plugin.yml`.
 * Command: `/skill` opens the menu; admins use `info`, `equip`, `give` and `clear`. Nodes
   under `mcoriax.mcidentity.skill.*`.

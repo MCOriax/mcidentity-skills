@@ -18,7 +18,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Prerequisites
 
 - Owner approval for the version change ([[repository-rules]]).
-- A green `./gradlew build` ([Build and Test MCIdentitySkill](../build-and-test/SKILL.md)).
+- A green `./gradlew build` ([Build and Test MCIdentitySkills](../build-and-test/SKILL.md)).
 
 ## Steps
 

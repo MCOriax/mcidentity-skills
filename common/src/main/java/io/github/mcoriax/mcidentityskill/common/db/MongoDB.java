@@ -27,7 +27,7 @@ public class MongoDB implements IMCIdentitySkillDB {
 
     private final MongoClient client;
     private final MongoCollection<Document> equipped;
-    private final DatabaseWorker worker = new DatabaseWorker(4, "MCIdentitySkill-MongoDB",
+    private final DatabaseWorker worker = new DatabaseWorker(4, "MCIdentitySkills-MongoDB",
             Logger.getLogger(MongoDB.class.getName()), RuntimeException.class);
 
     /**

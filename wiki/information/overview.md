@@ -9,7 +9,7 @@
 | **Platform** | [github.com](https://github.com) |
 | **Organization** | [MCOriax](https://github.com/MCOriax) |
 | **Repository** | [mcidentity-skill](https://github.com/MCOriax/mcidentity-skill) |
-| **Website** | [mcoriax.github.io](https://mcoriax.github.io/) |
+| **Website** | [mcengine.github.io/mcoriax/extension/skills](https://mcengine.github.io/mcoriax/extension/skills/) |
 
 A standalone add-on plugin that adds profession-restricted skill items on top of
 the core [MCIdentity](https://github.com/MCOriax/mcidentity) plugin. It supports
@@ -17,7 +17,7 @@ the core [MCIdentity](https://github.com/MCOriax/mcidentity) plugin. It supports
 
 ## What the plugin does
 
-`MCIdentitySkill` owns everything about **skill items**: how they are created, how
+`MCIdentitySkills` owns everything about **skill items**: how they are created, how
 their data is carried, and who is allowed to hold and cast them. It is
 deliberately narrow — the core `MCIdentity` plugin keeps identity, stats, and
 session management, and this add-on adds nothing to that data model.

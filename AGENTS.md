@@ -11,7 +11,7 @@ updated: 2026-12-22
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mcidentity-skill` builds MCIdentitySkill, an add-on to the MCIdentity core plugin. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
+`mcidentity-skill` builds MCIdentitySkills, an add-on to the MCIdentity core plugin. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
 
 ## Tech Stack
 
@@ -84,7 +84,7 @@ updated: 2026-12-22
 
 ## Skills
 
-- [Build and Test MCIdentitySkill](.agents/skills/build-and-test/SKILL.md): build, test, jar
+- [Build and Test MCIdentitySkills](.agents/skills/build-and-test/SKILL.md): build, test, jar
 - [Implement a Feature](.agents/skills/feature-implementation-steps/SKILL.md): layer by layer
 - [Add a PDC Field](.agents/skills/add-pdc-field/SKILL.md): extend the item layout
 - [Create a Skill Item](.agents/skills/create-skill-item/SKILL.md): build a restricted item
