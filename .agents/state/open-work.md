@@ -10,8 +10,10 @@ updated: 2026-12-22
 
 ## In Progress
 
-- [ ] Optimize the plugin and release 0.10.0: evidence: [[2026-12-22-optimize-plugin]]
+No work is in progress.
 
 ## Planned
 
-No planned work is recorded in the repository. No `TODO`, `FIXME`, `HACK` or `@Deprecated` markers exist in the Java, Gradle or workflow files.
+- [ ] Raise the length limit of a stored skill item in the central server: evidence: [[known-issues#^central-skill-item-limit]]
+
+No `TODO`, `FIXME`, `HACK` or `@Deprecated` markers exist in the Java, Gradle or workflow files.

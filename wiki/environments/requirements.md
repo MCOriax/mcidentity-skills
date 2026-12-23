@@ -9,10 +9,6 @@ What `MCIdentitySkills` must do, and what it must deliberately not do.
 items**: items that cast a MythicMobs skill and that only one profession may
 hold and use.
 
-The skill system used to live inside the core plugin, backed by an abilities
-table in its database. It has been split out, and the storage went with it: the
-core plugin now focuses purely on professions and stats.
-
 ## Functional requirements
 
 | # | Requirement |
@@ -35,7 +31,7 @@ core plugin now focuses purely on professions and stats.
 
 | # | Requirement |
 |---|---|
-| N1 | The database stores equipped-slot assignments only. No skills registry table exists, and a skill item's own data still lives in its persistent data container. |
+| N1 | The database stores equipped slots only; a skill item's own data lives in its persistent data container. |
 | N2 | No skill behaviour is implemented here; MythicMobs owns all of it. |
 | N3 | Restriction checks never block a game or region thread. |
 | N4 | Restriction logic is pure Java and unit-testable without a running server. |

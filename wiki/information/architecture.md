@@ -16,11 +16,9 @@ packages sit under `io.github.mcoriax.mcidentityskill`.
 
 ## Storage architecture
 
-**There is none.** This is the defining property of the plugin.
-
-Every skill item carries its own data in the Minecraft `ItemStack` Persistent
-Data Container. There is no abilities table, no skills table, no schema, no
-migration, and no cache of skill records keyed by player.
+A skill item carries its own data in the Minecraft `ItemStack` Persistent Data
+Container. The database holds one table, which item a player has equipped in which
+slot; see [Equipped Skill Storage](../reference/equipped-skill-storage.md).
 
 ```text
    ┌──────────────────────────────┐
@@ -36,8 +34,7 @@ migration, and no cache of skill records keyed by player.
 Consequences worth designing around:
 
 * The item is the record. Trading, dropping, or storing the item moves its data
-  with it, and no row can be orphaned by a destroyed or duplicated item.
-* Nothing needs loading at enable time, so the plugin has no cold-boot window.
+  with it.
 * A skill item is not "registered" anywhere. An item is a skill item exactly
   when its PDC says so.
 

@@ -95,8 +95,7 @@ still creates the item — the skill may be defined in a pack that loads later.
 
 ## `/skill info`
 
-Because there is no database, reading the item is the only way to see a skill's
-data. `/skill info` is that read, made visible:
+Reading the item is the only way to see a skill's data. `/skill info` is that read, made visible:
 
 ```text
 [Skill] Skill item stored on this player_head:
@@ -109,6 +108,4 @@ data. `/skill info` is that read, made visible:
 ## What has no command
 
 There is no command to list every skill item on the server, or to look up which
-skills a player owns. Those questions have no answer in this architecture: a
-player owns exactly the skill items in their inventory, and the way to find them
-is to look at the items.
+skill items a player carries: the way to find them is to look at the items.

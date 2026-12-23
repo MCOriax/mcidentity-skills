@@ -38,15 +38,3 @@ this" would invert the restriction the plugin exists to enforce.
 An item carrying **none** of these keys is an ordinary item. The plugin has no
 opinion about it and never blocks it.
 
-## What this replaces
-
-The skill system previously lived in the core MCIdentity plugin, backed by an
-abilities table in its database. That table is gone. Consequences worth knowing:
-
-* Skill items are ordinary items. They can be traded, dropped, stored in a
-  chest, or carried between worlds, and their data goes with them.
-* No row can be orphaned by a duplicated or destroyed item, and no lookup can
-  disagree with what the player is holding.
-* There is nothing to load at startup and nothing to migrate on upgrade.
-* There is no way to ask "which skills does this player own" except by looking
-  at their items — which is the same question, asked honestly.
