@@ -1,7 +1,7 @@
 # AI Tools (MCAgents)
 
 When the [MCAgents](https://github.com/MCPaimon/mcagents) plugin is installed,
-MCIdentitySkill registers two read-only tools with it, so a player can ask the AI
+MCIdentitySkills registers two read-only tools with it, so a player can ask the AI
 about their own skills in plain language.
 
 MCAgents is **optional**. It is declared as a `softdepend`: without it the add-on

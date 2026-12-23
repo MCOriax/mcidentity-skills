@@ -39,7 +39,7 @@ import java.util.List;
  * <p>No signature or field may make the server load a class of the MCIdentity
  * plugin before {@link #onEnable()} has checked its version.</p>
  */
-public class MCIdentitySkillPlugin extends JavaPlugin {
+public class MCIdentitySkillsPlugin extends JavaPlugin {
 
     /**
      * A class only MCIdentity 6.0.0 and newer have.
@@ -76,7 +76,7 @@ public class MCIdentitySkillPlugin extends JavaPlugin {
             return;
         }
         startServices(scheduler);
-        getLogger().info("MCIdentitySkillPlugin has been enabled!");
+        getLogger().info("MCIdentitySkillsPlugin has been enabled!");
     }
 
     @Override
@@ -87,7 +87,7 @@ public class MCIdentitySkillPlugin extends JavaPlugin {
         if (storage != null) {
             storage.shutdown();
         }
-        getLogger().info("MCIdentitySkillPlugin has been disabled!");
+        getLogger().info("MCIdentitySkillsPlugin has been disabled!");
     }
 
     /**
@@ -127,7 +127,7 @@ public class MCIdentitySkillPlugin extends JavaPlugin {
                     + " but skill items cannot be cast until it is installed.");
         }
         ProfessionSource professions = playerUuid -> MCIdentityManager.getActiveProfession(playerUuid);
-        SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys(this));
+        SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys());
         MythicSkillCaster caster = new MythicSkillCaster(getLogger(),
                 () -> getServer().getPluginManager().isPluginEnabled(MYTHICMOBS));
         MCIdentitySkillService skills = new MCIdentitySkillService(this, codec,

@@ -8,7 +8,7 @@ import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Base class for all MCIdentitySkill related events. Every one can be cancelled with a reason.
+ * Base class for all MCIdentitySkills related events. Every one can be cancelled with a reason.
  * Supports Folia's asynchronous execution context.
  */
 public abstract class MCIdentitySkillEvent extends Event implements Cancellable {

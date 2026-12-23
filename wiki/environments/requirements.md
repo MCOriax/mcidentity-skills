@@ -1,10 +1,10 @@
 # Requirements
 
-What `MCIdentitySkill` must do, and what it must deliberately not do.
+What `MCIdentitySkills` must do, and what it must deliberately not do.
 
 ## Purpose
 
-`MCIdentitySkill` is a standalone add-on to the core
+`MCIdentitySkills` is a standalone add-on to the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin. It adds **skill
 items**: items that cast a MythicMobs skill and that only one profession may
 hold and use.

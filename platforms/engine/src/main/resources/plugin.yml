@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-main: io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillPlugin
+main: io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillsPlugin
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
@@ -38,7 +38,7 @@ libraries:
 
 permissions:
   mcoriax.mcidentity.skill.tool.*:
-    description: Every MCIdentitySkill AI tool every player may use. MCAgents only offers a player the tools they are OP for or hold the node of.
+    description: Every MCIdentitySkills AI tool every player may use. MCAgents only offers a player the tools they are OP for or hold the node of.
     default: true
     children:
       mcoriax.mcidentity.skill.tool.get_my_equipped_skills: true

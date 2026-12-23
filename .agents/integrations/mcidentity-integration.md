@@ -1,6 +1,6 @@
 ---
 name: MCIdentity Integration
-description: What MCIdentitySkill reads from the core MCIdentity plugin, how the lookup is bound, and the core artifacts it compiles against.
+description: What MCIdentitySkills reads from the core MCIdentity plugin, how the lookup is bound, and the core artifacts it compiles against.
 tags:
   - agents/domain
   - area/integrations
@@ -23,7 +23,7 @@ currently wears.
 
 * `api/ProfessionSource` is the pure-Java contract; `api` and `common` never name an
   MCIdentity type.
-* `MCIdentitySkillPlugin` binds it to `MCIdentityManager.getActiveProfession(UUID)`, a
+* `MCIdentitySkillsPlugin` binds it to `MCIdentityManager.getActiveProfession(UUID)`, a
   synchronous RAM-only lookup that returns empty when the player has no active session,
   which denies.
 * Never read or write MCIdentity's database, config or item formats.

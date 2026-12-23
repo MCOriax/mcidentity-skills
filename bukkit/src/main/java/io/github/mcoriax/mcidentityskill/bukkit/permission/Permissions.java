@@ -1,7 +1,7 @@
 package io.github.mcoriax.mcidentityskill.bukkit.permission;
 
 /**
- * Every permission node MCIdentitySkill declares, in one place.
+ * Every permission node MCIdentitySkills declares, in one place.
  *
  * <p>The nodes are namespaced under {@code mcoriax.mcidentity.skill} so all of the
  * MCIdentity plugins sit under one prefix a server owner can grant or revoke as

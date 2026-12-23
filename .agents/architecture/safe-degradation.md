@@ -1,6 +1,6 @@
 ---
 name: Safe Degradation
-description: How MCIdentitySkill fails, with restriction checks failing closed and skill casts and storage failing soft.
+description: How MCIdentitySkills fails, with restriction checks failing closed and skill casts and storage failing soft.
 tags:
   - agents/domain
   - area/architecture

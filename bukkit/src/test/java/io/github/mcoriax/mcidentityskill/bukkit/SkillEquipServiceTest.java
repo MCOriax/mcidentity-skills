@@ -9,7 +9,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.DisplayName;
@@ -118,9 +117,7 @@ class SkillEquipServiceTest {
      * @return The codec under test.
      */
     private static SkillItemCodec codec() {
-        Plugin plugin = mock(Plugin.class);
-        when(plugin.getName()).thenReturn("MCIdentitySkill");
-        return new SkillItemCodec(new SkillItemKeys(plugin));
+        return new SkillItemCodec(new SkillItemKeys());
     }
 
     /**
@@ -134,9 +131,7 @@ class SkillEquipServiceTest {
      */
     private static ItemStack itemWithCode(String skillCode) {
         Map<NamespacedKey, Object> backing = new HashMap<>();
-        Plugin plugin = mock(Plugin.class);
-        when(plugin.getName()).thenReturn("MCIdentitySkill");
-        SkillItemKeys keys = new SkillItemKeys(plugin);
+        SkillItemKeys keys = new SkillItemKeys();
         if (skillCode != null) {
             backing.put(keys.skillCode(), skillCode);
             backing.put(keys.profession(), "miner");

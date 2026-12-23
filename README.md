@@ -1,4 +1,4 @@
-# MCOriax Identity Skill Plugin
+# MCIdentitySkills
 
 A standalone add-on that adds profession-restricted skill items on top of the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
@@ -38,7 +38,7 @@ Start here:
 - [PDC Layout](wiki/reference/pdc.md) — the exact keys and types on a skill item.
 - [Installation](wiki/environments/installation.md) — installing and building.
 
-The project website is <https://mcoriax.github.io/>.
+The website page is <https://mcengine.github.io/mcoriax/extension/skills/>.
 
 ## Working with agents
 

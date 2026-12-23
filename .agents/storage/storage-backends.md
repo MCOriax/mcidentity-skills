@@ -1,6 +1,6 @@
 ---
 name: Storage Backends
-description: The MCIdentitySkill database backends behind IMCIdentitySkillDB, how one is selected, and how they fail.
+description: The MCIdentitySkills database backends behind IMCIdentitySkillDB, how one is selected, and how they fail.
 tags:
   - agents/domain
   - area/storage

@@ -7,7 +7,7 @@ loads and writes its data folder, but no skill can be cast.
 ## The boundary
 
 ```text
-   MCIdentitySkill                       MythicMobs
+   MCIdentitySkills                      MythicMobs
    ────────────────                      ──────────
    reads skill_code from the item  ──▶   resolves the skill
    checks the holder's profession        runs damage, targeting,

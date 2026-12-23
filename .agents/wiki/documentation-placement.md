@@ -1,6 +1,6 @@
 ---
 name: Documentation Placement
-description: Which wiki page in MCIdentitySkill documents which surface, and the placement rules specific to this repository.
+description: Which wiki page in MCIdentitySkills documents which surface, and the placement rules specific to this repository.
 tags:
   - agents/domain
   - area/wiki
@@ -9,7 +9,7 @@ related:
 source-paths:
   - wiki/
   - README.md
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Documentation Placement
