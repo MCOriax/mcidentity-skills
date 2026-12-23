@@ -22,18 +22,14 @@ Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depe
 // build.gradle
 dependencies {
     // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.1.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.1.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.10.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.10.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.10.0'
 }
 ```
 
-> **Changed:** these artifactIds used to be the bare module names `api`,
-> `common`, and `bukkit`. Every plugin in the `io.github.mcoriax` group published
-> under those same coordinates, so nothing could depend on the core plugin and an
-> add-on at once. The artifactId now matches the jar file name — for example
-> `mcidentity-skill-api-0.1.0.jar` resolves as
-> `io.github.mcoriax:mcidentity-skill-api`.
+The API types arrive with `mcidentity-skill-common`. Compiling against
+`mcidentity-skill-bukkit` also needs the MCLibs and MCIdentity libraries.
 
 ## Contracts
 
@@ -45,6 +41,7 @@ dependencies {
 | `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
 | `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |
 | `DefaultSkillAccessPolicy` | `common` | The profession restriction itself, in pure Java. |
+| `IMCIdentitySkillDB` | `api` | The storage of equipped skills. `SkillStorageFactory` in `common` creates one. |
 | `SkillItemCodec` | `bukkit` | Reads and writes skill data on an `ItemStack`. |
 
 ## Events
@@ -71,8 +68,7 @@ set a cancel reason and the player is told it.
 
 ## What the API does not offer
 
-* No lookup of "which skills does this player own". That question has no answer
-  in this architecture — a player owns exactly the skill items in their
-  inventory, and the way to find them is to read the items.
+* No lookup of the skill items a player carries. The way to find them is to read the
+  items in the inventory.
 * No way to bypass the profession restriction.
 * No skill execution API. Casting is MythicMobs' surface, not this plugin's.

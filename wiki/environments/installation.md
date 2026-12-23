@@ -11,7 +11,8 @@
 * **MCAgents** — optional. When present, the plugin registers read-only AI tools
   with it; see [AI Tools](../reference/ai-tools.md).
 
-No database is required, because the plugin has none.
+No database server is required: equipped skills go to a local SQLite file unless
+`database.type` names another storage.
 
 ## Installing
 
@@ -24,6 +25,9 @@ No database is required, because the plugin has none.
 
 The same universal jar runs on all three platforms; the server type is detected
 at enable time.
+
+Upgrading from MCIdentitySkill 0.9.1 or older: follow the
+[0.10.0 changelog](../logs/0/10/0/CHANGELOG.md), because the data folder has a new name.
 
 ## What happens if a dependency is missing
 

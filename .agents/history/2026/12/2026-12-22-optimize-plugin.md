@@ -9,7 +9,7 @@ date: 2026-12-22
 
 # Optimize Plugin
 
-**Status:** in progress
+**Status:** done
 
 ## Goal
 
@@ -55,3 +55,8 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - `/skill give` told the target, not the sender, about problems, lost an item that did not fit, and touched the target's inventory off its thread on Folia.
 - `IMCIdentitySkillDB#setEquippedSkill` became `equipSkill`, which answers whether the slot was free.
 - The tests for two equips at once, the profession, hidden storage failures and the `/skill give` answers failed on the behaviour before this branch. No server, MongoDB, MySQL or PostgreSQL was available, so those paths are compiled only.
+
+### Task 5: release/0.10.0
+
+- `project-version` is 0.10.0, with `wiki/logs/0/10/0/CHANGELOG.md`. The wiki pages that said the plugin has no storage now describe the equipped-skill storage.
+- `./gradlew build` passes. Not run on a live server.

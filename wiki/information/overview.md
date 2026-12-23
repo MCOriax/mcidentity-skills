@@ -24,11 +24,10 @@ session management, and this add-on adds nothing to that data model.
 
 ## The two decisions that define the plugin
 
-**1. Skill data lives on the item, not in a database.**
+**1. A skill's data lives on the item.**
 
 Every skill item stores its own data in the Minecraft `ItemStack` **Persistent
-Data Container (PDC)**. There is no abilities table, no skills table, no schema,
-and no migration. The item *is* the record: trade it, drop it, or move it between
+Data Container (PDC)**. The item *is* the record: trade it, drop it, or move it between
 worlds and its data travels with it. See [PDC layout](../reference/pdc.md).
 
 **2. A skill item is bound to one profession.**
@@ -40,10 +39,8 @@ matches it. See
 
 ## Consequences
 
-Because the item is the record, this plugin has properties the sibling add-ons do
-not:
-
-* No storage backend to configure and no schema to migrate.
+* The database only holds which item a player has equipped in which slot; see
+  [Equipped Skill Storage](../reference/equipped-skill-storage.md).
 * Items already in the wild carry the current PDC layout, so **layout changes are
   the highest-risk change in this repository** — old items must keep working.
 * Item data is authored by whoever holds the item, so it is **untrusted input**

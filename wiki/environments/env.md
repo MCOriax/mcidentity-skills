@@ -1,7 +1,7 @@
 # Environment & Configuration
 
-The plugin connects to nothing at runtime: no database, no REST API, no
-telemetry. It therefore has no runtime environment variables and no secrets.
+The plugin reads its settings from `config.yml` only. Environment variables are used by
+the build.
 
 ## Build and release environment variables
 
@@ -25,8 +25,11 @@ Written to `plugins/MCIdentitySkills/config.yml` on first start.
 enable: false
 ```
 
-There is deliberately no storage section. Skill data lives on the item, so there
-is nothing to configure a backend for.
+`database.type` selects where equipped skills are stored: `sqlite` (default), `mysql`,
+`postgresql`, `mongodb` or `central`. Each type except `central` reads the block of its own
+name under `database`; `central` reads `central_server`. An unknown type, or a
+`central_server.url` that does not start with `http://` or `https://`, disables the plugin
+with a message. See [Equipped Skill Storage](../reference/equipped-skill-storage.md).
 
 ## AI agent model and key
 

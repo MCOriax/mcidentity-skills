@@ -4,13 +4,14 @@ A standalone add-on that adds profession-restricted skill items on top of the co
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
-Two decisions define the plugin: skill data lives on the item's Persistent Data
-Container rather than in a database, and every skill item is bound to exactly one
-profession.
+Two decisions define the plugin: a skill's data lives on the item's Persistent Data
+Container, and every skill item is bound to exactly one profession.
 
 ## Key features
 
-- Skill data carried in the `ItemStack` PDC — no table, no schema, no migration.
+- Skill data carried in the `ItemStack` PDC.
+- Ten permanent skill slots per player, stored in SQLite, MySQL, PostgreSQL, MongoDB or
+  on the central server.
 - Items are usable only while the holder's worn profession matches the item's
   profession.
 - Skill casting through MythicMobs, confined behind a single bridge.
@@ -25,26 +26,24 @@ profession.
 ./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCIdentity and restart.
+Put the jar from `platforms/engine/build/libs/` into `plugins/` with MCLibs 0.1.0 or newer
+and MCIdentity 6.0.0 or newer, and restart. See
+[Installation](wiki/environments/installation.md).
 
 ## Documentation
-
-The full map is [`.agents/index/project-wiki-index.md`](.agents/index/project-wiki-index.md).
-
-Start here:
 
 - [Project Overview](wiki/information/overview.md) — the two decisions that
   define the plugin.
 - [PDC Layout](wiki/reference/pdc.md) — the exact keys and types on a skill item.
+- [Equipped Skill Storage](wiki/reference/equipped-skill-storage.md) — the table and the backends.
+- [Commands](wiki/reference/commands.md) — `/skill` and the permission nodes.
 - [Installation](wiki/environments/installation.md) — installing and building.
 
 The website page is <https://mcengine.github.io/mcoriax/extension/skills/>.
 
 ## Working with agents
 
-[`AGENTS.md`](AGENTS.md) is the entry point for agents working in this repository. The
-shared conventions it routes to are served by the `lxagents-agents-base` MCP connector and
-are not copied into this repository.
+[`AGENTS.md`](AGENTS.md) is the entry point for agents working in this repository.
 
 ## License
 
