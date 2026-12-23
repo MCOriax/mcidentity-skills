@@ -4,13 +4,11 @@ import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService.EquipResult;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
- * Applies an equip outcome on the player's thread: consumes the held item when
- * it was stored, and tells the player what happened.
+ * Tells a player how an equip ended.
  *
  * <p>Shared by the menu click and {@code /skill equip}, so both surfaces answer
  * every outcome the same way. Only the duplicate-skill refusal is worded per
@@ -22,20 +20,17 @@ public final class EquipResultMessages {
     }
 
     /**
-     * Applies the outcome. Must run on the thread that owns the player.
+     * Tells the player the outcome.
      *
      * @param player           The player who equipped.
-     * @param held             The item that was offered for the slot.
      * @param slot             The skill slot number.
      * @param result           The outcome.
      * @param duplicateMessage The refusal shown for {@link EquipResult#DUPLICATE_SKILL}.
      * @return True when the skill was equipped.
      */
-    public static boolean apply(Player player, ItemStack held, int slot, EquipResult result,
-                                String duplicateMessage) {
+    public static boolean send(Player player, int slot, EquipResult result, String duplicateMessage) {
         switch (result) {
             case EQUIPPED -> {
-                held.setAmount(held.getAmount() - 1);
                 CHAT.info(player, "Skill equipped into slot " + slot
                         + ". Equipped skills are permanent.");
                 return true;
@@ -51,6 +46,12 @@ public final class EquipResultMessages {
                     "Your base " + ActiveProfession.BASE_PROFESSION
                             + " profession cannot equip skills. Wear another profession first.");
             case UNREADABLE_ITEM -> CHAT.error(player, "That item could not be stored.");
+            case ITEM_MOVED -> CHAT.error(player,
+                    "Keep the skill item in your main hand until it is equipped.");
+            case BUSY -> CHAT.error(player, "Your last skill is still being equipped. Try again in a moment.");
+            case STORAGE_FAILED -> CHAT.error(player,
+                    "The skill could not be equipped right now. You keep the item.");
+            case WRONG_PROFESSION -> { }
         }
         return false;
     }

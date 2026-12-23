@@ -2,10 +2,10 @@ package io.github.mcoriax.mcidentityskill.common.central;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import io.github.mcoriax.mcidentity.common.central.CentralStorageClient;
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -38,21 +38,42 @@ public class MCIdentitySkillCentralServer implements IMCIdentitySkillDB {
 
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
-        return http.read(slots(playerUuid), Collections.emptyMap(), json -> {
+        return send("GET", slots(playerUuid), null).thenApply(reply -> {
             Map<Integer, String> slots = new HashMap<>();
-            for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject().entrySet()) {
+            for (Map.Entry<String, JsonElement> entry
+                    : JsonParser.parseString(reply).getAsJsonObject().entrySet()) {
                 slots.put(Integer.valueOf(entry.getKey()), entry.getValue().getAsString());
             }
             return slots;
         });
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>The server has no "only when free" request, so the slot is read first. Two
+     * game servers equipping the same player at the same moment are not told apart.</p>
+     */
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
-        JsonObject body = new JsonObject();
-        // An explicit null clears the slot.
-        body.addProperty("skillItem", skillItem);
-        return http.write("PUT", slots(playerUuid) + "/" + slot, body);
+    public CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem) {
+        return getEquippedSkills(playerUuid).thenCompose(equipped -> {
+            if (equipped.containsKey(slot)) {
+                return CompletableFuture.completedFuture(false);
+            }
+            JsonObject body = new JsonObject();
+            body.addProperty("skillItem", skillItem);
+            return send("PUT", slots(playerUuid) + "/" + slot, body).thenApply(ignored -> true);
+        });
+    }
+
+    /** Fails on a refused request, unlike the client's own read and write, which only log it. */
+    private CompletableFuture<String> send(String method, String path, JsonObject body) {
+        return http.send(method, path, body).thenApply(response -> {
+            if (response.statusCode() / 100 != 2) {
+                throw new IllegalStateException(method + " " + path + " answered HTTP " + response.statusCode());
+            }
+            return response.body();
+        });
     }
 
     @Override

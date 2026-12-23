@@ -3,12 +3,12 @@ package io.github.mcoriax.mcidentityskill.common.db;
 import io.github.mcoriax.mcidentity.common.db.DatabaseWorker;
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -19,7 +19,7 @@ import java.util.logging.Logger;
  * The equipped-skill storage shared by every SQL dialect.
  *
  * <p>A dialect supplies only its driver, its connection details, the column type
- * that holds a serialised item, and its upsert statement. Every value is bound,
+ * that holds a serialised item, and its insert statement. Every value is bound,
  * never formatted into a statement.</p>
  */
 abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
@@ -31,7 +31,7 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     private final String username;
     private final String password;
     private final String itemColumnType;
-    private final String upsertSql;
+    private final String insertSql;
 
     /**
      * Creates the shared storage.
@@ -42,18 +42,19 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
      * @param username       The database user, or null when the database has none.
      * @param password       The password, or null when the database has none.
      * @param itemColumnType The column type for a serialised item, which runs to kilobytes.
-     * @param upsertSql      The dialect's insert-or-replace statement, bound with
+     * @param insertSql      The dialect's insert that skips a taken slot, bound with
      *                       player_uuid, skill_item and slot_number.
      */
     AbstractSqlSkillDB(int poolSize, String driver, String url, String username, String password,
-                       String itemColumnType, String upsertSql) {
+                       String itemColumnType, String insertSql) {
+        // JDBC never throws the handled type, so every failure reaches the caller.
         this.worker = new DatabaseWorker(poolSize, "MCIdentitySkills-" + getClass().getSimpleName(),
-                LOGGER, SQLException.class);
+                LOGGER, IOException.class);
         this.url = url;
         this.username = username;
         this.password = password;
         this.itemColumnType = itemColumnType;
-        this.upsertSql = upsertSql;
+        this.insertSql = insertSql;
         try {
             Class.forName(driver);
         } catch (ClassNotFoundException e) {
@@ -78,7 +79,7 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
 
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
-        return worker.read(Collections.emptyMap(), () -> {
+        return worker.read(null, () -> {
             Map<Integer, String> slots = new HashMap<>();
             try (Connection connection = openConnection();
                  PreparedStatement statement = connection.prepareStatement(
@@ -95,15 +96,8 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     }
 
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
-        return worker.write(() -> {
-            if (skillItem == null) {
-                update("DELETE FROM identity_equipped_skills WHERE player_uuid = ? AND slot_number = ?",
-                        playerUuid.toString(), slot);
-            } else {
-                update(upsertSql, playerUuid.toString(), skillItem, slot);
-            }
-        });
+    public CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem) {
+        return worker.read(false, () -> update(insertSql, playerUuid.toString(), skillItem, slot) > 0);
     }
 
     @Override

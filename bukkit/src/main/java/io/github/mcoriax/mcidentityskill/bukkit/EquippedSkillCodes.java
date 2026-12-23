@@ -1,16 +1,13 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -35,63 +32,41 @@ final class EquippedSkillCodes {
     private final SkillItemCodec codec;
 
     /**
-     * Reaches the thread that owns a player.
+     * @param codec Reads the skill data stored on an item.
      */
-    private final PlatformScheduler scheduler;
-
-    /**
-     * @param codec     Reads the skill data stored on an item.
-     * @param scheduler Reaches the thread that owns a player.
-     */
-    EquippedSkillCodes(SkillItemCodec codec, PlatformScheduler scheduler) {
+    EquippedSkillCodes(SkillItemCodec codec) {
         this.codec = codec;
-        this.scheduler = scheduler;
     }
 
     /**
-     * Whether a player already holds a skill code in one of its slots.
+     * Whether one of the slots already holds a skill code.
      *
      * <p>The slots hold whole items, so answering this means decoding them and
      * reading each one's code — the item is where a skill's code lives, and
-     * nothing else records it. Decoding touches the server's item factory, so it
-     * happens on the thread that owns the player rather than on the storage
-     * thread the read completed on.</p>
+     * nothing else records it. Decoding touches the server's item factory, so call
+     * it on the thread that owns the player.</p>
      *
-     * <p>An entry that cannot be decoded, and a player whose thread has retired,
-     * both count as a match. Neither can be compared, and allowing the equip
-     * would assert the slots differ without having checked.</p>
+     * <p>An entry that cannot be decoded counts as a match. It cannot be compared,
+     * and allowing the equip would assert the slots differ without having
+     * checked.</p>
      *
-     * @param player    The player whose thread owns the decode.
      * @param equipped  Slot number to Base64 skill item.
      * @param skillCode The code being equipped, already normalised.
-     * @return A future completing with true when the skill is already held.
+     * @return True when the skill is already held.
      */
-    CompletableFuture<Boolean> held(Player player, Map<Integer, String> equipped,
-                                                  String skillCode) {
-        if (equipped.isEmpty()) {
-            return CompletableFuture.completedFuture(false);
-        }
-
-        CompletableFuture<Boolean> answer = new CompletableFuture<>();
-        scheduler.runForEntity(player, () -> {
-            for (Map.Entry<Integer, String> entry : equipped.entrySet()) {
-                ItemStack stored;
-                try {
-                    stored = ItemStackSerializer.deserialize(entry.getValue());
-                } catch (IOException | ClassNotFoundException | RuntimeException e) {
-                    LOGGER.log(Level.WARNING, "Equipped skill in slot " + entry.getKey()
-                            + " could not be decoded; refusing the equip", e);
-                    answer.complete(true);
-                    return;
+    boolean held(Map<Integer, String> equipped, String skillCode) {
+        for (Map.Entry<Integer, String> entry : equipped.entrySet()) {
+            try {
+                if (matches(ItemStackSerializer.deserialize(entry.getValue()), skillCode)) {
+                    return true;
                 }
-                if (matches(stored, skillCode)) {
-                    answer.complete(true);
-                    return;
-                }
+            } catch (IOException | ClassNotFoundException | RuntimeException e) {
+                LOGGER.log(Level.WARNING, "Equipped skill in slot " + entry.getKey()
+                        + " could not be decoded; refusing the equip", e);
+                return true;
             }
-            answer.complete(false);
-        }, () -> answer.complete(true));
-        return answer;
+        }
+        return false;
     }
 
     /**
@@ -116,9 +91,16 @@ final class EquippedSkillCodes {
      * @return The lower-cased skill code, or null.
      */
     String codeOf(ItemStack item) {
-        return codec.read(item)
-                .map(SkillData::skillCode)
-                .map(code -> code.trim().toLowerCase(Locale.ROOT))
-                .orElse(null);
+        return codec.read(item).map(EquippedSkillCodes::codeOf).orElse(null);
+    }
+
+    /**
+     * The normalised code of a skill.
+     *
+     * @param skill The skill.
+     * @return The lower-cased skill code.
+     */
+    static String codeOf(SkillData skill) {
+        return skill.skillCode().trim().toLowerCase(Locale.ROOT);
     }
 }

@@ -14,8 +14,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutionException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -44,6 +47,11 @@ class MCIdentitySkillCentralServerTest {
     private final ConcurrentLinkedQueue<CapturedRequest> requests = new ConcurrentLinkedQueue<>();
 
     /**
+     * Whether the stub answers every request with 400.
+     */
+    private volatile boolean refuse;
+
+    /**
      * Client under test, pointed at the stub server.
      */
     private MCIdentitySkillCentralServer client;
@@ -60,7 +68,7 @@ class MCIdentitySkillCentralServerTest {
             String path = exchange.getRequestURI().getPath();
             requests.add(new CapturedRequest(exchange.getRequestMethod(), path, body));
             String response = respond(exchange.getRequestMethod(), path);
-            int status = path.equals("/health") || !response.isEmpty() ? 200 : 204;
+            int status = refuse ? 400 : path.equals("/health") || !response.isEmpty() ? 200 : 204;
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(status, status == 204 ? -1 : bytes.length);
             if (status != 204) {
@@ -121,9 +129,29 @@ class MCIdentitySkillCentralServerTest {
         UUID identity = UUID.randomUUID();
         assertEquals(Map.of(1, "U0tJTEw="), client.getEquippedSkills(identity).get());
 
-        client.setEquippedSkill(identity, 2, null).get();
+        assertTrue(client.equipSkill(identity, 2, "U0tJTEwy").get());
         CapturedRequest put = first("PUT");
         assertEquals("/v1/identities/" + identity + "/skills/2", put.path());
-        assertTrue(JsonParser.parseString(put.body()).getAsJsonObject().get("skillItem").isJsonNull());
+        assertEquals("U0tJTEwy", JsonParser.parseString(put.body()).getAsJsonObject().get("skillItem").getAsString());
+    }
+
+    /**
+     * A slot the server already holds is never written.
+     * @throws Exception On a transport failure.
+     */
+    @Test
+    void filledSlotIsNotWritten() throws Exception {
+        assertFalse(client.equipSkill(UUID.randomUUID(), 1, "U0tJTEwy").get());
+        assertTrue(requests.stream().noneMatch(r -> r.method().equals("PUT")));
+    }
+
+    /**
+     * A refused request reaches the caller instead of looking like an answer.
+     */
+    @Test
+    void refusedRequestsFail() {
+        refuse = true;
+        assertThrows(ExecutionException.class, () -> client.getEquippedSkills(UUID.randomUUID()).get());
+        assertThrows(ExecutionException.class, () -> client.equipSkill(UUID.randomUUID(), 2, "U0tJTEwy").get());
     }
 }

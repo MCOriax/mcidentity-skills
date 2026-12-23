@@ -18,7 +18,7 @@ public class MySQLDB extends AbstractSqlSkillDB {
         super(4, "com.mysql.cj.jdbc.Driver", "jdbc:mysql://" + host + ":" + port + "/" + database
                         + "?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8",
                 username, password, "LONGTEXT",
-                "INSERT INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
-                        + "VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE skill_item = VALUES(skill_item)");
+                "INSERT IGNORE INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
+                        + "VALUES (?, ?, ?)");
     }
 }

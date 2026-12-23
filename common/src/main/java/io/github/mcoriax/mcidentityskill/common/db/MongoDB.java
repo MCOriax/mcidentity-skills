@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskill.common.db;
 
+import com.mongodb.ErrorCategory;
+import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
@@ -10,7 +12,7 @@ import io.github.mcoriax.mcidentity.common.db.DatabaseWorker;
 import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 import org.bson.Document;
 
-import java.util.Collections;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -27,8 +29,9 @@ public class MongoDB implements IMCIdentitySkillDB {
 
     private final MongoClient client;
     private final MongoCollection<Document> equipped;
+    // The driver never throws the handled type, so every failure reaches the caller.
     private final DatabaseWorker worker = new DatabaseWorker(4, "MCIdentitySkills-MongoDB",
-            Logger.getLogger(MongoDB.class.getName()), RuntimeException.class);
+            Logger.getLogger(MongoDB.class.getName()), IOException.class);
 
     /**
      * Creates the storage.
@@ -52,7 +55,7 @@ public class MongoDB implements IMCIdentitySkillDB {
 
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
-        return worker.read(Collections.emptyMap(), () -> {
+        return worker.read(null, () -> {
             Map<Integer, String> slots = new HashMap<>();
             Document player = equipped.find(Filters.eq("_id", playerUuid.toString())).first();
             if (player != null && player.get(SLOTS_FIELD) instanceof Document stored) {
@@ -67,13 +70,23 @@ public class MongoDB implements IMCIdentitySkillDB {
     }
 
     @Override
-    public CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem) {
+    public CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem) {
         // One field rather than the whole sub-document, so a concurrent write to
         // another slot cannot be lost.
         String field = SLOTS_FIELD + "." + slot;
-        return worker.write(() -> equipped.updateOne(Filters.eq("_id", playerUuid.toString()),
-                skillItem == null ? Updates.unset(field) : Updates.set(field, skillItem),
-                new UpdateOptions().upsert(skillItem != null)));
+        return worker.read(false, () -> {
+            try {
+                equipped.updateOne(Filters.and(Filters.eq("_id", playerUuid.toString()), Filters.exists(field, false)),
+                        Updates.set(field, skillItem), new UpdateOptions().upsert(true));
+                return true;
+            } catch (MongoWriteException e) {
+                // A taken slot does not match, so the upsert tries to insert the player again.
+                if (e.getError().getCategory() == ErrorCategory.DUPLICATE_KEY) {
+                    return false;
+                }
+                throw e;
+            }
+        });
     }
 
     @Override

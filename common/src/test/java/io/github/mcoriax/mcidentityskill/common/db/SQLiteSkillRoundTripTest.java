@@ -8,6 +8,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletionException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,7 +48,7 @@ class SQLiteSkillRoundTripTest {
     @DisplayName("An equipped skill item reads back byte for byte")
     void testRoundTrip() {
         String payload = "rO0ABXNyABpvcmcuYnVra2l0Lmludm==";
-        database.setEquippedSkill(IDENTITY, 1, payload).join();
+        database.equipSkill(IDENTITY, 1, payload).join();
 
         assertEquals(payload, database.getEquippedSkills(IDENTITY).join().get(1));
     }
@@ -55,8 +56,8 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("Each slot is stored independently")
     void testSlotsIndependent() {
-        database.setEquippedSkill(IDENTITY, 1, "first").join();
-        database.setEquippedSkill(IDENTITY, 2, "second").join();
+        database.equipSkill(IDENTITY, 1, "first").join();
+        database.equipSkill(IDENTITY, 2, "second").join();
 
         Map<Integer, String> equipped = database.getEquippedSkills(IDENTITY).join();
         assertEquals("first", equipped.get(1));
@@ -67,7 +68,7 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("The ultimate slot stores like any other")
     void testUltimateSlot() {
-        database.setEquippedSkill(IDENTITY, 10, "ultimate").join();
+        database.equipSkill(IDENTITY, 10, "ultimate").join();
 
         assertEquals("ultimate", database.getEquippedSkills(IDENTITY).join().get(10));
     }
@@ -75,24 +76,29 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("Two players equip skills independently")
     void testIdentitiesIsolated() {
-        database.setEquippedSkill(IDENTITY, 1, "mine").join();
-        database.setEquippedSkill(OTHER_IDENTITY, 1, "theirs").join();
+        database.equipSkill(IDENTITY, 1, "mine").join();
+        database.equipSkill(OTHER_IDENTITY, 1, "theirs").join();
 
         assertEquals("mine", database.getEquippedSkills(IDENTITY).join().get(1));
         assertEquals("theirs", database.getEquippedSkills(OTHER_IDENTITY).join().get(1));
     }
 
     @Test
-    @DisplayName("Clearing a slot removes only that slot")
-    void testClearIsIsolated() {
-        database.setEquippedSkill(IDENTITY, 1, "first").join();
-        database.setEquippedSkill(IDENTITY, 2, "second").join();
+    @DisplayName("A filled slot keeps its item")
+    void testFilledSlotIsNeverReplaced() {
+        assertTrue(database.equipSkill(IDENTITY, 1, "first").join());
+        assertFalse(database.equipSkill(IDENTITY, 1, "second").join());
 
-        database.setEquippedSkill(IDENTITY, 1, null).join();
+        assertEquals("first", database.getEquippedSkills(IDENTITY).join().get(1));
+    }
 
-        Map<Integer, String> equipped = database.getEquippedSkills(IDENTITY).join();
-        assertFalse(equipped.containsKey(1));
-        assertEquals("second", equipped.get(2));
+    @Test
+    @DisplayName("A failed read or write reaches the caller instead of looking like an answer")
+    void testFailureReachesTheCaller(@TempDir Path tempDir) {
+        SQLiteDB unreachable = new SQLiteDB(tempDir.resolve("missing/skills.db").toString());
+
+        assertThrows(CompletionException.class, () -> unreachable.getEquippedSkills(IDENTITY).join());
+        assertThrows(CompletionException.class, () -> unreachable.equipSkill(IDENTITY, 1, "item").join());
     }
 
     @Test
@@ -102,7 +108,7 @@ class SQLiteSkillRoundTripTest {
         // kilobytes, so the column must not be a short VARCHAR.
         String payload = "A".repeat(16384);
 
-        database.setEquippedSkill(IDENTITY, 3, payload).join();
+        database.equipSkill(IDENTITY, 3, payload).join();
 
         assertEquals(payload, database.getEquippedSkills(IDENTITY).join().get(3));
     }

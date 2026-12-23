@@ -19,19 +19,16 @@ import java.util.concurrent.CompletableFuture;
  * data container, so storing it whole means an equipped skill cannot drift out
  * of sync with a separate table.</p>
  *
- * <p>Failure semantics: reads resolve to their neutral fallback (an empty map)
- * after logging, and writes complete normally after logging, so a briefly
- * unreachable database never breaks the game. Only {@link #initializeSchema()}
- * completes exceptionally, because a server with no schema cannot store
- * anything.</p>
+ * <p>A future completes exceptionally when the backend failed. No failure is
+ * reported as an empty result, because a caller that took "could not read" for
+ * "nothing equipped" would offer a slot that is taken.</p>
  */
 public interface IMCIdentitySkillDB {
 
     /**
      * Creates this plugin's tables if they do not exist.
      *
-     * <p>Idempotent: re-run on every start. Completes exceptionally on failure
-     * so the caller can retry rather than run against a missing schema.</p>
+     * <p>Idempotent: re-run on every start.</p>
      *
      * @return A future that completes when the schema is ready.
      */
@@ -47,19 +44,15 @@ public interface IMCIdentitySkillDB {
     CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid);
 
     /**
-     * Equips a skill item into a slot, or clears the slot.
-     *
-     * <p>Other slots are never touched. Whether an <em>occupied</em> slot may be
-     * overwritten or cleared is a policy decision made above this layer — the
-     * backend performs whatever it is told, so an administrator retains a way
-     * to correct a bad row.</p>
+     * Stores a skill item in a slot that is still free. A filled slot is never changed.
      *
      * @param playerUuid The UUID of the player.
-     * @param slot         The slot number.
-     * @param skillItem    The Base64 serialised skill item, or null to clear.
-     * @return A future that completes when saved.
+     * @param slot       The slot number.
+     * @param skillItem  The Base64 serialised skill item.
+     * @return A future holding true when the item was stored, and false when the
+     *         slot already holds one.
      */
-    CompletableFuture<Void> setEquippedSkill(UUID playerUuid, int slot, String skillItem);
+    CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem);
 
     /**
      * Releases the backend's connections and worker threads.

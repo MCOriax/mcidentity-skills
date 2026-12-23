@@ -116,7 +116,7 @@ class SkillEquipServiceTest {
      *
      * @return The codec under test.
      */
-    private static SkillItemCodec codec() {
+    static SkillItemCodec codec() {
         return new SkillItemCodec(new SkillItemKeys());
     }
 
@@ -129,7 +129,7 @@ class SkillEquipServiceTest {
      * @param skillCode The code to store, or null for an item carrying none.
      * @return The stubbed item.
      */
-    private static ItemStack itemWithCode(String skillCode) {
+    static ItemStack itemWithCode(String skillCode) {
         Map<NamespacedKey, Object> backing = new HashMap<>();
         SkillItemKeys keys = new SkillItemKeys();
         if (skillCode != null) {
@@ -169,7 +169,7 @@ class SkillEquipServiceTest {
     @Test
     @DisplayName("A slot holding the same skill matches whatever casing either side was typed in")
     void testSameSkillMatchesAcrossCasing() {
-        EquippedSkillCodes codes = new EquippedSkillCodes(codec(), mock(PlatformScheduler.class));
+        EquippedSkillCodes codes = new EquippedSkillCodes(codec());
 
         assertTrue(codes.matches(itemWithCode("Quarry_Sense"), "quarry_sense"));
         assertTrue(codes.matches(itemWithCode("  QUARRY_SENSE  "), "quarry_sense"));
@@ -178,7 +178,7 @@ class SkillEquipServiceTest {
     @Test
     @DisplayName("A slot holding a different skill, or no skill at all, does not match")
     void testDifferentSkillDoesNotMatch() {
-        EquippedSkillCodes codes = new EquippedSkillCodes(codec(), mock(PlatformScheduler.class));
+        EquippedSkillCodes codes = new EquippedSkillCodes(codec());
 
         assertFalse(codes.matches(itemWithCode("tunnel_vision"), "quarry_sense"));
         assertFalse(codes.matches(itemWithCode(null), "quarry_sense"));

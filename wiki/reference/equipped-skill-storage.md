@@ -49,7 +49,7 @@ and the other add-ons offer:
   shares one set of equipped skills.
 
 The SQL backends share every query and differ only in connection settings, column
-type and upsert syntax. Schema creation is idempotent and runs on every start. When it
+type and insert syntax. Schema creation is idempotent and runs on every start. When it
 fails, the plugin logs it and tries again. Every backend runs its calls on its own
 worker threads, and stopping the server waits for writes that are still queued.
 
@@ -74,13 +74,17 @@ can only reach the configured host.
 | `PUT /v1/identities/:uuid/skills/:slot` | Equip one slot. |
 | `GET /health` | Startup reachability check. |
 
+> **Known limit.** The central server accepts at most 255 characters for a slot, and a
+> serialised item is longer, so equipping on `central` fails and the player keeps the
+> item. Share a MySQL, PostgreSQL or MongoDB database between servers instead.
+
 ## An equipped skill is permanent
 
 A player may fill an empty slot. A player may never empty a filled one.
 
 - The menu cancels every click, so a filled slot cannot be dragged out.
-- `SkillEquipService` refuses to write to an occupied slot, so no command or API
-  path can replace one either.
+- The database write itself skips an occupied slot, so no command, API or second
+  server can replace one either.
 
 No command empties a slot. An administrator corrects a bad row in the database.
 
@@ -104,6 +108,9 @@ Two things count as "already held" even though neither is a plain match:
 
 ## Failure behaviour
 
-Reads fall back to "nothing equipped" and writes complete after logging, so a
-briefly unreachable database degrades the menu rather than breaking the server.
-A failed schema creation is logged and tried again.
+A failed read or write is logged and never taken for an answer:
+
+- The menu does not open, and the player is told that the skills could not be read.
+- An equip is refused, and the player keeps the item. When the player has left by then,
+  the log holds the serialised item.
+- A failed schema creation is tried again.

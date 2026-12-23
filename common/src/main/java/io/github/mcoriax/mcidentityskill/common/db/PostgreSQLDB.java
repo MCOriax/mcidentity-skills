@@ -18,7 +18,6 @@ public class PostgreSQLDB extends AbstractSqlSkillDB {
         super(4, "org.postgresql.Driver", "jdbc:postgresql://" + host + ":" + port + "/" + database,
                 username, password, "TEXT",
                 "INSERT INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
-                        + "VALUES (?, ?, ?) ON CONFLICT (player_uuid, slot_number) "
-                        + "DO UPDATE SET skill_item = EXCLUDED.skill_item");
+                        + "VALUES (?, ?, ?) ON CONFLICT DO NOTHING");
     }
 }
