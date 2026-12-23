@@ -9,7 +9,7 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Storage Backends
@@ -35,7 +35,7 @@ reads the settings block of that type:
   ([[safe-degradation]]). `StorageRetry` logs a failed schema step and tries again.
 * `equipSkill` stores only into a free slot and answers false for a taken one: an insert that
   skips the primary key conflict in SQL, an upsert that conflicts on `_id` in MongoDB. The
-  central routes have no such request, so that client reads the slot first ([[known-issues#^central-skill-item-limit|known issue]]).
+  central routes have no such request, so that client reads the slot first ([[known-issues#^central-slot-race|known issue]]).
 * Bind every value; never format a caller's string into SQL.
 * A contract or schema change lands in every backend, including the central client, in the
   same change. Drivers are `compileOnly` and listed under `libraries` in `plugin.yml`.
