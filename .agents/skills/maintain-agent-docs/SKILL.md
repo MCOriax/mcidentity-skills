@@ -1,6 +1,6 @@
 ---
 name: maintain-agent-docs
-description: How the agent docs of mcidentity-skill are organized and how to keep them current after every task. Use at the start and end of any task that changes this repository.
+description: How the agent docs of mcidentity-skills are organized and how to keep them current after every task. Use at the start and end of any task that changes this repository.
 metadata:
   tags: agents/skill area/agent-docs
   related: "project-status open-work history-index"
@@ -19,7 +19,7 @@ Keeps `AGENTS.md` and `.agents/**` accurate whenever this repository changes.
 ## Prerequisites
 
 - Audience: `AGENTS.md` and everything under `.agents/` are written for AI agents. Human documentation stays in `README.md` and `wiki/`; the placement table is [[documentation-placement]]. Do not copy it into `.agents/`.
-- Scope: these docs cover only `mcidentity-skill`. The MCIdentity core, MythicMobs and MCAgents integrations are documented at contract level in [[mcidentity-integration]], [[mythicmobs-integration]] and [[hard-dependencies]], with no links into another repository.
+- Scope: these docs cover only `mcidentity-skills`. The MCIdentity core, MythicMobs and MCAgents integrations are documented at contract level in [[mcidentity-integration]], [[mythicmobs-integration]] and [[hard-dependencies]], with no links into another repository.
 
 ## Folder Map
 

@@ -1,6 +1,6 @@
 ---
 name: Decisions Index
-description: Numbered index of the significant technical decisions recorded for mcidentity-skill, with their status.
+description: Numbered index of the significant technical decisions recorded for mcidentity-skills, with their status.
 tags:
   - agents/decision
 updated: 2026-12-22

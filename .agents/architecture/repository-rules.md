@@ -8,7 +8,7 @@ related:
   - "[[repository-map]]"
 source-paths:
   - gradle.properties
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Repository Rules
@@ -31,8 +31,8 @@ Orientation is in [[repository-map]].
 
 * Package root `io.github.mcoriax.mcidentityskill`, then the module name.
 * Always the committed Gradle wrapper, never a system `gradle`.
-* The plugin is named `MCIdentitySkills`. The repository, the published artifacts, the Java
-  packages, the item key namespace and the storage names keep `mcidentity-skill` and
+* The plugin is named `MCIdentitySkills`; the repository and the published artifacts are
+  `mcidentity-skills`. The Java packages, the item key namespace and the storage names keep
   `mcidentityskill`.
 * `project-version` in `gradle.properties` is the only version carrier; never change it
   without the owner's approval.
