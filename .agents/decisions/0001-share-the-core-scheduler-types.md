@@ -24,7 +24,7 @@ The rune, skill and cosmetic add-ons each carried a copy of the scheduler abstra
 ## Consequences
 
 - `EngineSchedulers` builds the scheduler in a package-private factory so the engine plugin class links without the core types. On an older core the plugin disables itself with a clear message instead of failing with `NoClassDefFoundError`.
-- The Folia scheduler class stays per add-on in `platforms:foliamc`.
+- The Folia scheduler class stays per add-on in `platforms:engine`.
 - Do not add core types to a signature of the engine plugin class.
 
 ## Evidence

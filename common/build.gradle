@@ -1,38 +1,13 @@
+// Pure Java. The server provides Gson and the SQLite and MySQL drivers,
+// plugin.yml's libraries the other drivers and MCIdentity the shared code, so
+// nothing is shaded.
 dependencies {
-    compileOnly project(':api')
+    api project(':api')
     compileOnly("io.github.mcoriax:mcidentity-common:${project.property('mcidentity-core-version')}") { transitive = false }
     compileOnly 'com.google.code.gson:gson:2.14.0'
     compileOnly 'org.mongodb:mongodb-driver-sync:5.9.1'
 
-    testImplementation project(':api')
-    testImplementation("io.github.mcoriax:mcidentity-common:${project.property('mcidentity-core-version')}") { transitive = false }
-    testImplementation 'com.google.code.gson:gson:2.14.0'
-    testImplementation 'org.mongodb:mongodb-driver-sync:5.9.1'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.xerial:sqlite-jdbc:3.53.2.1'
     testImplementation 'org.mockito:mockito-core:5.23.0'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.23.0'
-}
-
-test {
-    useJUnitPlatform()
-}
-
-base {
-    archivesName = "${rootProject.name}-common"
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-
-            pom {
-                name = "${rootProject.name}-${project.name}"
-                description = "MCOriax Skill Plugin Common"
-            }
-        }
-    }
 }

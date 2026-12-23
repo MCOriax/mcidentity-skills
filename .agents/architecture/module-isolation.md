@@ -1,6 +1,6 @@
 ---
 name: Module Isolation
-description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to platform modules.
+description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to bukkit and platforms:engine.
 tags:
   - agents/domain
   - area/architecture
@@ -11,7 +11,7 @@ source-paths:
   - common/
   - tools/
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Module Isolation
@@ -24,7 +24,7 @@ Strict architectural constraint on module boundaries.
   Bukkit, Paper, Spigot, Folia or MythicMobs type.
 * All Minecraft-specific logic (reading and writing the PDC, listeners,
   commands, the MythicMobs and MCAgents bridges) is confined to the `bukkit` module and
-  the `platforms:*` entry points.
+  the `platforms:engine` entry point.
 
 ## Why
 

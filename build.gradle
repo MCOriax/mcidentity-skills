@@ -1,36 +1,10 @@
-// The shared build logic — group and version from gradle.properties, Maven
-// Central, the Java 25 toolchain, UTF-8, GitHub Packages publishing and Shadow —
-// comes from the MCEngine convention plugin. Only what differs from its defaults
-// is set here. See https://github.com/MCEngine/gradle-plugin
+// Everything the modules share comes from the MCEngine convention plugin:
+// https://github.com/MCEngine/gradle-plugin
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.1.0'
-    // This build ships a newer Shadow than the 9.4.1 the convention plugin
-    // brings; declaring it here wins the classpath, and the modules apply it
-    // without a version.
-    id 'com.gradleup.shadow' version '9.6.1' apply false
+    id 'io.github.mcengine.build-logic' version '0.3.0'
 }
 
 mcengineBuild {
-    pomUrl = 'https://mcoriax.github.io/website'
-}
-
-// The core plugin's published modules are compileOnly everywhere: common
-// supplies the central-server transport (CentralHttpClient) and bukkit the
-// scheduler types (PlatformScheduler, PlatformTask, BukkitPlatformScheduler).
-// The core plugin is a hard dependency and provides both at runtime.
-allprojects {
-    repositories {
-        maven {
-            name = "MCIdentityGitHubPackages"
-            url = "https://maven.pkg.github.com/${project.property('git-org-name')}/mcidentity"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-            content {
-                includeModule 'io.github.mcoriax', 'mcidentity-common'
-                includeModule 'io.github.mcoriax', 'mcidentity-bukkit'
-            }
-        }
-    }
+    pluginName = 'MCIdentitySkill'
+    packageRepositories = ['MCOriax/mcidentity']
 }

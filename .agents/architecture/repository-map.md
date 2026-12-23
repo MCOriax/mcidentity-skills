@@ -9,7 +9,7 @@ related:
 source-paths:
   - settings.gradle
   - platforms/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Repository Map
@@ -24,9 +24,7 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | `common` | `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `MCIdentitySkillStorageManager` and `MCIdentitySkillStorageProvider`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
 | `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool`, with the reflective `MCAgentsToolAdapter`. Shaded, not published. |
 | `bukkit` | `AbstractMCIdentitySkillPlugin`, `HardDependencies`, `MCIdentitySkillService`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/`, `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `identity/MCIdentityProfessionSource`, `config/`, `scheduler/Schedulers`, `util/` (`ItemStackSerializer`, `SkillCooldowns`, `EquipResultMessages`), `bridge/mcagents/`. |
-| `platforms:spigotmc`, `platforms:papermc` | `MCIdentitySkillPlugin` entry point. |
-| `platforms:foliamc` | Entry point plus `scheduler/FoliaPlatformScheduler`. |
-| `platforms:engine` | `MCIdentitySkillEnginePlugin` and `EngineSchedulers`: the universal jar. |
+| `platforms:engine` | `MCIdentitySkillEnginePlugin`, `EngineSchedulers`, `FoliaPlatformScheduler`, `plugin.yml` and `config.yml`: the universal jar. |
 
 Build and test commands are in [Build and Test MCIdentitySkill](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
@@ -45,5 +43,5 @@ JUnit 5, run by `./gradlew build`: `api` (`SkillDataTest`), `common` (`Professio
 `DefaultSkillAccessPolicyTest`, `SkillKeysTest`, `SQLiteSkillRoundTripTest`,
 `MCIdentitySkillCentralServerTest`), `tools` (`SkillToolsTest`, `ToolPermissionTest`),
 `bukkit` (equip service, GUI layout, codec, command, tab completer, listener, caster,
-config and `SharedSchedulerTest`), a structure test per platform, `PluginDescriptorTest`
-and `EnginePluginLinkingTest`. Human-facing test guide: `wiki/guides/testing.md`.
+config, `PluginDescriptorTest` and `SharedSchedulerTest`) and `platforms:engine`
+(`EnginePluginLinkingTest`). Human-facing test guide: `wiki/guides/testing.md`.
