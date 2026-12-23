@@ -3,16 +3,16 @@
 ## Module layout
 
 The build is a Gradle multi-project. Pure Java modules never import a platform
-type; platform code lives in `bukkit` and the `platforms:engine` entry point. All
+type; platform code lives in `bukkit`. All
 packages sit under `io.github.mcoriax.mcidentityskill`.
 
 | Module | Role |
 |---|---|
 | `api` | Pure Java contracts: the skill model and the access decision types. |
 | `common` | Pure Java logic: profession matching and the access policy. |
-| `tools` | Pure Java MCAgents AI tools and the reflective adapter that registers them; see [AI Tools](../reference/ai-tools.md). |
-| `bukkit` | Shared Bukkit core: the PDC codec, listeners, commands, the MythicMobs bridge, and the scheduler registry. |
-| `platforms:engine` | Universal entry point and the Folia scheduler; detects the server at enable time. The only distributed jar. |
+| `tools` | Pure Java MCAgents AI tools; see [AI Tools](../reference/ai-tools.md). |
+| `bukkit` | The plugin on every server: the plugin class, the PDC codec, listeners, commands, and the MythicMobs bridge. |
+| `platforms:engine` | `plugin.yml`, `config.yml` and the only distributed jar. |
 
 ## Storage architecture
 
@@ -62,9 +62,6 @@ every cast, so a skill is never let through, only never cast.
 
 ## Threading
 
-`bukkit` targets the plain spigot-api and schedules through the
-`PlatformScheduler` abstraction, which the core plugin supplies. Spigot and Paper
-share the core's classic Bukkit scheduler; Folia uses a region-aware
-implementation from this plugin. The universal engine jar
-detects the running server and installs the matching one, so item and inventory
+`bukkit` targets the plain spigot-api and schedules through the MCLibs
+`PlatformScheduler`, which detects Folia at enable time. Item and inventory
 writes always land on the thread that owns the player.

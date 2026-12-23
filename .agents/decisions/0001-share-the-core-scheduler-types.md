@@ -5,13 +5,16 @@ tags:
   - agents/decision
   - area/threading
 date: 2026-10-11
-status: accepted
+status: superseded
 related:
   - "[[folia-threading-model]]"
   - "[[mcidentity-integration]]"
+  - "[[0006-shared-code-from-mclibs]]"
 ---
 
 # 0001 Share the Core Scheduler Types
+
+> [!note] Superseded by [[0006-shared-code-from-mclibs]]
 
 ## Context
 

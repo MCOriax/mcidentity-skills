@@ -47,27 +47,13 @@ agents:
   audio: global
 ```
 
-The nine modality keys (`text`, `image`, `video`, `speech`, `decisions`, `embeddings`,
-`rerank`, `transcription`, `audio`) ship as `global`. Each is read on its own:
-`global` resolves the same key from MCAgents (6.3.0 or later; an older MCAgents
-resolves only the text model), and any other value is an OpenRouter model id. An
-`agents.model` left over from an older `config.yml` is read as the text model.
+Every key ships as `global`, which reads the same key from
+`plugins/MCAgents/config.yml` at runtime, so the whole server shares one key and one
+model per modality. Any other value is used as written: an OpenRouter model id such as
+`openrouter/free` for a modality, or an OpenRouter API key for `token`. A blank value
+counts as `global`. Without MCAgents a `global` value is empty.
 
-- **`global`** (the shipped value of both) means "whatever MCAgents is configured
-  with". The value is read at runtime from `agents.model` / `agents.token` in
-  `plugins/MCAgents/config.yml`, through the public `getAgentsModel()` and
-  `getAgentsToken()` getters MCAgents 6.2.0 added on its plugin class, so the whole
-  server shares one model and key and a change in MCAgents applies without touching
-  this file.
-- **Any other value** is used as written: an OpenRouter model id such as
-  `openrouter/free` for `model` (lower-cased on read), or an OpenRouter API key for
-  `token`. Use this to run MCIdentitySkill on its own model or key while the rest of the
-  server shares MCAgents'.
-- **Fallback.** A missing or blank value counts as `global`. An MCAgents older than
-  6.2.0 is asked through its provider's `getDefaultModel()` / `getServerApiKey()`,
-  which hold the same values. Without MCAgents a `global` value resolves blank.
-
-Other plugins read the resolved pair from `AbstractMCIdentitySkillPlugin#getAgentsModel()` and
+Other plugins read the resolved pair from `MCIdentitySkillPlugin#getAgentsModel()` and
 `#getAgentsToken()`; `#getAgentsSettings()` returns the block as configured. On enable
 the plugin logs `AI agent model: global (MCAgents)` or the explicit model. The key is
 never logged.

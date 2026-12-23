@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands.ClearSubcommand;
@@ -9,16 +10,16 @@ import io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands.InfoSubcomm
 import io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands.MenuSubcommand;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands.SkillSubcommand;
 import io.github.mcoriax.mcidentityskill.bukkit.commands.utils.SendHelp;
+import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillMenu;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
-import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Executor for {@code /skill}.
@@ -35,12 +36,6 @@ import java.util.Objects;
 public final class MCIdentitySkillCommand implements CommandExecutor {
 
     /**
-     * The parent node granting every administrative subcommand. Each
-     * subcommand checks its own child node, which this parent grants.
-     */
-    public static final String ADMIN_PERMISSION = Permissions.ADMIN;
-
-    /**
      * The bare command's handler.
      */
     private final SkillSubcommand menu;
@@ -53,18 +48,19 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     /**
      * @param service      The runtime facade.
      * @param caster       Used to validate skill IDs at creation time.
-     * @param equipService Equipped-skill rules, or null when storage is unavailable.
+     * @param equipService The equip rules.
+     * @param menu         The skill menu.
+     * @param scheduler    Reaches the thread that owns a player.
      */
     public MCIdentitySkillCommand(MCIdentitySkillService service, MythicSkillCaster caster,
-                                  SkillEquipService equipService) {
-        Objects.requireNonNull(service, "service");
-        Objects.requireNonNull(caster, "caster");
-        this.menu = new MenuSubcommand(equipService);
+                                  SkillEquipService equipService, SkillMenu menu,
+                                  PlatformScheduler scheduler) {
+        this.menu = new MenuSubcommand(menu);
         this.subcommands = Map.of(
                 "info", new InfoSubcommand(service),
                 "give", new GiveSubcommand(service, caster),
                 "clear", new ClearSubcommand(service),
-                "equip", new EquipSubcommand(service, equipService));
+                "equip", new EquipSubcommand(service, equipService, scheduler));
     }
 
     @Override
@@ -93,7 +89,7 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
         if (sender.hasPermission(node)) {
             return false;
         }
-        Messages.error(sender, "You do not have permission to do that.");
+        CHAT.error(sender, "You do not have permission to do that.");
         return true;
     }
 }

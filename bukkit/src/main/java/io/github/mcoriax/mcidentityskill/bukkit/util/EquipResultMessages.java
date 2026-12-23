@@ -6,6 +6,8 @@ import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
+
 /**
  * Applies an equip outcome on the player's thread: consumes the held item when
  * it was stored, and tells the player what happened.
@@ -34,21 +36,21 @@ public final class EquipResultMessages {
         switch (result) {
             case EQUIPPED -> {
                 held.setAmount(held.getAmount() - 1);
-                Messages.info(player, "Skill equipped into slot " + slot
+                CHAT.info(player, "Skill equipped into slot " + slot
                         + ". Equipped skills are permanent.");
                 return true;
             }
-            case SLOT_OCCUPIED -> Messages.error(player, "Slot " + slot
+            case SLOT_OCCUPIED -> CHAT.error(player, "Slot " + slot
                     + " already holds a skill, and equipped skills cannot be removed.");
-            case DUPLICATE_SKILL -> Messages.error(player, duplicateMessage);
-            case INVALID_SLOT -> Messages.error(player,
+            case DUPLICATE_SKILL -> CHAT.error(player, duplicateMessage);
+            case INVALID_SLOT -> CHAT.error(player,
                     "Slot must be between 1 and " + SkillGuiLayout.slotCount() + ".");
-            case NO_PROFESSION -> Messages.error(player,
+            case NO_PROFESSION -> CHAT.error(player,
                     "You must be wearing a profession to equip a skill.");
-            case BASE_PROFESSION -> Messages.error(player,
+            case BASE_PROFESSION -> CHAT.error(player,
                     "Your base " + ActiveProfession.BASE_PROFESSION
                             + " profession cannot equip skills. Wear another profession first.");
-            case UNREADABLE_ITEM -> Messages.error(player, "That item could not be stored.");
+            case UNREADABLE_ITEM -> CHAT.error(player, "That item could not be stored.");
         }
         return false;
     }

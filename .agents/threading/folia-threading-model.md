@@ -1,6 +1,6 @@
 ---
 name: Threading and Async Work
-description: How MCIdentitySkill keeps blocking work off game threads and routes item and inventory work through its own Schedulers registry.
+description: How MCIdentitySkill keeps blocking work off game threads and routes item and inventory work through the MCLibs scheduler.
 tags:
   - agents/domain
   - area/threading
@@ -25,26 +25,21 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
   a synchronous RAM read from MCIdentity; never add an awaited database call to it.
 * Event handlers already run on the owning region thread, so a check inside a listener
   needs no hop. Deferred item, inventory or player work, such as writing back after a
-  database future completes, hops with `Schedulers.runForEntity(player, ...)`.
-* Database work runs on the backends' `DatabaseTasks` pool; other off-thread work uses
-  `Schedulers.runAsync`.
+  database future completes, hops with `PlatformScheduler#runForEntity`.
+* Database work runs on the backends' `DatabaseWorker` pool.
 
 ## The scheduler abstraction
 
-* `bukkit` compiles against plain `spigot-api` and cannot reference Folia types, so it
-  schedules through `PlatformScheduler`.
-* `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` come from the core
-  plugin's `mcidentity-bukkit` artifact (`compileOnly`, provided at runtime).
-  `platforms:engine` supplies `FoliaPlatformScheduler`; Spigot and Paper use the core's
-  `BukkitPlatformScheduler`. `EngineSchedulers` installs the right one at enable time.
-* `bukkit/scheduler/Schedulers` is this plugin's own registry, bound to its own `Plugin`
-  instance. Never schedule through the core plugin's `Schedulers`. `SharedSchedulerTest`
-  covers this.
+* `bukkit` compiles against plain `spigot-api` and schedules through the MCLibs
+  `PlatformScheduler`. `PlatformSchedulers.create(plugin)` returns the Bukkit or the Folia
+  one, bound to this plugin.
+* `MCIdentitySkillPlugin` creates it once at enable time and hands it to the classes that
+  need it. There is no static registry.
 
 ## Review checklist for a change touching items, inventories or scheduling
 
 1. Does it read or write an `ItemStack`, `ItemMeta`, PDC or inventory, and can you prove
    from the call site which thread runs it?
-2. Is every deferred item write wrapped in `Schedulers.runForEntity`?
-3. Does anything call `Bukkit.getScheduler()` directly instead of `Schedulers`?
+2. Is every deferred item write wrapped in `runForEntity`?
+3. Does anything call `Bukkit.getScheduler()` directly instead of `PlatformScheduler`?
 4. Does anything block?

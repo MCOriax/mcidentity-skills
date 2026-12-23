@@ -23,11 +23,9 @@ currently wears.
 
 * `api/ProfessionSource` is the pure-Java contract; `api` and `common` never name an
   MCIdentity type.
-* `bukkit/identity/MCIdentityProfessionSource` binds it to the core's
-  `IdentityProvider#getActiveProfession(UUID)`, a synchronous RAM-only lookup, resolved
-  reflectively through the MCIdentity plugin's classloader once at enable time. It returns
-  empty when the player has no active session.
-* Any resolution failure means "no active profession", which denies, never allows.
+* `MCIdentitySkillPlugin` binds it to `MCIdentityManager.getActiveProfession(UUID)`, a
+  synchronous RAM-only lookup that returns empty when the player has no active session,
+  which denies.
 * Never read or write MCIdentity's database, config or item formats.
 
 ## Keyed by the player
@@ -38,8 +36,8 @@ profession at a time. Equipped slots are keyed by the player UUID
 
 ## Compile-time artifacts
 
-`common` compiles against `io.github.mcoriax:mcidentity-common` (`CentralHttpClient` for
-the central backend) and `bukkit` and `platforms:engine` against
-`io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
-`transitive = false`, never shaded, at `mcidentity-core-version` in `gradle.properties`.
-The version floor is in [[hard-dependencies]].
+`common` compiles against `io.github.mcoriax:mcidentity-common` (`DatabaseWorker` for the
+database backends, `CentralStorageClient` for the central one) and `bukkit` against
+`io.github.mcoriax:mcidentity-bukkit` (`DatabaseOptions`, `StorageRetry`). Both are
+`compileOnly` and never shaded; the versions are in the module build files. The version
+floor is in [[hard-dependencies]].

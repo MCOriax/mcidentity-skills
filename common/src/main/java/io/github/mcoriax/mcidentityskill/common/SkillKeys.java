@@ -1,9 +1,7 @@
 package io.github.mcoriax.mcidentityskill.common;
 
-import java.util.Set;
-
 /**
- * The allow-list of persistent data container key names used on a skill item.
+ * The persistent data container key names used on a skill item.
  *
  * <p>Every key this plugin writes is named here exactly once. Listeners,
  * commands, and the codec reference these constants rather than string literals,
@@ -42,35 +40,6 @@ public final class SkillKeys {
      */
     public static final String COOLDOWN_SECONDS = "cooldown_seconds";
 
-    /**
-     * The keys an item must carry to be a usable skill item.
-     */
-    public static final Set<String> REQUIRED = Set.of(SKILL_CODE, PROFESSION);
-
-    /**
-     * Every key this plugin recognises.
-     */
-    public static final Set<String> ALL = Set.of(
-            SKILL_CODE, PROFESSION, DISPLAY_NAME, SKILL_SKIN, COOLDOWN_SECONDS);
-
     private SkillKeys() {
-    }
-
-    /**
-     * Whether a key name is one this plugin recognises.
-     * @param key The key name to check.
-     * @return True when the key is in the allow-list.
-     */
-    public static boolean isValid(String key) {
-        return key != null && ALL.contains(key);
-    }
-
-    /**
-     * Whether a key name is mandatory on a skill item.
-     * @param key The key name to check.
-     * @return True when the key must be present.
-     */
-    public static boolean isRequired(String key) {
-        return key != null && REQUIRED.contains(key);
     }
 }

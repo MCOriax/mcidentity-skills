@@ -2,10 +2,11 @@ package io.github.mcoriax.mcidentityskill.bukkit.commands.subcommands;
 
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * {@code /skill clear}: strips skill data from the held item.
@@ -32,20 +33,20 @@ public final class ClearSubcommand implements SkillSubcommand {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can clear a held item.");
+            CHAT.error(sender, "Only a player can clear a held item.");
             return;
         }
 
         ItemStack held = player.getInventory().getItemInMainHand();
         if (!service.isSkillItem(held)) {
-            Messages.info(player, "The item in your hand is not a skill item.");
+            CHAT.info(player, "The item in your hand is not a skill item.");
             return;
         }
 
         if (service.codec().clear(held)) {
-            Messages.success(player, "Removed the skill data from the item in your hand.");
+            CHAT.success(player, "Removed the skill data from the item in your hand.");
         } else {
-            Messages.error(player, "That item cannot store skill data.");
+            CHAT.error(player, "That item cannot store skill data.");
         }
     }
 }

@@ -1,23 +1,22 @@
 package io.github.mcoriax.mcidentityskill.bukkit.bridge.mcagents;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
-import io.github.mcoriax.mcidentityskill.bukkit.AbstractMCIdentitySkillPlugin;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
 import io.github.mcoriax.mcidentityskill.tools.SkillToolPort;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -41,13 +40,25 @@ public final class BukkitSkillToolPort implements SkillToolPort {
 
     private static final Logger LOGGER = Logger.getLogger(BukkitSkillToolPort.class.getName());
 
-    private final AbstractMCIdentitySkillPlugin plugin;
+    private final Plugin plugin;
+    private final PlatformScheduler scheduler;
+    private final MCIdentitySkillService skillService;
+    private final SkillEquipService equipService;
 
     /**
-     * @param plugin The enabled plugin whose services the tools read.
+     * Creates the port.
+     *
+     * @param plugin       The running plugin.
+     * @param scheduler    Reaches the thread that owns a player.
+     * @param skillService Reads skill items and their cooldowns.
+     * @param equipService Reads the equipped slots.
      */
-    public BukkitSkillToolPort(AbstractMCIdentitySkillPlugin plugin) {
-        this.plugin = Objects.requireNonNull(plugin, "plugin");
+    public BukkitSkillToolPort(Plugin plugin, PlatformScheduler scheduler, MCIdentitySkillService skillService,
+                               SkillEquipService equipService) {
+        this.plugin = plugin;
+        this.scheduler = scheduler;
+        this.skillService = skillService;
+        this.equipService = equipService;
     }
 
     @Override
@@ -59,11 +70,8 @@ public final class BukkitSkillToolPort implements SkillToolPort {
     @Override
     public CompletableFuture<Loadout> loadout(UUID playerUuid) {
         int slots = SkillGuiLayout.slotCount();
-        SkillEquipService equipService = plugin.getEquipService();
-        MCIdentitySkillService skillService = plugin.getSkillService();
         Player player = playerUuid == null ? null : Bukkit.getPlayer(playerUuid);
-        if (!plugin.isEnabled() || equipService == null || skillService == null
-                || player == null || Schedulers.get() == null) {
+        if (!plugin.isEnabled() || player == null) {
             return CompletableFuture.completedFuture(Loadout.empty(State.UNAVAILABLE, null, slots));
         }
 
@@ -77,7 +85,7 @@ public final class BukkitSkillToolPort implements SkillToolPort {
         }
 
         return equipService.equipped(worn.playerUuid())
-                .thenCompose(equipped -> decodeOnOwner(player, skillService, worn, equipped))
+                .thenCompose(equipped -> decodeOnOwner(player, worn, equipped))
                 .exceptionally(error -> {
                     LOGGER.log(Level.WARNING, "Equipped skills could not be read for an AI tool", error);
                     return Loadout.empty(State.UNAVAILABLE, worn.professionCode(), slots);
@@ -88,24 +96,23 @@ public final class BukkitSkillToolPort implements SkillToolPort {
      * Decodes the stored slot items on the thread that owns the player.
      *
      * @param player       The player.
-     * @param skillService Supplies the codec and the cooldown guard.
      * @param worn         The player the slots belong to.
      * @param equipped     Slot number to Base64 skill item.
      * @return A future completing with the loadout.
      */
-    private CompletableFuture<Loadout> decodeOnOwner(Player player, MCIdentitySkillService skillService,
-                                                     ActiveProfession worn, Map<Integer, String> equipped) {
+    private CompletableFuture<Loadout> decodeOnOwner(Player player, ActiveProfession worn,
+                                                     Map<Integer, String> equipped) {
         int slots = SkillGuiLayout.slotCount();
         if (equipped == null || equipped.isEmpty()) {
             return CompletableFuture.completedFuture(
                     new Loadout(State.READY, worn.professionCode(), slots, List.of()));
         }
         CompletableFuture<Loadout> answer = new CompletableFuture<>();
-        Schedulers.runForEntity(player, () -> {
+        scheduler.runForEntity(player, () -> {
             try {
                 List<EquippedSkill> skills = new ArrayList<>();
                 for (Map.Entry<Integer, String> entry : new TreeMap<>(equipped).entrySet()) {
-                    skills.add(describe(player.getUniqueId(), skillService, entry.getKey(), entry.getValue()));
+                    skills.add(describe(player.getUniqueId(), entry.getKey(), entry.getValue()));
                 }
                 answer.complete(new Loadout(State.READY, worn.professionCode(), slots, skills));
             } catch (RuntimeException e) {
@@ -119,13 +126,11 @@ public final class BukkitSkillToolPort implements SkillToolPort {
      * Describes one stored slot item.
      *
      * @param playerUuid   The player, whose cooldowns are read.
-     * @param skillService Supplies the codec and the cooldown guard.
      * @param slot         The skill slot number.
      * @param payload      The Base64 item.
      * @return The slot description; unreadable fields are null.
      */
-    private static EquippedSkill describe(UUID playerUuid, MCIdentitySkillService skillService,
-                                          int slot, String payload) {
+    private EquippedSkill describe(UUID playerUuid, int slot, String payload) {
         String label = SkillGuiLayout.isValidSlot(slot) ? SkillGuiLayout.label(slot) : "Slot " + slot;
         SkillData skill = null;
         try {

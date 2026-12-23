@@ -1,9 +1,9 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.utils;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -11,6 +11,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Builds a skill item for {@code /skill give}.
@@ -52,14 +54,14 @@ public final class CreateSkillItem {
         try {
             skill = new SkillData(skillCode, profession, null, null, cooldown);
         } catch (IllegalArgumentException e) {
-            Messages.error(target, "Could not create the skill item: " + e.getMessage());
+            CHAT.error(target, "Could not create the skill item: " + e.getMessage());
             return false;
         }
 
         ItemStack item = new ItemStack(SKILL_MATERIAL);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) {
-            Messages.error(target, "Failed to create the skill item.");
+            CHAT.error(target, "Failed to create the skill item.");
             return false;
         }
 
@@ -70,7 +72,7 @@ public final class CreateSkillItem {
         item.setItemMeta(meta);
 
         if (!service.codec().write(item, skill)) {
-            Messages.error(target, "Failed to write the skill data onto the item.");
+            CHAT.error(target, "Failed to write the skill data onto the item.");
             return false;
         }
 
@@ -80,8 +82,8 @@ public final class CreateSkillItem {
         // than the first time somebody right-clicks. The item is still created:
         // the skill may be defined in a MythicMobs pack that loads later.
         if (!caster.isKnownSkill(skill.skillCode())) {
-            Messages.info(target, "Note: MythicMobs does not currently know the skill '"
-                    + Messages.sanitize(skill.skillCode()) + "'.");
+            CHAT.info(target, "Note: MythicMobs does not currently know the skill '"
+                    + Messages.plain(skill.skillCode()) + "'.");
         }
         return true;
     }

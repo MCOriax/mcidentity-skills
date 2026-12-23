@@ -10,7 +10,7 @@ source-paths:
   - build.gradle
   - settings.gradle
   - gradle.properties
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Gradle Build Rules
@@ -18,7 +18,7 @@ updated: 2026-12-05
 ## Modules
 
 `settings.gradle` includes five: `api`, `common`, `tools`, `bukkit` and `platforms:engine`.
-`api` and `tools` need no build file of their own.
+`api` and `platforms:engine` need no build file of their own.
 
 ## Build logic
 
@@ -33,13 +33,13 @@ updated: 2026-12-05
 
 ## Repositories and credentials
 
-`packageRepositories` adds the GitHub Packages registry of `MCOriax/mcidentity`, which reads
-`GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs them. MythicMobs
+`packageRepositories` adds the GitHub Packages registries of `MCOriax/mcidentity` and
+`MCEngine/plugin-libs`, which read `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs them. MythicMobs
 (`io.lumine:Mythic-Dist`) comes from the Lumine repository declared in `bukkit`.
 
 ## Scoping
 
-* Server APIs, MythicMobs and the MCIdentity artifacts are always `compileOnly`; the
+* Server APIs, MythicMobs, the MCLibs and the MCIdentity artifacts are always `compileOnly`; the
   server provides them. Bundling MythicMobs would load a second, conflicting copy.
   `compileOnly` dependencies are on the test classpath too.
 * Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml`, except

@@ -1,4 +1,4 @@
-package io.github.mcoriax.mcidentityskill.engine;
+package io.github.mcoriax.mcidentityskill.bukkit;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,31 +9,29 @@ import java.io.InputStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests that the universal entry point can be loaded on a core plugin that lacks
- * the shared scheduler types.
+ * Tests that the plugin class can be loaded next to an MCIdentity older than 6.0.0.
  *
  * <p>The enable-time check can only refuse an old core with a clear message if the
- * plugin class gets as far as {@code onEnable}. A class that names the core's
- * scheduler interface in a way the JVM has to resolve while verifying it fails
- * earlier, with a bare class-loading error. This test loads the entry point in
- * a loader that hides every core class and asserts it links.</p>
+ * plugin class gets as far as {@code onEnable}. A class that names a core type in a
+ * way the JVM has to resolve while verifying it fails earlier, with a bare class-loading
+ * error. This test loads the plugin class in a loader that hides every core class and
+ * asserts it links.</p>
  */
-class EnginePluginLinkingTest {
+class PluginLinkingTest {
 
     private static final String CORE_PREFIX = "io.github.mcoriax.mcidentity.";
     private static final String ADDON_PREFIX = "io.github.mcoriax.mcidentityskill.";
 
     @Test
-    @DisplayName("The entry point links when the core has no shared scheduler")
-    void testEntryPointLinksWithoutTheCoreScheduler() {
+    @DisplayName("The plugin class links without the core classes it uses")
+    void testLinksWithoutTheCore() {
         ClassLoader loader = new CoreHidingLoader(getClass().getClassLoader());
 
-        assertThrows(ClassNotFoundException.class, () -> Class.forName(
-                CORE_PREFIX + "bukkit.scheduler.PlatformScheduler", false, loader),
-                "the loader must really hide the core");
+        assertTrue(MCIdentitySkillPlugin.coreSupported(getClass().getClassLoader()));
+        assertFalse(MCIdentitySkillPlugin.coreSupported(loader), "the loader must really hide the core");
 
         Class<?> plugin = assertDoesNotThrow(() -> Class.forName(
-                ADDON_PREFIX + "engine.MCIdentitySkillEnginePlugin", true, loader));
+                ADDON_PREFIX + "bukkit.MCIdentitySkillPlugin", true, loader));
         assertSame(loader, plugin.getClassLoader());
     }
 

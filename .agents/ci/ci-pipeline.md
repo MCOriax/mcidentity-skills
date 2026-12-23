@@ -23,8 +23,7 @@ workflow builds or tests a pull request, so the gates below are run locally.
 ## Gates
 
 1. **Build.** `./gradlew build` succeeds, including the engine's shaded jar.
-2. **Tests.** The suites in `api`, `common`, `tools`, `bukkit` and `platforms:engine`
-   pass. A restriction-logic or equip-rule change ships with a test that fails without it.
+2. **Tests.** The suites in `api`, `common`, `tools` and `bukkit` pass. A restriction-logic or equip-rule change ships with a test that fails without it.
 3. **Shading.** The engine jar carries a single `plugin.yml` and none of the compile-only
    dependencies ([[engine-jar-export]]).
 4. **Docs.** The affected `wiki/` page and any `.agents/` file the change makes inaccurate are updated ([Maintain Agent Docs](../skills/maintain-agent-docs/SKILL.md)).

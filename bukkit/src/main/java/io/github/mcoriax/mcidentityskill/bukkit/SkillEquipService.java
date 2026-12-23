@@ -1,11 +1,12 @@
 package io.github.mcoriax.mcidentityskill.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.ProfessionSource;
+import io.github.mcoriax.mcidentityskill.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskill.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.util.ItemStackSerializer;
-import io.github.mcoriax.mcidentityskill.common.MCIdentitySkillStorageProvider;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -48,9 +49,9 @@ public final class SkillEquipService {
     private final ProfessionSource professionSource;
 
     /**
-     * The storage facade.
+     * The equipped-skill storage.
      */
-    private final MCIdentitySkillStorageProvider provider;
+    private final IMCIdentitySkillDB storage;
 
     /**
      * Reads and compares the skill codes items carry, which is where they live.
@@ -59,14 +60,16 @@ public final class SkillEquipService {
 
     /**
      * @param professionSource Resolves the player's worn profession.
-     * @param provider         The storage facade.
+     * @param storage          The equipped-skill storage.
      * @param codec            Reads the skill data stored on an item.
+     * @param scheduler        Reaches the thread that owns a player.
      */
-    public SkillEquipService(ProfessionSource professionSource, MCIdentitySkillStorageProvider provider,
-                             SkillItemCodec codec) {
+    public SkillEquipService(ProfessionSource professionSource, IMCIdentitySkillDB storage,
+                             SkillItemCodec codec, PlatformScheduler scheduler) {
         this.professionSource = Objects.requireNonNull(professionSource, "professionSource");
-        this.provider = Objects.requireNonNull(provider, "provider");
-        this.skillCodes = new EquippedSkillCodes(Objects.requireNonNull(codec, "codec"));
+        this.storage = Objects.requireNonNull(storage, "storage");
+        this.skillCodes = new EquippedSkillCodes(Objects.requireNonNull(codec, "codec"),
+                Objects.requireNonNull(scheduler, "scheduler"));
     }
 
     /**
@@ -86,20 +89,13 @@ public final class SkillEquipService {
     }
 
     /**
-     * @return The storage facade.
-     */
-    public MCIdentitySkillStorageProvider provider() {
-        return provider;
-    }
-
-    /**
      * Reads the skills a player has equipped.
      *
      * @param playerUuid The player's UUID.
      * @return A future containing slot number to Base64 skill item.
      */
     public CompletableFuture<Map<Integer, String>> equipped(UUID playerUuid) {
-        return provider.getEquippedSkills(playerUuid);
+        return storage.getEquippedSkills(playerUuid);
     }
 
     /**
@@ -145,7 +141,7 @@ public final class SkillEquipService {
         }
 
         UUID playerUuid = worn.playerUuid();
-        return provider.getEquippedSkills(playerUuid).thenCompose(equipped -> {
+        return storage.getEquippedSkills(playerUuid).thenCompose(equipped -> {
             if (equipped.containsKey(slot)) {
                 return CompletableFuture.completedFuture(EquipResult.SLOT_OCCUPIED);
             }
@@ -153,37 +149,10 @@ public final class SkillEquipService {
                 if (held) {
                     return CompletableFuture.completedFuture(EquipResult.DUPLICATE_SKILL);
                 }
-                return provider.setEquippedSkill(playerUuid, slot, payload)
+                return storage.setEquippedSkill(playerUuid, slot, payload)
                         .thenApply(ignored -> EquipResult.EQUIPPED);
             });
         });
-    }
-
-    /**
-     * Whether a stored item carries the skill code being equipped.
-     *
-     * @param stored    An item already in a slot; may be null.
-     * @param skillCode The normalised code being equipped.
-     * @return True when the stored item is the same skill.
-     * @see EquippedSkillCodes#matches(ItemStack, String)
-     */
-    boolean matchesSkillCode(ItemStack stored, String skillCode) {
-        return skillCodes.matches(stored, skillCode);
-    }
-
-    /**
-     * Clears a slot on an administrator's behalf.
-     *
-     * <p>Separate from {@link #equip} because players have no path to it: it
-     * exists so a server owner can correct a bad row, not so a skill can be
-     * taken off.</p>
-     *
-     * @param playerUuid The player's UUID.
-     * @param slot         The skill slot number.
-     * @return A future that completes when cleared.
-     */
-    public CompletableFuture<Void> adminClear(UUID playerUuid, int slot) {
-        return provider.setEquippedSkill(playerUuid, slot, null);
     }
 
     /**

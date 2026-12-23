@@ -1,6 +1,5 @@
 /**
- * Read-only AI tools this add-on offers to MCAgents, and the reflective adapter
- * that hands them over.
+ * Read-only AI tools this add-on offers to MCAgents through the MCLibs agent contract.
  *
  * <p>Pure Java only: nothing in this package may import a Bukkit, Paper,
  * Spigot, Folia, or MCAgents type. The bukkit module implements

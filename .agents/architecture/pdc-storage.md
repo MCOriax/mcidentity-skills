@@ -10,7 +10,7 @@ related:
 source-paths:
   - bukkit/
   - common/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Storage Boundary
@@ -31,14 +31,12 @@ of the item at the moment of a check, never a copy.
 The equip rules are in [[equipped-skills]];
 the backends are in [[storage-backends]].
 
-The schema and `IMCIdentitySkillDB` also carry a skill-type registry, `identity_skills`
-(`system_code`, `display_name`, `item`), behind `createSkill` and `getSkills`. No plugin
-code calls them today; only the backend tests do. Do not start treating that registry as
-the source of a skill's definition.
+Databases created before 0.10.0 also hold an unused `identity_skills` table. Nothing reads,
+writes, creates or drops it.
 
 ## Rules
 
 * Never move a skill definition field into a table or into `config.yml`.
 * Never cache parsed skill data against a player; the item can change between ticks.
-* This plugin touches only `identity_equipped_skills` and `identity_skills`, never a table
-  owned by the core plugin or another add-on.
+* This plugin touches only `identity_equipped_skills`, never a table owned by the core
+  plugin or another add-on.

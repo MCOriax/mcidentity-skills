@@ -1,13 +1,12 @@
 package io.github.mcoriax.mcidentityskill.bukkit.listeners;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.bukkit.SkillEquipService;
-import io.github.mcoriax.mcidentityskill.bukkit.gui.OpenSkillGui;
 import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillGuiLayout;
+import io.github.mcoriax.mcidentityskill.bukkit.gui.SkillMenu;
 import io.github.mcoriax.mcidentityskill.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentityskill.bukkit.util.EquipResultMessages;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -17,6 +16,8 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Objects;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Handles clicks in the skill menu.
@@ -54,13 +55,22 @@ public final class SkillGuiListener implements Listener {
      */
     private final SkillItemCodec codec;
 
+    private final SkillMenu menu;
+
+    private final PlatformScheduler scheduler;
+
     /**
      * @param equipService The equip rules and slot reads.
      * @param codec        The item codec used to recognise a skill item.
+     * @param menu         The skill menu, reopened after an equip.
+     * @param scheduler    Reaches the thread that owns a player.
      */
-    public SkillGuiListener(SkillEquipService equipService, SkillItemCodec codec) {
+    public SkillGuiListener(SkillEquipService equipService, SkillItemCodec codec, SkillMenu menu,
+                            PlatformScheduler scheduler) {
         this.equipService = Objects.requireNonNull(equipService, "equipService");
         this.codec = Objects.requireNonNull(codec, "codec");
+        this.menu = Objects.requireNonNull(menu, "menu");
+        this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
     }
 
     /**
@@ -90,7 +100,7 @@ public final class SkillGuiListener implements Listener {
         // holder of the menu node. Checked again here so a node revoked while
         // the menu is open stops the equip too.
         if (skillSlot > 0 && !player.hasPermission(Permissions.GUI)) {
-            Messages.error(player, "You do not have permission to do that.");
+            CHAT.error(player, "You do not have permission to do that.");
             return;
         }
         if (skillSlot > 0) {
@@ -112,28 +122,18 @@ public final class SkillGuiListener implements Listener {
         if (!codec.isSkillItem(held)) {
             // An equipped skill is permanent, so say so plainly rather than
             // leaving the click looking like it failed.
-            Messages.info(player, "Skill slot " + skillSlot
+            CHAT.info(player, "Skill slot " + skillSlot
                     + ". Hold a skill item and click an empty slot to equip it."
                     + " An equipped skill cannot be removed.");
             return;
         }
 
         equipService.equip(player, skillSlot, held).thenAccept(result ->
-                Schedulers.runForEntity(player, () -> {
+                scheduler.runForEntity(player, () -> {
                     if (EquipResultMessages.apply(player, held, skillSlot, result, DUPLICATE_MESSAGE)) {
-                        reopen(player);
+                        menu.open(player);
                     }
                 }));
-    }
-
-    /**
-     * Redraws the menu so the slot just filled shows its skill.
-     *
-     * @param player The player whose menu is open.
-     */
-    private void reopen(Player player) {
-        equipService.activeProfession(player).ifPresent(worn ->
-                OpenSkillGui.open(equipService, player, worn));
     }
 
     /**

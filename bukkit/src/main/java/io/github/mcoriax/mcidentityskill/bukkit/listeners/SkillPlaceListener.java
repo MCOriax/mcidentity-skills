@@ -1,13 +1,14 @@
 package io.github.mcoriax.mcidentityskill.bukkit.listeners;
 
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
 
 import java.util.Objects;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Stops a skill item from ever being placed as a block.
@@ -49,6 +50,6 @@ public final class SkillPlaceListener implements Listener {
             return;
         }
         event.setCancelled(true);
-        Messages.error(event.getPlayer(), "A skill item is equipment and cannot be placed.");
+        CHAT.error(event.getPlayer(), "A skill item is equipment and cannot be placed.");
     }
 }

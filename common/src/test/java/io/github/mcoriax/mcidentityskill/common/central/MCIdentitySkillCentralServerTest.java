@@ -3,7 +3,6 @@ package io.github.mcoriax.mcidentityskill.common.central;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpServer;
-import io.github.mcoriax.mcidentityskill.api.model.SkillType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,13 +11,11 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -84,9 +81,6 @@ class MCIdentitySkillCentralServerTest {
      * @return The JSON response body, empty for writes.
      */
     private static String respond(String method, String path) {
-        if (path.equals("/v1/skills") && method.equals("GET")) {
-            return "[{\"systemCode\":\"dash\",\"displayName\":\"Dash\",\"item\":null}]";
-        }
         return path.endsWith("/skills") && method.equals("GET") ? "{\"1\":\"U0tJTEw=\"}" : "";
     }
 
@@ -116,34 +110,6 @@ class MCIdentitySkillCentralServerTest {
      */
     private CapturedRequest first(String method) {
         return requests.stream().filter(r -> r.method().equals(method)).findFirst().orElseThrow();
-    }
-
-    /**
-     * Registering a skill posts its code, name and item template.
-     * @throws Exception On a transport failure.
-     */
-    @Test
-    void createSkillPostsTheDefinition() throws Exception {
-        client.createSkill("dash", "Dash", null).get();
-        CapturedRequest request = first("POST");
-        assertEquals("/v1/skills", request.path());
-        JsonObject json = JsonParser.parseString(request.body()).getAsJsonObject();
-        assertEquals("dash", json.get("systemCode").getAsString());
-        assertEquals("Dash", json.get("displayName").getAsString());
-        assertTrue(json.get("item").isJsonNull());
-    }
-
-    /**
-     * Reading the registry parses codes, names and a null item.
-     * @throws Exception On a transport failure.
-     */
-    @Test
-    void getSkillsParsesTheRegistry() throws Exception {
-        Collection<SkillType> skills = client.getSkills().get();
-        SkillType skill = skills.iterator().next();
-        assertEquals("dash", skill.getSystemCode());
-        assertEquals("Dash", skill.getDisplayName());
-        assertNull(skill.getItem());
     }
 
     /**

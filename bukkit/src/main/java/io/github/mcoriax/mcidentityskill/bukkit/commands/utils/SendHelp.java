@@ -1,9 +1,10 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.utils;
 
 import io.github.mcoriax.mcidentityskill.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentityskill.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
+
+import static io.github.mcoriax.mcidentityskill.bukkit.util.SkillMessages.CHAT;
 
 /**
  * Prints the {@code /skill} usage summary.
@@ -23,7 +24,7 @@ public final class SendHelp {
      * @param sender The recipient.
      */
     public static void execute(CommandSender sender) {
-        Messages.info(sender, "Skill items store their data on the item itself.");
+        CHAT.info(sender, "Skill items store their data on the item itself.");
         sender.sendMessage(ChatColor.GRAY + "  /skill"
                 + ChatColor.DARK_GRAY + " — open your skill menu, then click an empty"
                 + " slot while holding a skill item to equip it");

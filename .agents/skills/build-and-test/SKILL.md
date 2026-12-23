@@ -19,7 +19,7 @@ Compiles all five modules, runs the JUnit 5 suites and produces the engine jar.
 ## Prerequisites
 
 - The committed wrapper `./gradlew`; never a system `gradle`.
-- `GITHUB_ACTOR` and `GITHUB_TOKEN` exported, because the build resolves the `mcidentity-common` and `mcidentity-bukkit` artifacts from GitHub Packages ([[gradle-multi-project-rules]]).
+- `GITHUB_ACTOR` and `GITHUB_TOKEN` exported, because the build resolves the MCIdentity and MCLibs artifacts from GitHub Packages ([[gradle-multi-project-rules]]).
 - Network access for the foojay JDK resolver on a cold cache; `--offline` fails.
 
 ## Steps
