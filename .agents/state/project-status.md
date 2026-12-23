@@ -37,4 +37,4 @@ updated: 2026-12-23
 
 ## Last Change
 
-- [[2026-12-23-rename-repository|Rename Repository]]
+- [[2026-12-23-package-info|Package Descriptions]]
