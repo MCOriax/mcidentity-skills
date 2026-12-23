@@ -29,11 +29,13 @@ reads the settings block of that type:
 ## Rules
 
 * The SQL backends share every query in `AbstractSqlSkillDB`; each supplies its driver, URL,
-  item column type and upsert. All backends run on MCIdentity's `DatabaseWorker`, whose
+  item column type and insert. All backends run on MCIdentity's `DatabaseWorker`, whose
   shutdown waits for queued writes.
-* Every method returns a `CompletableFuture`. Reads log and resolve to a fallback ("nothing
-  equipped"), writes log and complete normally, and schema initialization completes
-  exceptionally, which makes `StorageRetry` log it and try again.
+* Every method returns a `CompletableFuture`, which fails when the backend failed
+  ([[safe-degradation]]). `StorageRetry` logs a failed schema step and tries again.
+* `equipSkill` stores only into a free slot and answers false for a taken one: an insert that
+  skips the primary key conflict in SQL, an upsert that conflicts on `_id` in MongoDB. The
+  central routes have no such request, so that client reads the slot first ([[known-issues#^central-skill-item-limit|known issue]]).
 * Bind every value; never format a caller's string into SQL.
 * A contract or schema change lands in every backend, including the central client, in the
   same change. Drivers are `compileOnly` and listed under `libraries` in `plugin.yml`.

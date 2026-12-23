@@ -100,8 +100,16 @@ public final class SkillMenu {
                     + " profession has no skill menu. Wear another profession first.");
             return;
         }
-        equipService.equipped(worn.playerUuid()).thenAccept(equipped ->
-                scheduler.runForEntity(player, () -> player.openInventory(build(equipped))));
+        equipService.equipped(worn.playerUuid()).whenComplete((equipped, error) ->
+                scheduler.runForEntity(player, () -> {
+                    if (error == null) {
+                        player.openInventory(build(equipped));
+                        return;
+                    }
+                    // An empty menu would claim that every slot is free.
+                    LOGGER.log(Level.WARNING, "Equipped skills could not be read for the menu", error);
+                    CHAT.error(player, "Your equipped skills could not be read. Try again later.");
+                }));
     }
 
     /**

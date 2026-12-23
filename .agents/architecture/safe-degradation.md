@@ -1,6 +1,6 @@
 ---
 name: Safe Degradation
-description: How MCIdentitySkills fails, with restriction checks failing closed and skill casts and storage failing soft.
+description: How MCIdentitySkills fails, with restriction checks failing closed and skill casts failing soft and storage failures reaching the player.
 tags:
   - agents/domain
   - area/architecture
@@ -34,10 +34,12 @@ Once a player is allowed, a failure to cast must not break the game thread:
 * An exception from MythicMobs is caught in `MythicSkillCaster`, never propagated into a
   listener, and never retried in a loop.
 
-## Storage fails soft
+## Storage never invents an answer
 
-A failed read of equipped slots shows "nothing equipped"; a failed write logs. A failed schema
-initialization is logged and tried again until it succeeds ([[storage-backends]]).
+A failed read or write reaches the caller. The menu does not open, an equip is refused and
+the player keeps the item, and the AI tools report an error. Never report a failed read as
+"nothing equipped": that shows a taken slot as free. A failed schema initialization is
+logged and tried again until it succeeds ([[storage-backends]]).
 
 ## Startup
 

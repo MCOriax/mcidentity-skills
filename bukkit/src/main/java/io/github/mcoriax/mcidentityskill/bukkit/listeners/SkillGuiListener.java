@@ -130,7 +130,7 @@ public final class SkillGuiListener implements Listener {
 
         equipService.equip(player, skillSlot, held).thenAccept(result ->
                 scheduler.runForEntity(player, () -> {
-                    if (EquipResultMessages.apply(player, held, skillSlot, result, DUPLICATE_MESSAGE)) {
+                    if (EquipResultMessages.send(player, skillSlot, result, DUPLICATE_MESSAGE)) {
                         menu.open(player);
                     }
                 }));

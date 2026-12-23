@@ -23,7 +23,7 @@ The full build, including the shaded universal jar, runs with:
 | Module | Coverage |
 |---|---|
 | `common` | Profession matching and the access policy — the plugin's core rule, in pure Java. |
-| `bukkit` | The PDC codec round trip and its handling of malformed item data, the menu slot layout, the place refusal, and the equip rules — including the base `player` identity being refused before storage is touched, an item carrying no skill code being refused, and one skill code matching across spellings; and the permission gate — every `/skill` subcommand refused before its handler runs without its own node, one subcommand's node enough without the `.admin` parent (`MCIdentitySkillCommandTest`), and completion offering only the subcommands the sender holds (`MCIdentitySkillTabCompleterTest`); the shipped `plugin.yml` (`PluginDescriptorTest`); and the plugin class loading next to an older MCIdentity (`PluginLinkingTest`). |
+| `bukkit` | The PDC codec round trip and its handling of malformed item data, the menu slot layout, the place refusal, and the equip rules — including two equips at once, the item coming back when it was not stored, the base `player` identity being refused before storage is touched, an item carrying no skill code being refused, and one skill code matching across spellings; and the permission gate — every `/skill` subcommand refused before its handler runs without its own node, one subcommand's node enough without the `.admin` parent (`MCIdentitySkillCommandTest`), and completion offering only the subcommands the sender holds (`MCIdentitySkillTabCompleterTest`); the shipped `plugin.yml` (`PluginDescriptorTest`); and the plugin class loading next to an older MCIdentity (`PluginLinkingTest`). |
 
 ## Why no server is booted
 

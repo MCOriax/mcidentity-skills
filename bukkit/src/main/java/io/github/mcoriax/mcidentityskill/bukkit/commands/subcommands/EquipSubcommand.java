@@ -81,6 +81,6 @@ public final class EquipSubcommand implements SkillSubcommand {
 
         equipService.equip(player, slot, held).thenAccept(result ->
                 scheduler.runForEntity(player, () ->
-                        EquipResultMessages.apply(player, held, slot, result, DUPLICATE_MESSAGE)));
+                        EquipResultMessages.send(player, slot, result, DUPLICATE_MESSAGE)));
     }
 }

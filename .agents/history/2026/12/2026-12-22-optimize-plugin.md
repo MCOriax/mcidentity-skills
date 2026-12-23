@@ -45,3 +45,13 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 
 - The plugin, its jar and its data folder are named `MCIdentitySkills`, and the plugin class `MCIdentitySkillsPlugin`. The owner asked for the plugin name only, so the repository, artifact, package, command, permission and storage names stay.
 - The item keys have the fixed namespace `mcidentityskill` ([[0007-fix-the-item-key-namespace]]). With the namespace taken from the plugin, `SkillItemCodecTest` failed under the new name.
+
+### Task 4: fix/skill-equip
+
+- Two equips at once filled two slots with one skill, or replaced a filled slot. One equip per player runs at a time and the insert skips a filled slot.
+- The item was taken from the hand after the write, so a player could keep or duplicate it, and a failed write still consumed it. It now leaves the hand first and comes back when it was not stored.
+- A failed read looked like empty slots. Failures now reach the menu, the equip and the AI tools.
+- `SkillEquipService` did not compare the profession of the item, although the rules say so.
+- `/skill give` told the target, not the sender, about problems, lost an item that did not fit, and touched the target's inventory off its thread on Folia.
+- `IMCIdentitySkillDB#setEquippedSkill` became `equipSkill`, which answers whether the slot was free.
+- The tests for two equips at once, the profession, hidden storage failures and the `/skill give` answers failed on the behaviour before this branch. No server, MongoDB, MySQL or PostgreSQL was available, so those paths are compiled only.

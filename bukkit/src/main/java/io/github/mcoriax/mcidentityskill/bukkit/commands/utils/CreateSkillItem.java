@@ -1,11 +1,14 @@
 package io.github.mcoriax.mcidentityskill.bukkit.commands.utils;
 
 import io.github.mcengine.mclibs.bukkit.message.Messages;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskill.api.model.SkillData;
 import io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillService;
 import io.github.mcoriax.mcidentityskill.bukkit.mythic.MythicSkillCaster;
+import io.github.mcoriax.mcidentityskill.bukkit.util.PlayerItems;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -37,31 +40,35 @@ public final class CreateSkillItem {
     }
 
     /**
-     * Creates the skill item and gives it to the player.
+     * Creates the skill item and gives it to the player, on the player's thread.
+     * What does not fit into the inventory is dropped at their feet.
      *
      * @param service    The runtime facade owning the codec.
      * @param caster     Used to warn when MythicMobs does not know the skill.
+     * @param scheduler  Reaches the thread that owns the target.
+     * @param sender     Who gave the command and is told about problems.
      * @param target     The player receiving the item.
      * @param skillCode  The MythicMobs skill ID.
      * @param profession The profession allowed to hold and cast the item.
      * @param cooldown   The local re-use guard in seconds; 0 to leave cooldown
      *                   entirely to MythicMobs.
-     * @return True when the item was created and given.
+     * @return True when the item was created.
      */
     public static boolean execute(MCIdentitySkillService service, MythicSkillCaster caster,
-                                  Player target, String skillCode, String profession, int cooldown) {
+                                  PlatformScheduler scheduler, CommandSender sender, Player target,
+                                  String skillCode, String profession, int cooldown) {
         SkillData skill;
         try {
             skill = new SkillData(skillCode, profession, null, null, cooldown);
         } catch (IllegalArgumentException e) {
-            CHAT.error(target, "Could not create the skill item: " + e.getMessage());
+            CHAT.error(sender, "Could not create the skill item: " + e.getMessage());
             return false;
         }
 
         ItemStack item = new ItemStack(SKILL_MATERIAL);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) {
-            CHAT.error(target, "Failed to create the skill item.");
+            CHAT.error(sender, "Failed to create the skill item.");
             return false;
         }
 
@@ -72,17 +79,17 @@ public final class CreateSkillItem {
         item.setItemMeta(meta);
 
         if (!service.codec().write(item, skill)) {
-            CHAT.error(target, "Failed to write the skill data onto the item.");
+            CHAT.error(sender, "Failed to write the skill data onto the item.");
             return false;
         }
 
-        target.getInventory().addItem(item);
+        scheduler.executeForEntity(target, () -> PlayerItems.give(target, item));
 
         // A skill ID MythicMobs cannot resolve is worth knowing about now rather
         // than the first time somebody right-clicks. The item is still created:
         // the skill may be defined in a MythicMobs pack that loads later.
         if (!caster.isKnownSkill(skill.skillCode())) {
-            CHAT.info(target, "Note: MythicMobs does not currently know the skill '"
+            CHAT.info(sender, "Note: MythicMobs does not currently know the skill '"
                     + Messages.plain(skill.skillCode()) + "'.");
         }
         return true;

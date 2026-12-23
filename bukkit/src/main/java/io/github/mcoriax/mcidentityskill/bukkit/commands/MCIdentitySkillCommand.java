@@ -58,7 +58,7 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
         this.menu = new MenuSubcommand(menu);
         this.subcommands = Map.of(
                 "info", new InfoSubcommand(service),
-                "give", new GiveSubcommand(service, caster),
+                "give", new GiveSubcommand(service, caster, scheduler),
                 "clear", new ClearSubcommand(service),
                 "equip", new EquipSubcommand(service, equipService, scheduler));
     }
