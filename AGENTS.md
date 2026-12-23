@@ -1,6 +1,6 @@
 ---
 name: Agent Entry File
-description: Entry point for AI agents working in mcidentity-skill. Summarizes the repository and links to detailed docs, skills, current state, and history.
+description: Entry point for AI agents working in mcidentity-skills. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
 updated: 2026-12-22
@@ -11,14 +11,14 @@ updated: 2026-12-22
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mcidentity-skill` builds MCIdentitySkills, an add-on to the MCIdentity core plugin. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
+`mcidentity-skills` builds MCIdentitySkills, an add-on to the MCIdentity core plugin. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
 
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.3.0 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.10.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.11.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 

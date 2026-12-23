@@ -35,7 +35,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Verification
 
 - The Publish and Release runs are green.
-- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skill` package repository. `tools` and `platforms:engine` are never published ([[engine-jar-export]]).
+- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skills` package repository. `tools` and `platforms:engine` are never published ([[engine-jar-export]]).
 
 ## Troubleshooting
 

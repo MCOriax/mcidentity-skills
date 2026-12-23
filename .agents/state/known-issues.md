@@ -1,9 +1,9 @@
 ---
 name: Known Issues
-description: Known bugs, limitations, and technical debt currently present in the mcidentity-skill repository.
+description: Known bugs, limitations, and technical debt currently present in the mcidentity-skills repository.
 tags:
   - agents/state
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Known Issues
@@ -15,11 +15,11 @@ updated: 2026-12-22
 - **Workaround:** Run the gates locally ([[ci-pipeline]]).
 - **Evidence:** [[ci-pipeline]]
 
-## Central server refuses real skill items ^central-skill-item-limit
+## Central server cannot tell two writers of one slot apart ^central-slot-race
 
 - **Where:** `PUT /v1/identities/:uuid/skills/:slot` of the central server
-- **Symptom:** The route accepts at most 255 characters and a serialized skill item is longer, so equipping with `database.type: central` fails. The player keeps the item. The route also replaces a filled slot, so `MCIdentitySkillCentralServer` reads the slot first and two servers writing at the same moment are not told apart.
-- **Workaround:** Use a database that the servers share. The fix belongs in `MCEngine/server-expressjs`.
+- **Symptom:** The route replaces a filled slot, so `MCIdentitySkillCentralServer` reads the slot first, and of two servers writing at the same moment the last one wins. Whole skill items need `MCEngine/server-expressjs` 0.8.1 or newer; older ones refuse anything over 255 characters.
+- **Workaround:** None needed in practice: a proxy keeps a player on one server.
 - **Evidence:** `common/src/main/java/io/github/mcoriax/mcidentityskill/common/central/MCIdentitySkillCentralServer.java`
 
 ## Same skill in two slots from two servers ^two-server-duplicate

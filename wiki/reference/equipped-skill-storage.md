@@ -74,9 +74,9 @@ can only reach the configured host.
 | `PUT /v1/identities/:uuid/skills/:slot` | Equip one slot. |
 | `GET /health` | Startup reachability check. |
 
-> **Known limit.** The central server accepts at most 255 characters for a slot, and a
-> serialised item is longer, so equipping on `central` fails and the player keeps the
-> item. Share a MySQL, PostgreSQL or MongoDB database between servers instead.
+> **Server version.** Equipping on `central` needs server-expressjs 0.8.1 or newer. An
+> older one accepts at most 255 characters for a slot, and a serialised item is longer, so
+> equipping fails and the player keeps the item.
 
 ## An equipped skill is permanent
 

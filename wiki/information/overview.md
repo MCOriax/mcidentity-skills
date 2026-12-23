@@ -8,7 +8,7 @@
 |---|---|
 | **Platform** | [github.com](https://github.com) |
 | **Organization** | [MCOriax](https://github.com/MCOriax) |
-| **Repository** | [mcidentity-skill](https://github.com/MCOriax/mcidentity-skill) |
+| **Repository** | [mcidentity-skills](https://github.com/MCOriax/mcidentity-skills) |
 | **Website** | [mcengine.github.io/mcoriax/extension/skills](https://mcengine.github.io/mcoriax/extension/skills/) |
 
 A standalone add-on plugin that adds profession-restricted skill items on top of

@@ -1,7 +1,7 @@
 # Developer API
 
-Other plugins can compile against the published `mcidentity-skill-api` and
-`mcidentity-skill-common` modules to read skill items and reuse the profession
+Other plugins can compile against the published `mcidentity-skills-api` and
+`mcidentity-skills-common` modules to read skill items and reuse the profession
 restriction.
 
 ## Coordinates
@@ -11,9 +11,9 @@ The library modules are published to the GitHub Maven registry under the
 
 | Artifact | Contents |
 |---|---|
-| `mcidentity-skill-api` | Pure Java contracts: the skill model and access decision types. |
-| `mcidentity-skill-common` | Pure Java logic: profession matching and the access policy. |
-| `mcidentity-skill-bukkit` | The Bukkit layer: PDC codec, listeners, commands, and the MythicMobs bridge. |
+| `mcidentity-skills-api` | Pure Java contracts: the skill model and access decision types. |
+| `mcidentity-skills-common` | Pure Java logic: profession matching and the access policy. |
+| `mcidentity-skills-bukkit` | The Bukkit layer: PDC codec, listeners, commands, and the MythicMobs bridge. |
 
 Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depend` or
 `softdepend` list; the server provides the classes at runtime.
@@ -22,14 +22,14 @@ Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depe
 // build.gradle
 dependencies {
     // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skill-api:0.10.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-common:0.10.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skill-bukkit:0.10.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.11.0'
 }
 ```
 
-The API types arrive with `mcidentity-skill-common`. Compiling against
-`mcidentity-skill-bukkit` also needs the MCLibs and MCIdentity libraries.
+The API types arrive with `mcidentity-skills-common`. Compiling against
+`mcidentity-skills-bukkit` also needs the MCLibs and MCIdentity libraries.
 
 ## Contracts
 
