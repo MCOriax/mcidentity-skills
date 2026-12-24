@@ -24,7 +24,7 @@ updated: 2026-12-24
 
 ## Rules
 
-* The minimum core is **7.0.0**. `MCIdentitySkillsPlugin#coreSupported` looks for a class
+* The minimum core is **7.0.0**. `MCIdentitySkillsLifecycle#coreSupported` looks for a class
   only that version has and the plugin disables itself with one severe message on an older
   core. `PluginLinkingTest` proves the plugin class loads without the core classes, so
   never name a core type in one of its fields or signatures unless that test still passes.

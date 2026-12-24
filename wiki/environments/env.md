@@ -56,7 +56,7 @@ model per modality. Any other value is used as written: an OpenRouter model id s
 `openrouter/free` for a modality, or an OpenRouter API key for `token`. A blank value
 counts as `global`. Without MCAgents a `global` value is empty.
 
-Other plugins read the resolved pair from `MCIdentitySkillsPlugin#getAgentsModel()` and
+Other plugins read the resolved pair from `MCIdentitySkillsProvider#getAgentsModel()` and
 `#getAgentsToken()`; `#getAgentsSettings()` returns the block as configured. On enable
 the plugin logs `AI agent model: global (MCAgents)` or the explicit model. The key is
 never logged.

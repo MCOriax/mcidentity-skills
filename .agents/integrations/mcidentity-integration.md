@@ -23,7 +23,7 @@ currently wears.
 
 * `api/ProfessionSource` is the pure-Java contract; `api` and `common` never name an
   MCIdentity type.
-* `MCIdentitySkillsPlugin` loads `MCIdentityProvider` from the services manager and binds it to
+* `MCIdentitySkillsLifecycle` loads `MCIdentityProvider` from the services manager and binds it to
   `getActiveProfession(UUID)`, a
   synchronous RAM-only lookup that returns empty when the player has no active session,
   which denies.
