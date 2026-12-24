@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-main: io.github.mcoriax.mcidentityskill.bukkit.MCIdentitySkillsPlugin
+main: io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillsPlugin
 api-version: '1.20'
 folia-supported: true
 author: MCOriax

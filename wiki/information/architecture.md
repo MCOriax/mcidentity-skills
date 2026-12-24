@@ -4,7 +4,7 @@
 
 The build is a Gradle multi-project. Pure Java modules never import a platform
 type; platform code lives in `bukkit`. All
-packages sit under `io.github.mcoriax.mcidentityskill`.
+packages sit under `io.github.mcoriax.mcidentityskills`.
 
 | Module | Role |
 |---|---|

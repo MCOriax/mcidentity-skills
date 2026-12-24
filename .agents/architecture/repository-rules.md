@@ -29,7 +29,7 @@ Orientation is in [[repository-map]].
 
 ## Conventions
 
-* Package root `io.github.mcoriax.mcidentityskill`, then the module name.
+* Package root `io.github.mcoriax.mcidentityskills`, then the module name.
 * Always the committed Gradle wrapper, never a system `gradle`.
 * The plugin is named `MCIdentitySkills`; the repository and the published artifacts are
   `mcidentity-skills`. The Java packages, the item key namespace and the storage names keep
