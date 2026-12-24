@@ -41,8 +41,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.14.1'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.14.1'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.15.0'
 }
 ```
 
