@@ -42,6 +42,6 @@ updated: 2026-12-22
 * Server APIs, MythicMobs, the MCLibs and the MCIdentity artifacts are always `compileOnly`; the
   server provides them. Bundling MythicMobs would load a second, conflicting copy.
   `compileOnly` dependencies are on the test classpath too.
-* Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml`, except
-  SQLite and MySQL, which the server brings.
+* Database drivers are `compileOnly`, at the version MCLibs lists: MCLibs provides them, and
+  this `plugin.yml` has no `libraries` block.
 * `platforms:engine` shades `api`, `common`, `tools` and `bukkit`, and nothing else.

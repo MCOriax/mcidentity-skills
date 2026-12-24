@@ -18,7 +18,7 @@ updated: 2026-12-23
 ## Central server cannot tell two writers of one slot apart ^central-slot-race
 
 - **Where:** `PUT /v1/identities/:uuid/skills/:slot` of the central server
-- **Symptom:** The route replaces a filled slot, so `MCIdentitySkillCentralServer` reads the slot first, and of two servers writing at the same moment the last one wins. Whole skill items need `MCEngine/server-expressjs` 0.8.1 or newer; older ones refuse anything over 255 characters.
+- **Symptom:** The route replaces a filled slot, so `MCIdentitySkillCentralServer` reads the slot first, and of two servers writing at the same moment the last one wins.
 - **Workaround:** None needed in practice: a proxy keeps a player on one server.
 - **Evidence:** `common/src/main/java/io/github/mcoriax/mcidentityskills/common/central/MCIdentitySkillCentralServer.java`
 

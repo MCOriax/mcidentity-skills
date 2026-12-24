@@ -38,4 +38,5 @@ reads the settings block of that type:
   central routes have no such request, so that client reads the slot first ([[known-issues#^central-slot-race|known issue]]).
 * Bind every value; never format a caller's string into SQL.
 * A contract or schema change lands in every backend, including the central client, in the
-  same change. Drivers are `compileOnly` and listed under `libraries` in `plugin.yml`.
+  same change. Drivers are `compileOnly`, and MCLibs provides them. A new one goes into the `plugin.yml` of
+  MCLibs first.
