@@ -29,6 +29,7 @@ updated: 2026-12-22
 | `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
 | `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. |
 | `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
+| `skills/` | Published skills for developers of other plugins, one job each. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
@@ -85,6 +86,9 @@ updated: 2026-12-22
 
 ## Skills
 
+For changing this repository:
+
+- [Add a Provider Function](.agents/skills/add-provider-function/SKILL.md): one new API function
 - [Build and Test MCIdentitySkills](.agents/skills/build-and-test/SKILL.md): build, test, jar
 - [Implement a Feature](.agents/skills/feature-implementation-steps/SKILL.md): layer by layer
 - [Add a PDC Field](.agents/skills/add-pdc-field/SKILL.md): extend the item layout
@@ -92,6 +96,15 @@ updated: 2026-12-22
 - [Propose Skill Items](.agents/skills/propose-skill-items/SKILL.md): draft definitions
 - [Publish a Release](.agents/skills/publish-release/SKILL.md): release branch and publishing
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+For developers of other plugins (published, public contract only):
+
+- [mcidentityskills-add-custom-skill](skills/mcidentityskills-add-custom-skill/SKILL.md): bring a skill from your own jar
+- [mcidentityskills-read-equipped-skills](skills/mcidentityskills-read-equipped-skills/SKILL.md): read the slots and cooldowns
+- [mcidentityskills-equip-skill](skills/mcidentityskills-equip-skill/SKILL.md): fill a slot
+- [mcidentityskills-create-skill-item](skills/mcidentityskills-create-skill-item/SKILL.md): give a skill item
+- [mcidentityskills-check-skill-access](skills/mcidentityskills-check-skill-access/SKILL.md): may this player use it
+- [mcidentityskills-listen-skill-events](skills/mcidentityskills-listen-skill-events/SKILL.md): watch or cancel equip and use
 
 ## State and History
 

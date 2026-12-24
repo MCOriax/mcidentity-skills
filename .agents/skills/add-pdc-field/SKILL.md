@@ -4,7 +4,7 @@ description: Add a field to the skill item PDC layout without breaking items tha
 metadata:
   tags: agents/skill area/skill-items
   related: "skill-item-pdc pdc-tampering"
-  updated: "2026-12-22"
+  updated: "2026-12-24"
 ---
 
 # Add a PDC Field
@@ -17,7 +17,8 @@ Extends the PDC layout as a compatibility-sensitive change, because the format a
 
 ## Prerequisites
 
-- Read [[skill-item-pdc]] and [[pdc-tampering]].
+- Keys live in `bukkit/pdc/SkillItemKeys` under the constant namespace `mcidentityskill`, which never changes: `skill_code` and `profession` (required), `display_name`, `skill_skin`, `cooldown_seconds` (optional). Key names are declared in `common/SkillKeys`.
+- Item data is untrusted: anyone with NBT access can write it.
 
 ## Steps
 
@@ -25,9 +26,10 @@ Extends the PDC layout as a compatibility-sensitive change, because the format a
 2. Make it optional. Define the fallback used when the key is absent, and make sure the fallback never widens access.
 3. Declare the key once in `SkillItemKeys`, with its fixed namespace.
 4. Extend `SkillItemCodec` to read and write it, parsing defensively: wrong types and out-of-range values are rejected, not coerced.
-5. Extend the model record in `api` (`SkillData`). A component rename breaks integrators ([[skill-provider-contract]]).
+5. Extend the model record in `api` (`SkillData`). A component rename breaks other plugins, and the examples under `skills/` that construct it change too.
 6. Test the round trip, the absent-key fallback and a malformed value.
-7. Document it in `wiki/reference/pdc.md` and [[skill-item-pdc]].
+7. Document it in `wiki/reference/pdc.md` and `.agents/items/skill-item-pdc.md`.
+8. Add it to the files under `skills/` that show `SkillData`.
 
 ## Verification
 

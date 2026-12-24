@@ -4,7 +4,7 @@ description: Produce an item that casts a MythicMobs skill and is restricted to 
 metadata:
   tags: agents/skill area/skill-items
   related: "skill-item-pdc profession-restriction mythicmobs-integration"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Create a Skill Item
@@ -17,16 +17,16 @@ Produces an item whose PDC carries a MythicMobs skill code and exactly one profe
 
 ## Prerequisites
 
-- A MythicMobs skill ID that MythicMobs can resolve.
+- A skill code: a MythicMobs skill ID, or the id of a custom skill another plugin registers.
 - A profession system code registered in MCIdentity, spelled as in its profession YAML.
 
 ## Steps
 
-1. Confirm the MythicMobs skill exists. An item pointing at a missing ID is denied at cast time, not at creation.
+1. Confirm the skill exists. An item pointing at a missing code is refused at cast time, not at creation.
 2. Confirm the profession exists.
-3. Build the item: material, display name and model data, then write the PDC keys through `SkillItemKeys`, never with string literals. `skill_code` and `profession` are both mandatory ([[skill-item-pdc]]).
+3. Build the item with `bukkit/SkillItemFactory#create(SkillData)`. It writes the PDC keys through `SkillItemCodec`; `skill_code` and `profession` are both mandatory.
 4. Read the item back through `SkillItemCodec` and assert the parsed model equals what was written.
-5. Check the restriction: with a matching worn profession the item equips and casts. With any other profession both are denied with a message naming the required profession ([[profession-restriction]]).
+5. Check the restriction: with a matching worn profession the item equips and casts. With any other profession, none, or the base `player` profession, both are denied.
 
 ## Verification
 
