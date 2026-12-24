@@ -27,7 +27,7 @@ Container, and every skill item is bound to exactly one profession.
 ```
 
 Put the jar from `platforms/engine/build/libs/` into `plugins/` with MCLibs 0.1.0 or newer
-and MCIdentity 6.0.0 or newer, and restart. See
+and MCIdentity 7.0.0 or newer, and restart. See
 [Installation](wiki/environments/installation.md).
 
 ## Documentation
@@ -40,6 +40,11 @@ and MCIdentity 6.0.0 or newer, and restart. See
 - [Installation](wiki/environments/installation.md) — installing and building.
 
 The website page is <https://mcengine.github.io/mcoriax/extension/skills/>.
+
+## Developer API
+
+Other plugins use `MCIdentitySkillsProvider` from Bukkit's services manager, and can add their
+own skills with `registerSkill`. See [Developer API](wiki/reference/api.md).
 
 ## Working with agents
 

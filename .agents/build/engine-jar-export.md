@@ -8,7 +8,7 @@ related:
   - "[[gradle-multi-project-rules]]"
 source-paths:
   - platforms/engine/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Engine Jar Export
@@ -20,7 +20,7 @@ install. It runs on every supported platform; the scheduler comes from MCLibs.
 
 1. `./gradlew build`, or `./gradlew :platforms:engine:shadowJar` for the jar alone. The jar
    is `platforms/engine/build/libs/MCIdentitySkills-{version}.jar`.
-2. The target server needs MCLibs 0.1.0 and MCIdentity 6.0.0 or newer; MythicMobs is needed for casts
+2. The target server needs MCLibs 0.1.0 and MCIdentity 7.0.0 or newer; MythicMobs is needed for casts
    ([[hard-dependencies]]).
 
 ## Checks before shipping

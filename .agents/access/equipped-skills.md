@@ -9,7 +9,7 @@ related:
   - "[[pdc-storage]]"
 source-paths:
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Equipped Skills
@@ -33,8 +33,8 @@ Slots are stored per player in `identity_equipped_skills`
 * The item leaves the main hand on the player's thread before the insert and comes back
   when the insert was refused or failed. Never take it after the write: the player could
   have moved it.
-* The rules live in the service, not the menu, so the menu click, `/skill equip` and any
-  future API caller inherit them. Both callers share `util/EquipResultMessages`.
+* The rules live in the service, not the menu, so the menu click, `/skill equip` and
+  `MCIdentitySkillsProvider#equipHeldSkill` inherit them. Both callers share `util/EquipResultMessages`.
 * The insert never replaces a filled slot, so the rule also holds between two servers
   ([[storage-backends]]).
 * No command or API clears a slot. `/skill clear` strips the held item, not a slot; a bad

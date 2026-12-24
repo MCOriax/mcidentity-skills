@@ -8,7 +8,7 @@ related:
   - "[[safe-degradation]]"
 source-paths:
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 # MythicMobs Integration
@@ -26,6 +26,12 @@ owns only who may cast what.
   skill configuration change, not a code change here.
 * Keep the mapping data-driven — skill IDs come from the item, never from a
   hardcoded table.
+
+## Custom skills
+
+A `skill_code` that matches a skill another plugin registered runs that `IdentitySkill`
+instead. Profession, event and cooldown checks happen first and are the same for both. The
+handler runs on the player's thread. MythicMobs does not need to be installed for it.
 
 ## Failure handling
 

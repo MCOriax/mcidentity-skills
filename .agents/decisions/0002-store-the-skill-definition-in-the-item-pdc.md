@@ -30,4 +30,4 @@ Skill code, profession, display name, skin and cooldown live in the `ItemStack` 
 ## Evidence
 
 - [[pdc-storage]]
-- `bukkit/src/main/java/io/github/mcoriax/mcidentityskill/bukkit/pdc/`
+- `bukkit/src/main/java/io/github/mcoriax/mcidentityskills/bukkit/pdc/`

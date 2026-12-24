@@ -4,7 +4,7 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3.x` API line.
-* **MCLibs 0.1.0 or newer** and **MCIdentity 6.0.0 or newer** — hard dependencies. On
+* **MCLibs 0.1.0 or newer** and **MCIdentity 7.0.0 or newer** — hard dependencies. On
   an older MCIdentity the plugin logs an error and disables itself.
 * **MythicMobs** — optional, but needed to cast skills. Without it the plugin
   loads and writes its config, and every skill cast is refused.

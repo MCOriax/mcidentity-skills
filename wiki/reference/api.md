@@ -1,8 +1,12 @@
 # Developer API
 
-Other plugins can compile against the published `mcidentity-skills-api` and
-`mcidentity-skills-common` modules to read skill items and reuse the profession
-restriction.
+Get `MCIdentitySkillsProvider` from Bukkit's services manager. It is the whole API: add
+custom skills, check, read and equip skills, and create skill items.
+
+```java
+MCIdentitySkillsProvider skills =
+        Bukkit.getServicesManager().load(MCIdentitySkillsProvider.class); // null when disabled
+```
 
 ## Coordinates
 
@@ -22,14 +26,25 @@ Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depe
 // build.gradle
 dependencies {
     // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.11.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.11.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.12.0'
 }
 ```
 
 The API types arrive with `mcidentity-skills-common`. Compiling against
 `mcidentity-skills-bukkit` also needs the MCLibs and MCIdentity libraries.
+
+## Provider functions
+
+| Function | Does |
+|---|---|
+| `registerSkill(IdentitySkill)`, `unregisterSkill(id)`, `hasSkill(id)` | Custom skills. An item with that skill code runs the handler on the player's thread instead of MythicMobs. |
+| `checkSkill(uuid, SkillData)` | The profession restriction, with the reason. |
+| `getEquippedSkills(uuid)`, `getEquippedItems(uuid)` | The ten slots as data or as stored items. |
+| `equipHeldSkill(uuid, slot)` | Equips the main hand item, under the menu's rules. |
+| `giveSkillItem(uuid, SkillData)` | Creates a skill item for an online player. |
+| `getSkillCooldownMillis(uuid, code)` | The item cooldown left. |
 
 ## Contracts
 
@@ -41,6 +56,8 @@ The API types arrive with `mcidentity-skills-common`. Compiling against
 | `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
 | `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |
 | `DefaultSkillAccessPolicy` | `common` | The profession restriction itself, in pure Java. |
+| `IdentitySkill` | `api` | A custom skill: `id()` and `cast(UUID, SkillData)`. |
+| `EquipResult` | `api` | The outcome of an equip. |
 | `IMCIdentitySkillDB` | `api` | The storage of equipped skills. `SkillStorageFactory` in `common` creates one. |
 | `SkillItemCodec` | `bukkit` | Reads and writes skill data on an `ItemStack`. |
 
@@ -53,7 +70,7 @@ set a cancel reason and the player is told it.
 | Event | Fired when |
 |---|---|
 | `MCIdentitySkillEquipEvent` | A player is about to equip an allowed skill item. |
-| `MCIdentitySkillUseEvent` | A player is about to cast an allowed skill item, before MythicMobs is consulted. |
+| `MCIdentitySkillUseEvent` | A player is about to cast an allowed skill item, before the custom skill or MythicMobs runs. |
 
 ## Design guarantees
 
@@ -71,4 +88,5 @@ set a cancel reason and the player is told it.
 * No lookup of the skill items a player carries. The way to find them is to read the
   items in the inventory.
 * No way to bypass the profession restriction.
-* No skill execution API. Casting is MythicMobs' surface, not this plugin's.
+* No function that casts a skill. A player casts by using the item.
+* No way to empty a slot. Equipped skills are permanent.

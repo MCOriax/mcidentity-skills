@@ -32,6 +32,6 @@ The rune, skill and cosmetic add-ons each carried a copy of the scheduler abstra
 
 ## Evidence
 
-- `bukkit/src/main/java/io/github/mcoriax/mcidentityskill/bukkit/scheduler/Schedulers.java`
+- `bukkit/src/main/java/io/github/mcoriax/mcidentityskills/bukkit/scheduler/Schedulers.java`
 - `platforms/engine/` (`EngineSchedulers`)
 - [[folia-threading-model]]

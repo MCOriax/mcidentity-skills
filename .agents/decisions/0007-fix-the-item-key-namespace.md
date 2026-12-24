@@ -29,5 +29,5 @@ The owner renamed the plugin from MCIdentitySkill to MCIdentitySkills. `SkillIte
 
 ## Evidence
 
-- `bukkit/src/main/java/io/github/mcoriax/mcidentityskill/bukkit/pdc/SkillItemKeys.java`
+- `bukkit/src/main/java/io/github/mcoriax/mcidentityskills/bukkit/pdc/SkillItemKeys.java`
 - [[2026-12-22-optimize-plugin]]
