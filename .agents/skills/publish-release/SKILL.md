@@ -4,7 +4,7 @@ description: Publish the api, common and bukkit modules to GitHub Packages and c
 metadata:
   tags: agents/skill area/release
   related: "ci-pipeline engine-jar-export repository-rules"
-  updated: "2026-12-22"
+  updated: "2026-12-24"
 ---
 
 # Publish a Release
@@ -17,7 +17,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 
 ## Prerequisites
 
-- Owner approval for the version change ([[repository-rules]]).
+- Owner approval for the version change.
 - A green `./gradlew build` ([Build and Test MCIdentitySkills](../build-and-test/SKILL.md)).
 
 ## Steps
@@ -35,13 +35,13 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Verification
 
 - The Publish and Release runs are green.
-- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skills` package repository. `tools` and `platforms:engine` are never published ([[engine-jar-export]]).
+- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skills` package repository. `tools` and `platforms:engine` are never published.
 
 ## Troubleshooting
 
 > [!failure] Release does not start
-> Release runs after a successful Publish workflow run. Check the Publish run first ([[ci-pipeline]]).
+> Release runs after a successful Publish workflow run. Check the Publish run first.
 
 ## Related
 
-- [[gradle-multi-project-rules|Gradle Build Rules]]
+- `.agents/build/gradle-multi-project-rules.md`

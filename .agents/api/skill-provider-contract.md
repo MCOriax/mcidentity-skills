@@ -46,5 +46,5 @@ contracts more than one class implements (`IdentitySkill`, `ProfessionSource`,
   implementors. Prefer a default method, or a new interface.
 * Renaming a record component changes the accessor name and breaks callers.
   Treat the shape of `SkillData` as stable once released.
-* A change here updates `wiki/reference/api.md`
+* A change here updates `wiki/reference/api.md` and the `skills/` file that shows the function,
   in the same commit.

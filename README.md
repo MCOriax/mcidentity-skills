@@ -46,6 +46,11 @@ The website page is <https://mcengine.github.io/mcoriax/extension/skills/>.
 Other plugins use `MCIdentitySkillsProvider` from Bukkit's services manager, and can add their
 own skills with `registerSkill`. See [Developer API](wiki/reference/api.md).
 
+## Skills
+
+`skills/` holds one `SKILL.md` for each job another plugin has with MCIdentitySkills.
+`.agents/skills/` holds the ones for changing this repository.
+
 ## Working with agents
 
 [`AGENTS.md`](AGENTS.md) is the entry point for agents working in this repository.

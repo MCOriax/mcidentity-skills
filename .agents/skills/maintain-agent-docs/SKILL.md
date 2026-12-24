@@ -4,7 +4,7 @@ description: How the agent docs of mcidentity-skills are organized and how to ke
 metadata:
   tags: agents/skill area/agent-docs
   related: "project-status open-work history-index"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Maintain Agent Docs
@@ -18,8 +18,8 @@ Keeps `AGENTS.md` and `.agents/**` accurate whenever this repository changes.
 
 ## Prerequisites
 
-- Audience: `AGENTS.md` and everything under `.agents/` are written for AI agents. Human documentation stays in `README.md` and `wiki/`; the placement table is [[documentation-placement]]. Do not copy it into `.agents/`.
-- Scope: these docs cover only `mcidentity-skills`. The MCIdentity core, MythicMobs and MCAgents integrations are documented at contract level in [[mcidentity-integration]], [[mythicmobs-integration]] and [[hard-dependencies]], with no links into another repository.
+- Audience: `AGENTS.md` and everything under `.agents/` are written for AI agents. Human documentation stays in `README.md` and `wiki/`. Skills for developers of other plugins are in the root `skills/`.
+- Scope: these docs cover only `mcidentity-skills`. The MCIdentity core, MythicMobs and MCAgents integrations are documented at contract level in `.agents/integrations/`, with no links into another repository.
 
 ## Folder Map
 
@@ -43,6 +43,8 @@ Keeps `AGENTS.md` and `.agents/**` accurate whenever this repository changes.
 
 ## Rules
 
+- Every skill, in `skills/` and `.agents/skills/`, stands alone: one job, followable with only its `SKILL.md`.
+- When a provider function changes, the `skills/` file that shows it changes in the same commit.
 - File names are lowercase kebab-case and unique across all of `.agents/`.
 - Inside `.agents/` link with wikilinks by file name, such as `[[module-isolation]]`. In `AGENTS.md` use relative Markdown links only.
 - Every file starts on line 1 with frontmatter: `name`, then `description`, then optional `tags`, `related` (quoted wikilinks), `source-paths`, `updated`, plus `date` and `status` for history and decisions.

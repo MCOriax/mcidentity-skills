@@ -24,4 +24,4 @@ Other plugins had no entry point: they built policies and storage from parts. Th
 
 - A handler wins over a MythicMobs skill of the same name.
 - A plugin unregisters its skills in `onDisable`; the handler interface carries no owner.
-- A new API function goes in the provider, its work in a class beside it.
+- A new API function goes in the provider, its work in a class beside it, and a `skills/` file.

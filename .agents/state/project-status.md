@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## Implemented Capabilities
 
-- One API file, `MCIdentitySkillsProvider`, with custom skills: complete, see [[0008-one-api-file]]
+- One API file, `MCIdentitySkillsProvider`, with custom skills and user skills under `skills/`: complete, see [[0008-one-api-file]]
 - Profession restriction with fail-closed denial: complete, see [[profession-restriction]]
 - Skill items defined in the item PDC: complete, see [[skill-item-pdc]]
 - Ten permanent equip slots with menu and `/skill` subcommands: complete, see [[equipped-skills]]
