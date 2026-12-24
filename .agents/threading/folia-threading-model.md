@@ -8,8 +8,7 @@ related:
   - "[[pdc-read-budget]]"
 source-paths:
   - bukkit/
-  - platforms/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Threading and Async Work

@@ -23,10 +23,10 @@ Container, and every skill item is bound to exactly one profession.
 
 ```bash
 ./gradlew build                            # compile every module and run tests
-./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
+./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Put the jar from `platforms/engine/build/libs/` into `plugins/` with MCLibs 0.5.0 or newer
+Put the jar from `build/libs/` into `plugins/` with MCLibs 0.5.0 or newer
 and MCIdentity 7.0.0 or newer, and restart. See
 [Installation](wiki/environments/installation.md).
 

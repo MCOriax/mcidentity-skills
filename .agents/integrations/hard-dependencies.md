@@ -7,7 +7,7 @@ tags:
 related:
   - "[[mcidentity-integration]]"
 source-paths:
-  - platforms/engine/src/main/resources/plugin.yml
+  - bukkit/src/main/resources/plugin.yml
   - bukkit/
 updated: 2026-12-24
 ---

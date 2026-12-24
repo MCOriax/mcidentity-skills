@@ -3,7 +3,7 @@ name: publish-release
 description: Publish the api, common and bukkit modules to GitHub Packages and create the GitHub release through a release branch. Use only when the owner approves a release.
 metadata:
   tags: agents/skill area/release
-  related: "ci-pipeline engine-jar-export repository-rules"
+  related: "ci-pipeline server-jar-export repository-rules"
   updated: "2026-12-24"
 ---
 
@@ -35,7 +35,7 @@ Publishes the library modules and tags the version when a `release/*` pull reque
 ## Verification
 
 - The Publish and Release runs are green.
-- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skills` package repository. `tools` and `platforms:engine` are never published.
+- Published modules are `api`, `common` and `bukkit` under group `io.github.mcoriax` at the `MCOriax/mcidentity-skills` package repository. `tools` is never published.
 
 ## Troubleshooting
 

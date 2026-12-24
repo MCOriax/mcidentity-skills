@@ -16,3 +16,4 @@ updated: 2026-12-24
 - 0006: [[0006-shared-code-from-mclibs|Shared Code from MCLibs and MCIdentity]] (accepted)
 - 0007: [[0007-fix-the-item-key-namespace|Fix the Item Key Namespace]] (accepted)
 - 0008: [[0008-one-api-file|One API File]] (accepted)
+- 0009: [[0009-server-jar-in-bukkit|Server Jar in bukkit]] (accepted)

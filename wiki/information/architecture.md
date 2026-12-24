@@ -11,8 +11,7 @@ packages sit under `io.github.mcoriax.mcidentityskills`. Other plugins reach the
 | `api` | Pure Java contracts: the skill model and the access decision types. |
 | `common` | Pure Java logic: profession matching and the access policy. |
 | `tools` | Pure Java MCAgents AI tools; see [AI Tools](../reference/ai-tools.md). |
-| `bukkit` | The plugin on every server: the plugin class, the PDC codec, listeners, commands, and the MythicMobs bridge. |
-| `platforms:engine` | `plugin.yml`, `config.yml` and the only distributed jar. |
+| `bukkit` | The plugin on every server: the plugin class, the PDC codec, listeners, commands, and the MythicMobs bridge. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 
 ## Storage architecture
 
