@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for mcidentity-skills, with their status.
 tags:
   - agents/decision
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Decisions Index
@@ -15,3 +15,4 @@ updated: 2026-12-22
 - 0005: [[0005-adopt-the-shared-gradle-convention-plugin|Adopt the Shared Gradle Convention Plugin]] (accepted)
 - 0006: [[0006-shared-code-from-mclibs|Shared Code from MCLibs and MCIdentity]] (accepted)
 - 0007: [[0007-fix-the-item-key-namespace|Fix the Item Key Namespace]] (accepted)
+- 0008: [[0008-one-api-file|One API File]] (accepted)

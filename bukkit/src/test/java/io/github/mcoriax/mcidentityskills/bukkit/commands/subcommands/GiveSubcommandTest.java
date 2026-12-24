@@ -1,6 +1,5 @@
 package io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands;
 
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -25,7 +24,7 @@ class GiveSubcommandTest {
         CommandSender sender = mock(CommandSender.class);
         when(sender.getServer()).thenReturn(server);
 
-        new GiveSubcommand(null, null, mock(PlatformScheduler.class))
+        new GiveSubcommand(null, null)
                 .execute(sender, new String[] {"give", "Steve", " ", "miner"});
 
         verify(sender).sendMessage(contains("Could not create the skill item"));

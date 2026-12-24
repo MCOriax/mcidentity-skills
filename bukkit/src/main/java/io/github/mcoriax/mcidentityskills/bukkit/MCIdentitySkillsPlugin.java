@@ -8,7 +8,7 @@ import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry;
-import io.github.mcoriax.mcidentity.common.MCIdentityManager;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskills.bukkit.bridge.mcagents.BukkitSkillToolPort;
@@ -26,8 +26,12 @@ import io.github.mcoriax.mcidentityskills.common.DefaultSkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.common.SkillStorageFactory;
 import io.github.mcoriax.mcidentityskills.tools.GetMyEquippedSkillsTool;
 import io.github.mcoriax.mcidentityskills.tools.GetMySkillCooldownsTool;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+import io.github.mcoriax.mcidentityskills.common.SkillCooldowns;
+import io.github.mcoriax.mcidentityskills.common.SkillHandlers;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.event.Listener;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -42,9 +46,9 @@ import java.util.List;
 public class MCIdentitySkillsPlugin extends JavaPlugin {
 
     /**
-     * A class only MCIdentity 6.0.0 and newer have.
+     * A class only MCIdentity 7.0.0 and newer have.
      */
-    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry";
+    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.common.MCIdentityProvider";
 
     private static final String MYTHICMOBS = "MythicMobs";
 
@@ -55,7 +59,7 @@ public class MCIdentitySkillsPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         if (!coreSupported(getClassLoader())) {
-            getLogger().severe("MCIdentity 6.0.0 or newer is required. Update MCIdentity. Disabling...");
+            getLogger().severe("MCIdentity 7.0.0 or newer is required. Update MCIdentity. Disabling...");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -75,12 +79,19 @@ public class MCIdentitySkillsPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        startServices(scheduler);
+        MCIdentityProvider identity = getServer().getServicesManager().load(MCIdentityProvider.class);
+        if (identity == null) {
+            getLogger().severe("MCIdentity is not enabled. Disabling...");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        startServices(scheduler, identity);
         getLogger().info("MCIdentitySkillsPlugin has been enabled!");
     }
 
     @Override
     public void onDisable() {
+        getServer().getServicesManager().unregisterAll(this);
         if (storageRetry != null) {
             storageRetry.stop();
         }
@@ -94,7 +105,7 @@ public class MCIdentitySkillsPlugin extends JavaPlugin {
      * Whether the installed MCIdentity has the classes this plugin uses.
      *
      * @param loader The class loader to look through.
-     * @return True on MCIdentity 6.0.0 or newer.
+     * @return True on MCIdentity 7.0.0 or newer.
      */
     static boolean coreSupported(ClassLoader loader) {
         try {
@@ -121,30 +132,36 @@ public class MCIdentitySkillsPlugin extends JavaPlugin {
         return true;
     }
 
-    private void startServices(PlatformScheduler scheduler) {
+    private void startServices(PlatformScheduler scheduler, MCIdentityProvider identity) {
         if (!getServer().getPluginManager().isPluginEnabled(MYTHICMOBS)) {
             getLogger().warning("Optional plugin " + MYTHICMOBS + " was not found. The plugin stays enabled,"
-                    + " but skill items cannot be cast until it is installed.");
+                    + " but only custom skills from other plugins can be cast until it is installed.");
         }
-        ProfessionSource professions = playerUuid -> MCIdentityManager.getActiveProfession(playerUuid);
+        ProfessionSource professions = identity::getActiveProfession;
         SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys());
         MythicSkillCaster caster = new MythicSkillCaster(getLogger(),
                 () -> getServer().getPluginManager().isPluginEnabled(MYTHICMOBS));
-        MCIdentitySkillService skills = new MCIdentitySkillService(this, codec,
-                new DefaultSkillAccessPolicy(professions), caster);
         SkillEquipService equips = new SkillEquipService(professions, storage, codec, scheduler);
-        SkillMenu menu = new SkillMenu(equips, scheduler);
+        SkillHandlers handlers = new SkillHandlers(getLogger());
+        SkillCooldowns cooldowns = new SkillCooldowns();
+        MCIdentitySkillsProvider provider = new MCIdentitySkillsProvider(storage,
+                new BukkitSkillServer(scheduler, codec, equips), new DefaultSkillAccessPolicy(professions),
+                handlers, cooldowns);
+        MCIdentitySkillService skills = new MCIdentitySkillService(this, codec, provider, handlers, cooldowns, caster);
+        SkillMenu menu = new SkillMenu(equips, provider, scheduler);
 
         PluginCommand command = getCommand("skill");
-        command.setExecutor(new MCIdentitySkillCommand(skills, caster, equips, menu, scheduler));
+        command.setExecutor(new MCIdentitySkillCommand(skills, caster, provider, menu, scheduler));
         command.setTabCompleter(new MCIdentitySkillTabCompleter());
-        register(new SkillGuiListener(equips, codec, menu, scheduler));
+        register(new SkillGuiListener(provider, codec, menu, scheduler));
         register(new SkillEquipListener(skills));
         register(new SkillUseListener(skills));
         register(new SkillPlaceListener(skills));
 
-        BukkitSkillToolPort port = new BukkitSkillToolPort(this, scheduler, skills, equips);
+        BukkitSkillToolPort port = new BukkitSkillToolPort(this, professions, provider);
         AgentServices.register(this, List.of(new GetMyEquippedSkillsTool(port), new GetMySkillCooldownsTool(port)));
+        getServer().getServicesManager().register(MCIdentitySkillsProvider.class, provider, this,
+                ServicePriority.Normal);
     }
 
     private void register(Listener listener) {

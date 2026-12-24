@@ -3,16 +3,17 @@ name: Project Status
 description: Current state of the mcidentity-skills repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> `mcidentity-skills` is at version 0.11.1. It builds the MCIdentitySkills plugin. It adds profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, to the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar.
+> `mcidentity-skills` is at version 0.11.1. It builds the MCIdentitySkills plugin. It adds profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player and custom skills from other plugins, to the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar.
 
 ## Implemented Capabilities
 
+- One API file, `MCIdentitySkillsProvider`, with custom skills: complete, see [[0008-one-api-file]]
 - Profession restriction with fail-closed denial: complete, see [[profession-restriction]]
 - Skill items defined in the item PDC: complete, see [[skill-item-pdc]]
 - Ten permanent equip slots with menu and `/skill` subcommands: complete, see [[equipped-skills]]
@@ -26,15 +27,15 @@ updated: 2026-12-23
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-23 |
+| Build and tests | `./gradlew build` | passed | 2026-12-24 |
 
 ## Versions and Environment
 
 - Project version 0.11.1: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.1.0 and MCIdentity 6.0.0: the module build files.
+- Compiled against MCLibs 0.1.0 and MCIdentity 7.0.0: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.3.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-23-package-info|Package Descriptions]]
+- [[2026-12-24-provider-and-custom-skills|Provider and Custom Skills]]

@@ -1,5 +1,6 @@
-package io.github.mcoriax.mcidentityskills.bukkit.util;
+package io.github.mcoriax.mcidentityskills.common;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,13 +32,14 @@ public final class SkillCooldowns {
         if (expiries == null) {
             return 0L;
         }
-        Long expiry = expiries.get(skillCode);
+        String code = skillCode.toLowerCase(Locale.ROOT);
+        Long expiry = expiries.get(code);
         if (expiry == null) {
             return 0L;
         }
         long remaining = expiry - System.currentTimeMillis();
         if (remaining <= 0L) {
-            expiries.remove(skillCode);
+            expiries.remove(code);
             return 0L;
         }
         return remaining;
@@ -55,7 +57,7 @@ public final class SkillCooldowns {
         }
         expiryByPlayer
                 .computeIfAbsent(playerUuid, uuid -> new ConcurrentHashMap<>())
-                .put(skillCode, System.currentTimeMillis() + seconds * 1000L);
+                .put(skillCode.toLowerCase(Locale.ROOT), System.currentTimeMillis() + seconds * 1000L);
     }
 
     /**

@@ -1,22 +1,15 @@
 package io.github.mcoriax.mcidentityskills.bukkit.bridge.mcagents;
 
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
-import io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillGuiLayout;
-import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
 import io.github.mcoriax.mcidentityskills.tools.SkillToolPort;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -26,10 +19,8 @@ import java.util.logging.Logger;
 /**
  * Implements the skill tools' port against the running plugin.
  *
- * <p>The player lookup is a RAM read from MCIdentity's session cache and the
- * slot read goes through the asynchronous storage facade, so neither blocks a
- * game thread. Decoding a stored item touches the server's item factory, so it
- * hops to the thread that owns the player, exactly as the equip rules do.</p>
+ * <p>The profession is a RAM read and the slots come from the provider, so
+ * nothing blocks a game thread.</p>
  *
  * <p>Every failure — the plugin disabled, storage not wired, the player gone,
  * the read failing — reports {@link State#UNAVAILABLE} rather than an empty
@@ -41,24 +32,20 @@ public final class BukkitSkillToolPort implements SkillToolPort {
     private static final Logger LOGGER = Logger.getLogger(BukkitSkillToolPort.class.getName());
 
     private final Plugin plugin;
-    private final PlatformScheduler scheduler;
-    private final MCIdentitySkillService skillService;
-    private final SkillEquipService equipService;
+    private final ProfessionSource professions;
+    private final MCIdentitySkillsProvider provider;
 
     /**
      * Creates the port.
      *
-     * @param plugin       The running plugin.
-     * @param scheduler    Reaches the thread that owns a player.
-     * @param skillService Reads skill items and their cooldowns.
-     * @param equipService Reads the equipped slots.
+     * @param plugin      The running plugin.
+     * @param professions Reads the worn profession.
+     * @param provider    Reads the equipped skills and their cooldowns.
      */
-    public BukkitSkillToolPort(Plugin plugin, PlatformScheduler scheduler, MCIdentitySkillService skillService,
-                               SkillEquipService equipService) {
+    public BukkitSkillToolPort(Plugin plugin, ProfessionSource professions, MCIdentitySkillsProvider provider) {
         this.plugin = plugin;
-        this.scheduler = scheduler;
-        this.skillService = skillService;
-        this.equipService = equipService;
+        this.professions = professions;
+        this.provider = provider;
     }
 
     @Override
@@ -75,7 +62,8 @@ public final class BukkitSkillToolPort implements SkillToolPort {
             return CompletableFuture.completedFuture(Loadout.empty(State.UNAVAILABLE, null, slots));
         }
 
-        ActiveProfession worn = equipService.activeProfession(player).orElse(null);
+        ActiveProfession worn = professions.activeProfession(playerUuid)
+                .map(code -> new ActiveProfession(playerUuid, code)).orElse(null);
         if (worn == null) {
             return CompletableFuture.completedFuture(Loadout.empty(State.NO_PROFESSION, null, slots));
         }
@@ -84,66 +72,23 @@ public final class BukkitSkillToolPort implements SkillToolPort {
                     Loadout.empty(State.BASE_PROFESSION, worn.professionCode(), slots));
         }
 
-        return equipService.equipped(worn.playerUuid())
-                .thenCompose(equipped -> decodeOnOwner(player, worn, equipped))
+        return provider.getEquippedSkills(playerUuid)
+                .thenApply(equipped -> new Loadout(State.READY, worn.professionCode(), slots,
+                        new TreeMap<>(equipped).entrySet().stream()
+                                .map(entry -> describe(playerUuid, entry.getKey(), entry.getValue().orElse(null)))
+                                .toList()))
                 .exceptionally(error -> {
                     LOGGER.log(Level.WARNING, "Equipped skills could not be read for an AI tool", error);
                     return Loadout.empty(State.UNAVAILABLE, worn.professionCode(), slots);
                 });
     }
 
-    /**
-     * Decodes the stored slot items on the thread that owns the player.
-     *
-     * @param player       The player.
-     * @param worn         The player the slots belong to.
-     * @param equipped     Slot number to Base64 skill item.
-     * @return A future completing with the loadout.
-     */
-    private CompletableFuture<Loadout> decodeOnOwner(Player player, ActiveProfession worn,
-                                                     Map<Integer, String> equipped) {
-        int slots = SkillGuiLayout.slotCount();
-        if (equipped == null || equipped.isEmpty()) {
-            return CompletableFuture.completedFuture(
-                    new Loadout(State.READY, worn.professionCode(), slots, List.of()));
-        }
-        CompletableFuture<Loadout> answer = new CompletableFuture<>();
-        scheduler.runForEntity(player, () -> {
-            try {
-                List<EquippedSkill> skills = new ArrayList<>();
-                for (Map.Entry<Integer, String> entry : new TreeMap<>(equipped).entrySet()) {
-                    skills.add(describe(player.getUniqueId(), entry.getKey(), entry.getValue()));
-                }
-                answer.complete(new Loadout(State.READY, worn.professionCode(), slots, skills));
-            } catch (RuntimeException e) {
-                answer.completeExceptionally(e);
-            }
-        }, () -> answer.complete(Loadout.empty(State.UNAVAILABLE, worn.professionCode(), slots)));
-        return answer;
-    }
-
-    /**
-     * Describes one stored slot item.
-     *
-     * @param playerUuid   The player, whose cooldowns are read.
-     * @param slot         The skill slot number.
-     * @param payload      The Base64 item.
-     * @return The slot description; unreadable fields are null.
-     */
-    private EquippedSkill describe(UUID playerUuid, int slot, String payload) {
+    private EquippedSkill describe(UUID playerUuid, int slot, SkillData skill) {
         String label = SkillGuiLayout.isValidSlot(slot) ? SkillGuiLayout.label(slot) : "Slot " + slot;
-        SkillData skill = null;
-        try {
-            ItemStack item = ItemStackSerializer.deserialize(payload);
-            skill = skillService.codec().read(item).orElse(null);
-        } catch (IOException | ClassNotFoundException | RuntimeException e) {
-            LOGGER.log(Level.FINE, "Equipped skill in slot " + slot + " could not be decoded", e);
-        }
         if (skill == null) {
             return new EquippedSkill(slot, label, null, null, null, 0, 0L);
         }
-        long remaining = skillService.cooldowns().remainingMillis(playerUuid, skill.skillCode());
         return new EquippedSkill(slot, label, skill.skillCode(), skill.displayName(), skill.profession(),
-                skill.cooldownSeconds(), remaining);
+                skill.cooldownSeconds(), provider.getSkillCooldownMillis(playerUuid, skill.skillCode()));
     }
 }

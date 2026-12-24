@@ -3,6 +3,7 @@ package io.github.mcoriax.mcidentityskills.bukkit.gui;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -38,16 +39,21 @@ public final class SkillMenu {
 
     private final SkillEquipService equipService;
 
+    private final MCIdentitySkillsProvider provider;
+
     private final PlatformScheduler scheduler;
 
     /**
      * Creates the menu.
      *
      * @param equipService Reads the worn profession and the equipped slots.
+     * @param provider     Reads the equipped items.
      * @param scheduler    Reaches the thread that owns a player.
      */
-    public SkillMenu(SkillEquipService equipService, PlatformScheduler scheduler) {
+    public SkillMenu(SkillEquipService equipService, MCIdentitySkillsProvider provider,
+                     PlatformScheduler scheduler) {
         this.equipService = equipService;
+        this.provider = provider;
         this.scheduler = scheduler;
     }
 
@@ -100,7 +106,7 @@ public final class SkillMenu {
                     + " profession has no skill menu. Wear another profession first.");
             return;
         }
-        equipService.equipped(worn.playerUuid()).whenComplete((equipped, error) ->
+        provider.getEquippedItems(worn.playerUuid()).whenComplete((equipped, error) ->
                 scheduler.runForEntity(player, () -> {
                     if (error == null) {
                         player.openInventory(build(equipped));

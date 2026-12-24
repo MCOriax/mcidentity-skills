@@ -5,6 +5,11 @@ import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemKeys;
+import io.github.mcoriax.mcidentityskills.api.SkillAccessPolicy;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+import io.github.mcoriax.mcidentityskills.common.SkillCooldowns;
+import io.github.mcoriax.mcidentityskills.common.SkillHandlers;
+import io.github.mcoriax.mcidentityskills.common.SkillServer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.junit.jupiter.api.DisplayName;
@@ -13,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Logger;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.contains;
@@ -38,7 +44,10 @@ class SkillMenuTest {
         when(player.getUniqueId()).thenReturn(new UUID(0, 1));
 
         new SkillMenu(new SkillEquipService(uuid -> Optional.of("miner"), storage,
-                new SkillItemCodec(new SkillItemKeys()), scheduler), scheduler).open(player);
+                new SkillItemCodec(new SkillItemKeys()), scheduler),
+                new MCIdentitySkillsProvider(storage, mock(SkillServer.class), mock(SkillAccessPolicy.class),
+                        new SkillHandlers(Logger.getAnonymousLogger()), new SkillCooldowns()),
+                scheduler).open(player);
 
         verify(player).sendMessage(contains("could not be read"));
         verify(player, never()).openInventory(any(Inventory.class));

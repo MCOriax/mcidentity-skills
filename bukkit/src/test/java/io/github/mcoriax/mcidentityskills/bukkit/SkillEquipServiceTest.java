@@ -11,6 +11,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -63,10 +64,10 @@ class SkillEquipServiceTest {
         IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(wearing("player"), storage, codec(), mock(PlatformScheduler.class));
 
-        SkillEquipService.EquipResult result =
+        EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
-        assertEquals(SkillEquipService.EquipResult.BASE_PROFESSION, result);
+        assertEquals(EquipResult.BASE_PROFESSION, result);
         verifyNoInteractions(storage);
     }
 
@@ -76,10 +77,10 @@ class SkillEquipServiceTest {
         IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(wearing("  PLAYER "), storage, codec(), mock(PlatformScheduler.class));
 
-        SkillEquipService.EquipResult result =
+        EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
-        assertEquals(SkillEquipService.EquipResult.BASE_PROFESSION, result);
+        assertEquals(EquipResult.BASE_PROFESSION, result);
         verifyNoInteractions(storage);
     }
 
@@ -91,10 +92,10 @@ class SkillEquipServiceTest {
             throw new AssertionError("the profession source must not be consulted");
         }, storage, codec(), mock(PlatformScheduler.class));
 
-        SkillEquipService.EquipResult result =
+        EquipResult result =
                 service.equip(player(), 0, mock(ItemStack.class)).join();
 
-        assertEquals(SkillEquipService.EquipResult.INVALID_SLOT, result);
+        assertEquals(EquipResult.INVALID_SLOT, result);
         verifyNoInteractions(storage);
     }
 
@@ -104,10 +105,10 @@ class SkillEquipServiceTest {
         IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(uuid -> Optional.empty(), storage, codec(), mock(PlatformScheduler.class));
 
-        SkillEquipService.EquipResult result =
+        EquipResult result =
                 service.equip(player(), 1, mock(ItemStack.class)).join();
 
-        assertEquals(SkillEquipService.EquipResult.NO_PROFESSION, result);
+        assertEquals(EquipResult.NO_PROFESSION, result);
         verifyNoInteractions(storage);
     }
 
@@ -159,10 +160,10 @@ class SkillEquipServiceTest {
         IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(wearing("miner"), storage, codec(), mock(PlatformScheduler.class));
 
-        SkillEquipService.EquipResult result =
+        EquipResult result =
                 service.equip(player(), 1, itemWithCode(null)).join();
 
-        assertEquals(SkillEquipService.EquipResult.UNREADABLE_ITEM, result);
+        assertEquals(EquipResult.UNREADABLE_ITEM, result);
         verifyNoInteractions(storage);
     }
 

@@ -10,7 +10,7 @@ source-paths:
   - bukkit/
   - common/
   - gradle.properties
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # MCIdentity Integration
@@ -23,7 +23,8 @@ currently wears.
 
 * `api/ProfessionSource` is the pure-Java contract; `api` and `common` never name an
   MCIdentity type.
-* `MCIdentitySkillsPlugin` binds it to `MCIdentityManager.getActiveProfession(UUID)`, a
+* `MCIdentitySkillsPlugin` loads `MCIdentityProvider` from the services manager and binds it to
+  `getActiveProfession(UUID)`, a
   synchronous RAM-only lookup that returns empty when the player has no active session,
   which denies.
 * Never read or write MCIdentity's database, config or item formats.

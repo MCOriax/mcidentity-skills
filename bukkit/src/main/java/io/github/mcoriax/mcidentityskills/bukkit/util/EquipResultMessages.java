@@ -1,7 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit.util;
 
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService.EquipResult;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillGuiLayout;
 import org.bukkit.entity.Player;
 
@@ -51,6 +51,7 @@ public final class EquipResultMessages {
             case BUSY -> CHAT.error(player, "Your last skill is still being equipped. Try again in a moment.");
             case STORAGE_FAILED -> CHAT.error(player,
                     "The skill could not be equipped right now. You keep the item.");
+            case PLAYER_OFFLINE -> CHAT.error(player, "That player is not online.");
             case WRONG_PROFESSION -> { }
         }
         return false;

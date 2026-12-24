@@ -4,6 +4,7 @@ import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillGuiLayout;
@@ -102,17 +103,6 @@ public final class SkillEquipService {
         UUID playerUuid = player.getUniqueId();
         return professionSource.activeProfession(playerUuid)
                 .map(code -> new ActiveProfession(playerUuid, code));
-    }
-
-    /**
-     * Reads the skills a player has equipped.
-     *
-     * @param playerUuid The player's UUID.
-     * @return A future containing slot number to Base64 skill item. It fails when
-     *         they could not be read.
-     */
-    public CompletableFuture<Map<Integer, String>> equipped(UUID playerUuid) {
-        return storage.getEquippedSkills(playerUuid);
     }
 
     /**
@@ -248,33 +238,5 @@ public final class SkillEquipService {
             // A server that is stopping accepts no more tasks.
             gone.run();
         }
-    }
-
-    /**
-     * The outcome of an equip attempt.
-     */
-    public enum EquipResult {
-        /** The skill was written to the slot. */
-        EQUIPPED,
-        /** The slot already holds a skill, and equipped skills are permanent. */
-        SLOT_OCCUPIED,
-        /** The player already holds this skill in another slot. */
-        DUPLICATE_SKILL,
-        /** The slot number is outside the range the menu stores. */
-        INVALID_SLOT,
-        /** The player is not wearing a profession to equip against. */
-        NO_PROFESSION,
-        /** The worn profession wears the base profession, which owns no skills. */
-        BASE_PROFESSION,
-        /** The item could not be read or serialised for storage. */
-        UNREADABLE_ITEM,
-        /** The item belongs to another profession. The player has already been told which. */
-        WRONG_PROFESSION,
-        /** The item left the player's main hand before it could be taken. */
-        ITEM_MOVED,
-        /** Another equip of this player has not finished. */
-        BUSY,
-        /** The slots could not be read or written. The player keeps the item. */
-        STORAGE_FAILED
     }
 }

@@ -1,6 +1,5 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
-import io.github.mcoriax.mcidentityskills.api.SkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccess;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
@@ -10,7 +9,9 @@ import io.github.mcoriax.mcidentityskills.bukkit.event.MCIdentitySkillUseEvent;
 import io.github.mcoriax.mcidentityskills.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskills.bukkit.util.SkillMessages;
-import io.github.mcoriax.mcidentityskills.bukkit.util.SkillCooldowns;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+import io.github.mcoriax.mcidentityskills.common.SkillCooldowns;
+import io.github.mcoriax.mcidentityskills.common.SkillHandlers;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -36,21 +37,27 @@ public final class MCIdentitySkillService {
 
     private final Plugin plugin;
     private final SkillItemCodec codec;
-    private final SkillAccessPolicy policy;
+    private final MCIdentitySkillsProvider provider;
+    private final SkillHandlers handlers;
     private final MythicSkillCaster caster;
-    private final SkillCooldowns cooldowns = new SkillCooldowns();
+    private final SkillCooldowns cooldowns;
 
     /**
      * @param plugin The owning plugin, used to fire events.
-     * @param codec  Reads and writes skill data on items.
-     * @param policy Decides whether the holder's profession allows the item.
+     * @param codec Reads and writes skill data on items.
+     * @param provider Answers the profession check.
+     * @param handlers The custom skills.
+     * @param cooldowns The running cooldowns.
      * @param caster Hands allowed skills to MythicMobs.
      */
     public MCIdentitySkillService(Plugin plugin, SkillItemCodec codec,
-                                  SkillAccessPolicy policy, MythicSkillCaster caster) {
+                                  MCIdentitySkillsProvider provider, SkillHandlers handlers,
+                                  SkillCooldowns cooldowns, MythicSkillCaster caster) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.codec = Objects.requireNonNull(codec, "codec");
-        this.policy = Objects.requireNonNull(policy, "policy");
+        this.provider = Objects.requireNonNull(provider, "provider");
+        this.handlers = Objects.requireNonNull(handlers, "handlers");
+        this.cooldowns = Objects.requireNonNull(cooldowns, "cooldowns");
         this.caster = Objects.requireNonNull(caster, "caster");
     }
 
@@ -126,7 +133,7 @@ public final class MCIdentitySkillService {
         // Empty means the item claims to be a skill but will not parse. The
         // policy denies that rather than honouring part of it.
         SkillData skill = codec.read(item).orElse(null);
-        SkillAccessResult result = policy.evaluate(player == null ? null : player.getUniqueId(), skill);
+        SkillAccessResult result = provider.checkSkill(player == null ? null : player.getUniqueId(), skill);
         return new Evaluation(skill, result);
     }
 
@@ -190,7 +197,10 @@ public final class MCIdentitySkillService {
             return false;
         }
 
-        if (!caster.cast(player, skill)) {
+        boolean cast = handlers.has(skill.skillCode())
+                ? handlers.cast(player.getUniqueId(), skill)
+                : caster.cast(player, skill);
+        if (!cast) {
             CHAT.error(player, "That skill could not be cast right now.");
             return false;
         }

@@ -3,7 +3,7 @@
 // code, so nothing is shaded.
 dependencies {
     api project(':api')
-    compileOnly 'io.github.mcoriax:mcidentity-common:6.0.0'
+    compileOnly 'io.github.mcoriax:mcidentity-common:7.0.0'
     compileOnly 'io.github.mcengine:plugin-libs-common:0.1.0'
     compileOnly 'com.google.code.gson:gson:2.14.0'
     compileOnly 'org.mongodb:mongodb-driver-sync:5.9.1'

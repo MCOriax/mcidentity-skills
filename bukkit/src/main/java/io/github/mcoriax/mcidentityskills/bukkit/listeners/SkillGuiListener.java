@@ -1,7 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit.listeners;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillMenu;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
@@ -32,7 +32,7 @@ import static io.github.mcoriax.mcidentityskills.bukkit.util.SkillMessages.CHAT;
  *
  * <p>Because the cancel rules out moving an item into the menu by hand, this
  * listener is also where a player equips: clicking a slot while holding a skill
- * item in the main hand asks {@link SkillEquipService} to fill it. The service
+ * item in the main hand asks {@link MCIdentitySkillsProvider} to fill it. The service
  * still owns every rule — an occupied slot, the base profession, and a missing
  * profession are all refused there, not here — so the menu is a way in and never
  * a second opinion.</p>
@@ -46,9 +46,9 @@ public final class SkillGuiListener implements Listener {
             "You already have that skill equipped. A skill can only be held in one slot.";
 
     /**
-     * Equip rules and slot reads.
+     * Equips the held skill.
      */
-    private final SkillEquipService equipService;
+    private final MCIdentitySkillsProvider provider;
 
     /**
      * Recognises a skill item, so an ordinary item never reaches storage.
@@ -60,14 +60,14 @@ public final class SkillGuiListener implements Listener {
     private final PlatformScheduler scheduler;
 
     /**
-     * @param equipService The equip rules and slot reads.
+     * @param provider     Equips the held skill.
      * @param codec        The item codec used to recognise a skill item.
      * @param menu         The skill menu, reopened after an equip.
      * @param scheduler    Reaches the thread that owns a player.
      */
-    public SkillGuiListener(SkillEquipService equipService, SkillItemCodec codec, SkillMenu menu,
+    public SkillGuiListener(MCIdentitySkillsProvider provider, SkillItemCodec codec, SkillMenu menu,
                             PlatformScheduler scheduler) {
-        this.equipService = Objects.requireNonNull(equipService, "equipService");
+        this.provider = Objects.requireNonNull(provider, "provider");
         this.codec = Objects.requireNonNull(codec, "codec");
         this.menu = Objects.requireNonNull(menu, "menu");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
@@ -128,7 +128,7 @@ public final class SkillGuiListener implements Listener {
             return;
         }
 
-        equipService.equip(player, skillSlot, held).thenAccept(result ->
+        provider.equipHeldSkill(player.getUniqueId(), skillSlot).thenAccept(result ->
                 scheduler.runForEntity(player, () -> {
                     if (EquipResultMessages.send(player, skillSlot, result, DUPLICATE_MESSAGE)) {
                         menu.open(player);

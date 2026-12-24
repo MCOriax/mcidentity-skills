@@ -2,7 +2,7 @@ package io.github.mcoriax.mcidentityskills.bukkit.commands;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands.ClearSubcommand;
 import io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands.EquipSubcommand;
 import io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands.GiveSubcommand;
@@ -48,19 +48,19 @@ public final class MCIdentitySkillCommand implements CommandExecutor {
     /**
      * @param service      The runtime facade.
      * @param caster       Used to validate skill IDs at creation time.
-     * @param equipService The equip rules.
+     * @param provider     The equip rules.
      * @param menu         The skill menu.
      * @param scheduler    Reaches the thread that owns a player.
      */
     public MCIdentitySkillCommand(MCIdentitySkillService service, MythicSkillCaster caster,
-                                  SkillEquipService equipService, SkillMenu menu,
+                                  MCIdentitySkillsProvider provider, SkillMenu menu,
                                   PlatformScheduler scheduler) {
         this.menu = new MenuSubcommand(menu);
         this.subcommands = Map.of(
                 "info", new InfoSubcommand(service),
-                "give", new GiveSubcommand(service, caster, scheduler),
+                "give", new GiveSubcommand(provider, caster),
                 "clear", new ClearSubcommand(service),
-                "equip", new EquipSubcommand(service, equipService, scheduler));
+                "equip", new EquipSubcommand(service, provider, scheduler));
     }
 
     @Override

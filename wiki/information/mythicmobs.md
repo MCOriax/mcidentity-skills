@@ -51,3 +51,8 @@ that loads later.
 All MythicMobs access goes through one bridge class in the `bukkit` module. No
 listener or command imports a MythicMobs type, so an upstream API change touches
 exactly one file.
+
+## Custom skills from other plugins
+
+Another plugin can register its own skill. An item with that skill code runs it instead of a
+MythicMobs skill, after the same profession and cooldown checks, also without MythicMobs.

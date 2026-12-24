@@ -7,7 +7,7 @@ author: MCOriax
 description: A universal skill add-on plugin for SpigotMC, PaperMC, and Folia
 
 # MCLibs holds the code this plugin shares with others. MCIdentity owns the
-# worn profession a skill item is checked against; 6.0.0 or newer is required,
+# worn profession a skill item is checked against; 7.0.0 or newer is required,
 # and an older one makes this plugin disable itself.
 depend:
   - MCLibs

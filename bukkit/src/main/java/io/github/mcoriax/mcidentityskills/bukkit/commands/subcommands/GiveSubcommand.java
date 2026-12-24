@@ -1,11 +1,10 @@
 package io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands;
 
 import io.github.mcengine.mclibs.bukkit.message.Messages;
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskills.bukkit.commands.utils.CreateSkillItem;
 import io.github.mcoriax.mcidentityskills.bukkit.mythic.MythicSkillCaster;
 import io.github.mcoriax.mcidentityskills.bukkit.permission.Permissions;
+import io.github.mcoriax.mcidentityskills.api.model.SkillData;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -20,24 +19,16 @@ public final class GiveSubcommand implements SkillSubcommand {
     /**
      * The runtime facade writing the item.
      */
-    private final MCIdentitySkillService service;
+    private final MCIdentitySkillsProvider provider;
 
     /**
      * Used to validate skill IDs at creation time.
      */
     private final MythicSkillCaster caster;
-    private final PlatformScheduler scheduler;
 
-    /**
-     * @param service   The runtime facade.
-     * @param caster    Used to validate skill IDs at creation time.
-     * @param scheduler Reaches the thread that owns the target.
-     */
-    public GiveSubcommand(MCIdentitySkillService service, MythicSkillCaster caster,
-                          PlatformScheduler scheduler) {
-        this.service = service;
+    public GiveSubcommand(MCIdentitySkillsProvider provider, MythicSkillCaster caster) {
+        this.provider = provider;
         this.caster = caster;
-        this.scheduler = scheduler;
     }
 
     @Override
@@ -68,9 +59,28 @@ public final class GiveSubcommand implements SkillSubcommand {
             }
         }
 
-        if (CreateSkillItem.execute(service, caster, scheduler, sender, target, args[2], args[3], cooldown)
-                && !sender.equals(target)) {
-            CHAT.success(sender, "Gave a " + Messages.plain(args[3])
+        SkillData skill;
+        try {
+            skill = new SkillData(args[2], args[3], null, null, cooldown);
+        } catch (IllegalArgumentException e) {
+            CHAT.error(sender, "Could not create the skill item: " + e.getMessage());
+            return;
+        }
+        provider.giveSkillItem(target.getUniqueId(), skill).thenAccept(given -> report(sender, target, skill, given));
+    }
+
+    private void report(CommandSender sender, Player target, SkillData skill, boolean given) {
+        if (!given) {
+            CHAT.error(sender, "Failed to create the skill item.");
+            return;
+        }
+        // The item is still created: the skill may come from a pack or plugin that loads later.
+        if (!provider.hasSkill(skill.skillCode()) && !caster.isKnownSkill(skill.skillCode())) {
+            CHAT.info(sender, "Note: MythicMobs does not currently know the skill '"
+                    + Messages.plain(skill.skillCode()) + "'.");
+        }
+        if (!sender.equals(target)) {
+            CHAT.success(sender, "Gave a " + Messages.plain(skill.profession())
                     + " skill item to " + target.getName() + ".");
         }
     }

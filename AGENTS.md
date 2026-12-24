@@ -25,7 +25,7 @@ updated: 2026-12-22
 | Path | Purpose |
 |------|---------|
 | `api/` | Pure Java contracts and models. Published. |
-| `common/` | Profession matching, access policy, storage backends, central client. Published. |
+| `common/` | `MCIdentitySkillsProvider` (the one API file), custom skills, cooldowns, profession matching, access policy, storage backends, central client. Published. |
 | `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
 | `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. |
 | `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
@@ -34,6 +34,7 @@ updated: 2026-12-22
 
 ## Key Boundaries
 
+- `common/.../MCIdentitySkillsProvider` is the whole API: each function has at most one guard and one call. Logic lives in the class it calls. See [Decision 0008](.agents/decisions/0008-one-api-file.md).
 - A skill's definition lives in the item PDC; the database holds only equipped slots keyed by player UUID. See [Storage Boundary](.agents/architecture/pdc-storage.md).
 - A skill item is usable only while the worn profession matches exactly; deny on doubt. See [Profession Restriction](.agents/access/profession-restriction.md).
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).
@@ -43,8 +44,8 @@ updated: 2026-12-22
 ## External Integrations
 
 - MCLibs, hard dependency: shared code, never copied or shaded. See [Decision 0006](.agents/decisions/0006-shared-code-from-mclibs.md).
-- MCIdentity core, hard dependency (6.0.0 or newer): [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
-- MythicMobs, soft dependency that owns every skill effect: [MythicMobs Integration](.agents/integrations/mythicmobs-integration.md).
+- MCIdentity core, hard dependency (7.0.0 or newer): [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MythicMobs, soft dependency that owns every skill effect except custom skills other plugins register: [MythicMobs Integration](.agents/integrations/mythicmobs-integration.md).
 - MCAgents and the other soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
 ## Documentation
@@ -56,7 +57,7 @@ updated: 2026-12-22
 - [Module Isolation](.agents/architecture/module-isolation.md): pure Java layers
 - [Safe Degradation](.agents/architecture/safe-degradation.md): fail-closed and fail-soft behaviour
 - [Storage Boundary](.agents/architecture/pdc-storage.md): what lives in the item and what in the database
-- [Skill Provider Contract](.agents/api/skill-provider-contract.md): the published `api` surface
+- [Skill Provider Contract](.agents/api/skill-provider-contract.md): the provider and the `api` types
 
 ### Items, Access and Storage
 

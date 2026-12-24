@@ -2,7 +2,7 @@ package io.github.mcoriax.mcidentityskills.bukkit.commands.subcommands;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillService;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
+import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import io.github.mcoriax.mcidentityskills.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentityskills.bukkit.util.EquipResultMessages;
 import org.bukkit.command.CommandSender;
@@ -34,19 +34,19 @@ public final class EquipSubcommand implements SkillSubcommand {
      */
     private final MCIdentitySkillService service;
 
-    private final SkillEquipService equipService;
+    private final MCIdentitySkillsProvider provider;
 
     private final PlatformScheduler scheduler;
 
     /**
      * @param service      The runtime facade.
-     * @param equipService The equip rules.
+     * @param provider     The equip rules.
      * @param scheduler    Reaches the thread that owns a player.
      */
-    public EquipSubcommand(MCIdentitySkillService service, SkillEquipService equipService,
+    public EquipSubcommand(MCIdentitySkillService service, MCIdentitySkillsProvider provider,
                            PlatformScheduler scheduler) {
         this.service = service;
-        this.equipService = equipService;
+        this.provider = provider;
         this.scheduler = scheduler;
     }
 
@@ -79,7 +79,7 @@ public final class EquipSubcommand implements SkillSubcommand {
             return;
         }
 
-        equipService.equip(player, slot, held).thenAccept(result ->
+        provider.equipHeldSkill(player.getUniqueId(), slot).thenAccept(result ->
                 scheduler.runForEntity(player, () ->
                         EquipResultMessages.send(player, slot, result, DUPLICATE_MESSAGE)));
     }

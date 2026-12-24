@@ -2,10 +2,10 @@ package io.github.mcoriax.mcidentityskills.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
-import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService.EquipResult;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
