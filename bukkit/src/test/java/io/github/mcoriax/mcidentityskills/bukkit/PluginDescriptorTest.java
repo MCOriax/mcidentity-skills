@@ -40,7 +40,7 @@ class PluginDescriptorTest {
         // load, not loadConfiguration: the latter reports a bad file through
         // Bukkit.getLogger(), which no server has installed here.
         YamlConfiguration yaml = new YamlConfiguration();
-        yaml.load(new File("../platforms/engine/src/main/resources", name));
+        yaml.load(new File("src/main/resources", name));
         return yaml;
     }
 

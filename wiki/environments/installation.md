@@ -45,7 +45,7 @@ warning. Every skill cast is refused until MythicMobs is installed.
 ```
 
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
-needed. The universal jar is `platforms/engine/build/libs/MCIdentitySkills-<version>.jar`.
+needed. The universal jar is `build/libs/MCIdentitySkills-<version>.jar`.
 
 The build compiles against the published MCIdentity and MCLibs libraries from GitHub
 Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token

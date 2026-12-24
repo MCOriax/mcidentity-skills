@@ -1,5 +1,5 @@
 ---
-name: Engine Jar Export
+name: Server Jar Export
 description: How the universal MCIdentitySkills jar is built, and what to check before shipping it.
 tags:
   - agents/domain
@@ -7,19 +7,19 @@ tags:
 related:
   - "[[gradle-multi-project-rules]]"
 source-paths:
-  - platforms/engine/
+  - bukkit/
 updated: 2026-12-24
 ---
 
-# Engine Jar Export
+# Server Jar Export
 
-The `MCIdentitySkills` jar built by `platforms:engine` is the only artifact server owners
+The `MCIdentitySkills` jar built by `bukkit` is the only artifact server owners
 install. It runs on every supported platform; the scheduler comes from MCLibs.
 
 ## Procedure
 
-1. `./gradlew build`, or `./gradlew :platforms:engine:shadowJar` for the jar alone. The jar
-   is `platforms/engine/build/libs/MCIdentitySkills-{version}.jar`.
+1. `./gradlew build`, or `./gradlew :bukkit:shadowJar` for the jar alone. The jar
+   is `build/libs/MCIdentitySkills-{version}.jar`.
 2. The target server needs MCLibs 0.5.0 and MCIdentity 7.0.0 or newer; MythicMobs is needed for casts
    ([[hard-dependencies]]).
 

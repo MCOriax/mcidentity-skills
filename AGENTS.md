@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in mcidentity-skills. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Agent Entry File
@@ -16,7 +16,7 @@ updated: 2026-12-22
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.4.1 (`build.gradle`), which also builds the shaded jar
+- Shared build logic from `io.github.mcengine.build-logic` 0.5.0 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
 - Version 0.14.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
@@ -27,8 +27,7 @@ updated: 2026-12-22
 | `api/` | Pure Java contracts and models. Published. |
 | `common/` | `MCIdentitySkillsProvider` (the one API file), custom skills, cooldowns, profession matching, access policy, storage backends, central client. Published. |
 | `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
-| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. |
-| `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
+| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins, one job each. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
@@ -80,7 +79,7 @@ updated: 2026-12-22
 ### Build, CI, Security and Wiki
 
 - [Gradle Build Rules](.agents/build/gradle-multi-project-rules.md): modules, scoping, shading
-- [Engine Jar Export](.agents/build/engine-jar-export.md): the distributed jar
+- [Server Jar Export](.agents/build/server-jar-export.md): the distributed jar
 - [Verification Gates](.agents/ci/ci-pipeline.md): workflows and local gates
 - [Secret Management](.agents/security/secret-management.md): credentials
 - [Documentation Placement](.agents/wiki/documentation-placement.md): which wiki page to update

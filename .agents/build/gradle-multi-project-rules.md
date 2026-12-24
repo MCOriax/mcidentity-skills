@@ -5,20 +5,20 @@ tags:
   - agents/domain
   - area/build
 related:
-  - "[[engine-jar-export]]"
+  - "[[server-jar-export]]"
 source-paths:
   - build.gradle
   - settings.gradle
   - gradle.properties
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Gradle Build Rules
 
 ## Modules
 
-`settings.gradle` includes five: `api`, `common`, `tools`, `bukkit` and `platforms:engine`.
-`api` and `platforms:engine` need no build file of their own.
+`settings.gradle` includes four: `api`, `common`, `tools` and `bukkit`.
+`api` needs no build file of its own.
 
 ## Build logic
 
@@ -44,4 +44,4 @@ updated: 2026-12-22
   `compileOnly` dependencies are on the test classpath too.
 * Database drivers are `compileOnly`, at the version MCLibs lists: MCLibs provides them, and
   this `plugin.yml` has no `libraries` block.
-* `platforms:engine` shades `api`, `common`, `tools` and `bukkit`, and nothing else.
+* `bukkit` shades `api`, `common`, `tools` and itself into the server jar, and nothing else.

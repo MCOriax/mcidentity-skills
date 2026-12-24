@@ -1,6 +1,6 @@
 ---
 name: Module Isolation
-description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to bukkit and platforms:engine.
+description: Constraint keeping api and common pure Java, with Minecraft and MythicMobs types confined to bukkit.
 tags:
   - agents/domain
   - area/architecture
@@ -11,7 +11,7 @@ source-paths:
   - common/
   - tools/
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Module Isolation
@@ -23,8 +23,8 @@ Strict architectural constraint on module boundaries.
 * The `api`, `common` and `tools` modules are **pure Java**. They must never import a
   Bukkit, Paper, Spigot, Folia or MythicMobs type.
 * All Minecraft-specific logic (reading and writing the PDC, listeners,
-  commands, the MythicMobs bridge, the plugin class) is confined to the `bukkit` module.
-  `platforms:engine` holds resources and no Java.
+  commands, the MythicMobs bridge, the plugin class) is confined to the `bukkit` module,
+  which also holds the resources.
 * Code that more than one plugin needs belongs in MCLibs or the MCIdentity libraries, never
   here ([[0006-shared-code-from-mclibs]]).
 

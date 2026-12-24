@@ -3,17 +3,17 @@ name: build-and-test
 description: Build every module, run the tests and build the universal jar with the committed Gradle wrapper. Use before reporting any code change complete.
 metadata:
   tags: agents/skill area/build
-  related: "gradle-multi-project-rules engine-jar-export ci-pipeline"
+  related: "gradle-multi-project-rules server-jar-export ci-pipeline"
   updated: "2026-12-24"
 ---
 
 # Build and Test MCIdentitySkills
 
-Compiles all five modules, runs the JUnit 5 suites and produces the engine jar.
+Compiles all four modules, runs the JUnit 5 suites and produces the server jar.
 
 ## When to Use
 
-- After any change under `api/`, `common/`, `tools/`, `bukkit/` or `platforms/`.
+- After any change under `api/`, `common/`, `tools/` or `bukkit/`.
 - Before opening a pull request that changes code.
 
 ## Prerequisites
@@ -24,7 +24,7 @@ Compiles all five modules, runs the JUnit 5 suites and produces the engine jar.
 
 ## Steps
 
-1. Build and test everything. The engine `shadowJar` runs as part of `build`; the jar is in `platforms/engine/build/libs/`.
+1. Build and test everything. `shadowJar` runs as part of `build`; the jar is in `build/libs/`.
    ```bash
    ./gradlew build
    ```
@@ -34,13 +34,13 @@ Compiles all five modules, runs the JUnit 5 suites and produces the engine jar.
    ```
 3. To build only the universal jar:
    ```bash
-   ./gradlew :platforms:engine:shadowJar
+   ./gradlew :bukkit:shadowJar
    ```
 
 ## Verification
 
 - `./gradlew build` ends with `BUILD SUCCESSFUL`.
-- `platforms/engine/build/libs/` holds one jar with `plugin.yml` and `config.yml` and the modules `api`, `common`, `tools` and `bukkit`, and no MCLibs or MCIdentity class.
+- `build/libs/` holds one jar with `plugin.yml` and `config.yml` and the modules `api`, `common`, `tools` and `bukkit`, and no MCLibs or MCIdentity class.
 
 ## Troubleshooting
 
