@@ -1,6 +1,6 @@
 ---
 name: Plugin Class and Version Check
-description: Left only start and stop in the plugin class, with the API in the provider.
+description: Only start and stop left in the plugin class, and a version check from the repository tags.
 tags:
   - agents/history
 date: 2026-12-24
@@ -14,3 +14,9 @@ date: 2026-12-24
 - `getAgentsSettings`, `getAgentsModel` and `getAgentsToken` moved from `MCIdentitySkillsPlugin` to `MCIdentitySkillsProvider`, on `AgentAccess` of MCLibs. A plugin that called them on the plugin class changes the class.
 - `MCIdentitySkillsLifecycle` loads on an old MCIdentity, like the plugin class. The linking test checks both.
 - Compiles against MCLibs 0.5.0, which a server now needs.
+
+## Version Check
+
+- `/skill version check`, node `mcoriax.mcidentity.skill.command.version` (op), and one check after every server start. Both come from `PluginVersions.enable` of MCLibs, called once the command is registered.
+- The running version is `version` of `plugin.yml`, which Gradle fills from `project-version`. The repository is `website` of `plugin.yml`. No Java file names a version.
+- The repository is private, so `config.yml` has `version_check.token`; blank reads `GITHUB_TOKEN`.

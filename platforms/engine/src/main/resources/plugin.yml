@@ -4,6 +4,7 @@ main: io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillsPlugin
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
+website: https://github.com/MCOriax/mcidentity-skills
 description: A universal skill add-on plugin for SpigotMC, PaperMC, and Folia
 
 # MCLibs holds the code this plugin shares with others. MCIdentity owns the
@@ -29,7 +30,7 @@ softdepend:
 commands:
   skill:
     description: Open the skill menu, and administer profession restricted skill items
-    usage: "/skill (admin: /skill <info|equip|give|clear>)"
+    usage: "/skill (admin: /skill <info|equip|give|clear|version check>)"
 
 permissions:
   mcoriax.mcidentity.skill.tool.*:
@@ -60,6 +61,7 @@ permissions:
       mcoriax.mcidentity.skill.command.equip: true
       mcoriax.mcidentity.skill.command.give: true
       mcoriax.mcidentity.skill.command.clear: true
+      mcoriax.mcidentity.skill.command.version: true
 
   mcoriax.mcidentity.skill.command.gui:
     description: Open the skill menu with /skill. The only player facing node
@@ -79,4 +81,8 @@ permissions:
 
   mcoriax.mcidentity.skill.command.clear:
     description: Strip skill data from an item with /skill clear
+    default: op
+
+  mcoriax.mcidentity.skill.command.version:
+    description: Check for a newer version with /skill version check
     default: op

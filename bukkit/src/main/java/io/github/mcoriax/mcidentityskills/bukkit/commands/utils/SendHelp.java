@@ -34,6 +34,7 @@ public final class SendHelp {
         line(sender, Permissions.GIVE, "/skill give <player> <skill> <profession> [cooldown]",
                 "create a skill item");
         line(sender, Permissions.CLEAR, "/skill clear", "strip skill data from the item in your hand");
+        line(sender, Permissions.VERSION, "/skill version check", "check for a newer version");
     }
 
     /**
