@@ -16,7 +16,7 @@ updated: 2026-12-22
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.3.0 (`build.gradle`), which also builds the shaded jar
+- Shared build logic from `io.github.mcengine.build-logic` 0.4.1 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
 - Version 0.12.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 

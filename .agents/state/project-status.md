@@ -32,10 +32,10 @@ updated: 2026-12-24
 ## Versions and Environment
 
 - Project version 0.12.0: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.1.0 and MCIdentity 7.0.0: the module build files.
-- Convention plugin `io.github.mcengine.build-logic` 0.3.0: `build.gradle`.
+- Compiled against MCLibs 0.4.0 and MCIdentity 7.1.0: the module build files.
+- Convention plugin `io.github.mcengine.build-logic` 0.4.1: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-24-provider-and-custom-skills|Provider and Custom Skills]]
+- [[2026-12-24-minecraft-26-4|Minecraft 26.4]]

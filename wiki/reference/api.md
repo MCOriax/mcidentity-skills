@@ -26,9 +26,9 @@ Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depe
 // build.gradle
 dependencies {
     // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.12.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.12.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.13.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.13.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.13.0'
 }
 ```
 

@@ -74,9 +74,7 @@ can only reach the configured host.
 | `PUT /v1/identities/:uuid/skills/:slot` | Equip one slot. |
 | `GET /health` | Startup reachability check. |
 
-> **Server version.** Equipping on `central` needs server-expressjs 0.8.1 or newer. An
-> older one accepts at most 255 characters for a slot, and a serialised item is longer, so
-> equipping fails and the player keeps the item.
+> **Server version.** `central` needs `MCEngine/server-axum` 1.0.0 or newer.
 
 ## An equipped skill is permanent
 
