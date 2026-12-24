@@ -19,12 +19,6 @@ commit them.
 
 Written to `plugins/MCIdentitySkills/config.yml` on first start.
 
-```yaml
-# Master switch. The plugin generates no data files and registers nothing
-# until this is turned on.
-enable: false
-```
-
 `database.type` selects where equipped skills are stored: `sqlite` (default), `mysql`,
 `postgresql`, `mongodb` or `central`. Each type except `central` reads the block of its own
 name under `database`; `central` reads `central_server`. An unknown type, or a
