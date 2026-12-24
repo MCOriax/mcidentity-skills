@@ -28,6 +28,7 @@ Every other subcommand is administrative and reaches operators only.
 | `/skill equip <slot>` | Equip the held skill item into one of your empty slots. | `mcoriax.mcidentity.skill.command.equip` |
 | `/skill give <player> <skill> <profession> [cooldown]` | Create a skill item and give it to a player. | `mcoriax.mcidentity.skill.command.give` |
 | `/skill clear` | Strip skill data from the item in your main hand, turning it back into an ordinary item. | `mcoriax.mcidentity.skill.command.clear` |
+| `/skill version check` | Checks for a newer version, see [Version check](#version-check). | `mcoriax.mcidentity.skill.command.version` |
 
 Every node in that table except the first is also granted by
 `mcoriax.mcidentity.skill.admin`.
@@ -48,7 +49,8 @@ for a player whose `command.gui` node was revoked while the menu was open.
 | `mcoriax.mcidentity.skill.command.equip` | `op` | `/skill equip` |
 | `mcoriax.mcidentity.skill.command.give` | `op` | `/skill give` |
 | `mcoriax.mcidentity.skill.command.clear` | `op` | `/skill clear` |
-| `mcoriax.mcidentity.skill.admin` | `op` | Every administrative command at once (`info`, `equip`, `give`, `clear`) |
+| `mcoriax.mcidentity.skill.command.version` | `op` | `/skill version check` |
+| `mcoriax.mcidentity.skill.admin` | `op` | Every administrative command at once (`info`, `equip`, `give`, `clear`, `version`) |
 | `mcoriax.mcidentity.skill.*` | `op` | Every command in this plugin |
 
 `mcoriax.mcidentity.skill.command.gui` is the only node a player holds. Revoking
@@ -109,3 +111,13 @@ Reading the item is the only way to see a skill's data. `/skill info` is that re
 
 There is no command to list every skill item on the server, or to look up which
 skill items a player carries: the way to find them is to look at the items.
+
+## Version check
+
+`/skill version check` compares the running version with the newest `v{version}` tag of
+[MCOriax/mcidentity-skills](https://github.com/MCOriax/mcidentity-skills) and tells you the result. The plugin does the same
+once after every server start, and writes the result to the server log. A `/reload` does not
+repeat it. The command needs `mcoriax.mcidentity.skill.command.version`, which operators have by default.
+
+The repository is private, so the check needs a GitHub token that may read it. Put it in
+`version_check.token` of `config.yml`, or in the environment variable `GITHUB_TOKEN`.

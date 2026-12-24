@@ -53,6 +53,11 @@ public final class Permissions {
      */
     public static final String CLEAR = ROOT + ".command.clear";
 
+    /**
+     * Check for a newer version.
+     */
+    public static final String VERSION = ROOT + ".command.version";
+
     private Permissions() {
     }
 }

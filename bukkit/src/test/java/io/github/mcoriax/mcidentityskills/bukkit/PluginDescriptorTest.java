@@ -33,7 +33,8 @@ class PluginDescriptorTest {
             "mcoriax.mcidentity.skill.command.info",
             "mcoriax.mcidentity.skill.command.equip",
             "mcoriax.mcidentity.skill.command.give",
-            "mcoriax.mcidentity.skill.command.clear");
+            "mcoriax.mcidentity.skill.command.clear",
+            "mcoriax.mcidentity.skill.command.version");
 
     private static YamlConfiguration resource(String name) throws Exception {
         // load, not loadConfiguration: the latter reports a bad file through

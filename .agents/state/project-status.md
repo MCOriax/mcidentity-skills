@@ -22,6 +22,7 @@ updated: 2026-12-24
 - MCAgents AI tools `get_my_equipped_skills` and `get_my_skill_cooldowns`: complete, see [[repository-map]]
 - Shared code from MCLibs and MCIdentity: complete, see [[0006-shared-code-from-mclibs]]
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
+- `/skill version check` and one check after every server start, through `PluginVersions` of MCLibs.
 
 ## Build and Test Health
 
