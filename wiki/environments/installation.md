@@ -18,10 +18,8 @@ No database server is required: equipped skills go to a local SQLite file unless
 
 1. Place `MCIdentitySkills-<version>.jar` into the server's `plugins/` folder,
    alongside MCIdentity and MythicMobs.
-2. Start the server once. The plugin writes `plugins/MCIdentitySkills/config.yml`
-   and then disables itself, because `enable` defaults to `false`.
-3. Set `enable: true` in that file.
-4. Restart the server.
+2. Restart the server. The plugin writes `plugins/MCIdentitySkills/config.yml`
+   and uses a SQLite file.
 
 The same universal jar runs on all three platforms; the server type is detected
 at enable time.

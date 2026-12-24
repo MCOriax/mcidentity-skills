@@ -73,13 +73,7 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        // A disabled plugin writes config.yml, which holds the switch, and nothing else.
         plugin.saveDefaultConfig();
-        if (!plugin.getConfig().getBoolean("enable", false)) {
-            plugin.getLogger().warning("Plugin is disabled in config.yml. No data files were generated. Disabling...");
-            plugin.getServer().getPluginManager().disablePlugin(plugin);
-            return;
-        }
         AgentAccess agents = AgentsConfig.access(plugin);
         plugin.getLogger().info("AI agent model: " + (agents.settings().globalModel(Modality.TEXT)
                 ? "global (MCAgents)" : agents.settings().model(Modality.TEXT)));
