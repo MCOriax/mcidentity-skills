@@ -36,6 +36,7 @@ updated: 2026-12-22
 ## Key Boundaries
 
 - `common/.../MCIdentitySkillsProvider` is the whole API: each function has at most one guard and one call. Logic lives in the class it calls. See [Decision 0008](.agents/decisions/0008-one-api-file.md).
+- `MCIdentitySkillsPlugin` holds only what the server calls and hands it to `MCIdentitySkillsLifecycle`. Put API in `MCIdentitySkillsProvider`, never in the plugin class.
 - A skill's definition lives in the item PDC; the database holds only equipped slots keyed by player UUID. See [Storage Boundary](.agents/architecture/pdc-storage.md).
 - A skill item is usable only while the worn profession matches exactly; deny on doubt. See [Profession Restriction](.agents/access/profession-restriction.md).
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).

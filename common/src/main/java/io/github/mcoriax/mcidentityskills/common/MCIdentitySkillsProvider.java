@@ -1,5 +1,8 @@
 package io.github.mcoriax.mcidentityskills.common;
 
+import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentsSettings;
+import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcoriax.mcidentityskills.api.IdentitySkill;
 import io.github.mcoriax.mcidentityskills.api.SkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
@@ -28,6 +31,7 @@ public final class MCIdentitySkillsProvider {
     private final SkillAccessPolicy policy;
     private final SkillHandlers handlers;
     private final SkillCooldowns cooldowns;
+    private final AgentAccess agents;
 
     /**
      * Creates the provider. Only MCIdentitySkills does this.
@@ -37,14 +41,16 @@ public final class MCIdentitySkillsProvider {
      * @param policy    the profession restriction
      * @param handlers  the custom skills
      * @param cooldowns the running cooldowns
+     * @param agents    the {@code agents} block of config.yml
      */
     public MCIdentitySkillsProvider(IMCIdentitySkillDB storage, SkillServer server, SkillAccessPolicy policy,
-                                    SkillHandlers handlers, SkillCooldowns cooldowns) {
+                                    SkillHandlers handlers, SkillCooldowns cooldowns, AgentAccess agents) {
         this.equipped = new EquippedSkillReader(storage, server);
         this.server = Objects.requireNonNull(server, "server");
         this.policy = Objects.requireNonNull(policy, "policy");
         this.handlers = Objects.requireNonNull(handlers, "handlers");
         this.cooldowns = Objects.requireNonNull(cooldowns, "cooldowns");
+        this.agents = Objects.requireNonNull(agents, "agents");
     }
 
     /**
@@ -150,5 +156,34 @@ public final class MCIdentitySkillsProvider {
      */
     public long getSkillCooldownMillis(UUID playerUuid, String skillCode) {
         return cooldowns.remainingMillis(playerUuid, skillCode);
+    }
+
+    /**
+     * Gets the {@code agents} block of config.yml as it is written.
+     *
+     * @return The settings; {@code global} values are not resolved.
+     */
+    public AgentsSettings getAgentsSettings() {
+        return agents.settings();
+    }
+
+    /**
+     * Gets the model the agent work of this plugin runs on: {@code agents.text}, or the one of
+     * MCAgents when it is {@code global}.
+     *
+     * @return The model, blank when it is global and MCAgents has none.
+     */
+    public String getAgentsModel() {
+        return agents.model(Modality.TEXT);
+    }
+
+    /**
+     * Gets the OpenRouter API key the agent work of this plugin spends: {@code agents.token}, or the
+     * one of MCAgents when it is {@code global}. Never log or show it.
+     *
+     * @return The key, blank when it is global and MCAgents has none.
+     */
+    public String getAgentsToken() {
+        return agents.token();
     }
 }

@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit.gui;
 
+import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentsSettings;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
@@ -46,7 +48,8 @@ class SkillMenuTest {
         new SkillMenu(new SkillEquipService(uuid -> Optional.of("miner"), storage,
                 new SkillItemCodec(new SkillItemKeys()), scheduler),
                 new MCIdentitySkillsProvider(storage, mock(SkillServer.class), mock(SkillAccessPolicy.class),
-                        new SkillHandlers(Logger.getAnonymousLogger()), new SkillCooldowns()),
+                        new SkillHandlers(Logger.getAnonymousLogger()), new SkillCooldowns(),
+                        new AgentAccess(new AgentsSettings(null, null), Optional::empty)),
                 scheduler).open(player);
 
         verify(player).sendMessage(contains("could not be read"));

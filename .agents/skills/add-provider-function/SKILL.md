@@ -42,7 +42,7 @@ Sources are under `src/main/java/io/github/mcoriax/mcidentityskills/` of each mo
    }
    ```
 3. Document it in that Javadoc only: what it does, parameters, what the future holds, failures, thread. Only JDK and `api` types; no server type.
-4. Commands, menu, listeners and tools get the provider by constructor from `MCIdentitySkillsPlugin`; replace what they called before.
+4. Commands, menu, listeners and tools get the provider by constructor from `MCIdentitySkillsLifecycle`; replace what they called before.
 5. Test the class that does the work in its module. `ProviderIsAnApiFileTest` fails when logic is in the provider.
 6. In the same commit, add the exact signature to the matching `skills/mcidentityskills-*/SKILL.md`, or add a new one for a new job, and update `wiki/reference/api.md`. The website publishes `skills/`, so write only what a caller needs and compile each Java example.
 

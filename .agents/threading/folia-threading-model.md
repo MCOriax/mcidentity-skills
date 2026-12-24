@@ -33,7 +33,7 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
 * `bukkit` compiles against plain `spigot-api` and schedules through the MCLibs
   `PlatformScheduler`. `PlatformSchedulers.create(plugin)` returns the Bukkit or the Folia
   one, bound to this plugin.
-* `MCIdentitySkillsPlugin` creates it once at enable time and hands it to the classes that
+* `MCIdentitySkillsLifecycle` creates it once at enable time and hands it to the classes that
   need it. There is no static registry.
 
 ## Review checklist for a change touching items, inventories or scheduling

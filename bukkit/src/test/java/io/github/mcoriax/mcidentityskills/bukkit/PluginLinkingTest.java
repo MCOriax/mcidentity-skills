@@ -27,11 +27,12 @@ class PluginLinkingTest {
     void testLinksWithoutTheCore() {
         ClassLoader loader = new CoreHidingLoader(getClass().getClassLoader());
 
-        assertTrue(MCIdentitySkillsPlugin.coreSupported(getClass().getClassLoader()));
-        assertFalse(MCIdentitySkillsPlugin.coreSupported(loader), "the loader must really hide the core");
+        assertTrue(MCIdentitySkillsLifecycle.coreSupported(getClass().getClassLoader()));
+        assertFalse(MCIdentitySkillsLifecycle.coreSupported(loader), "the loader must really hide the core");
 
         Class<?> plugin = assertDoesNotThrow(() -> Class.forName(
                 ADDON_PREFIX + "bukkit.MCIdentitySkillsPlugin", true, loader));
+        assertDoesNotThrow(() -> Class.forName(ADDON_PREFIX + "bukkit.MCIdentitySkillsLifecycle", true, loader));
         assertSame(loader, plugin.getClassLoader());
     }
 
