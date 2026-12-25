@@ -51,6 +51,8 @@ public final class EquipResultMessages {
             case BUSY -> CHAT.error(player, "Your last skill is still being equipped. Try again in a moment.");
             case STORAGE_FAILED -> CHAT.error(player,
                     "The skill could not be equipped right now. You keep the item.");
+            case STORAGE_UNCLEAR -> CHAT.error(player, "The storage did not answer. Open /skill later:"
+                    + " if the skill is not in the slot, an administrator can restore it from the server log.");
             case PLAYER_OFFLINE -> CHAT.error(player, "That player is not online.");
             case WRONG_PROFESSION -> { }
         }

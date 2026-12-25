@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskills.common.db;
 
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -48,7 +49,7 @@ class SQLiteSkillRoundTripTest {
     @DisplayName("An equipped skill item reads back byte for byte")
     void testRoundTrip() {
         String payload = "rO0ABXNyABpvcmcuYnVra2l0Lmludm==";
-        database.equipSkill(IDENTITY, 1, payload).join();
+        database.equipSkill(IDENTITY, 1, "code1", payload).join();
 
         assertEquals(payload, database.getEquippedSkills(IDENTITY).join().get(1));
     }
@@ -56,8 +57,8 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("Each slot is stored independently")
     void testSlotsIndependent() {
-        database.equipSkill(IDENTITY, 1, "first").join();
-        database.equipSkill(IDENTITY, 2, "second").join();
+        database.equipSkill(IDENTITY, 1, "code2", "first").join();
+        database.equipSkill(IDENTITY, 2, "code3", "second").join();
 
         Map<Integer, String> equipped = database.getEquippedSkills(IDENTITY).join();
         assertEquals("first", equipped.get(1));
@@ -68,7 +69,7 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("The ultimate slot stores like any other")
     void testUltimateSlot() {
-        database.equipSkill(IDENTITY, 10, "ultimate").join();
+        database.equipSkill(IDENTITY, 10, "code4", "ultimate").join();
 
         assertEquals("ultimate", database.getEquippedSkills(IDENTITY).join().get(10));
     }
@@ -76,8 +77,8 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("Two players equip skills independently")
     void testIdentitiesIsolated() {
-        database.equipSkill(IDENTITY, 1, "mine").join();
-        database.equipSkill(OTHER_IDENTITY, 1, "theirs").join();
+        database.equipSkill(IDENTITY, 1, "code5", "mine").join();
+        database.equipSkill(OTHER_IDENTITY, 1, "code6", "theirs").join();
 
         assertEquals("mine", database.getEquippedSkills(IDENTITY).join().get(1));
         assertEquals("theirs", database.getEquippedSkills(OTHER_IDENTITY).join().get(1));
@@ -86,10 +87,20 @@ class SQLiteSkillRoundTripTest {
     @Test
     @DisplayName("A filled slot keeps its item")
     void testFilledSlotIsNeverReplaced() {
-        assertTrue(database.equipSkill(IDENTITY, 1, "first").join());
-        assertFalse(database.equipSkill(IDENTITY, 1, "second").join());
+        assertEquals(EquipResult.EQUIPPED, database.equipSkill(IDENTITY, 1, "code7", "first").join());
+        assertEquals(EquipResult.SLOT_OCCUPIED, database.equipSkill(IDENTITY, 1, "code8", "second").join());
 
         assertEquals("first", database.getEquippedSkills(IDENTITY).join().get(1));
+    }
+
+    @Test
+    @DisplayName("The database refuses the same skill in another slot of the same player only")
+    void testSkillIsHeldOnce() {
+        database.equipSkill(IDENTITY, 1, "dash", "first").join();
+
+        assertEquals(EquipResult.DUPLICATE_SKILL, database.equipSkill(IDENTITY, 2, "dash", "second").join());
+        assertEquals(Map.of(1, "first"), database.getEquippedSkills(IDENTITY).join());
+        assertEquals(EquipResult.EQUIPPED, database.equipSkill(OTHER_IDENTITY, 2, "dash", "theirs").join());
     }
 
     @Test
@@ -98,7 +109,7 @@ class SQLiteSkillRoundTripTest {
         SQLiteDB unreachable = new SQLiteDB(tempDir.resolve("missing/skills.db").toString());
 
         assertThrows(CompletionException.class, () -> unreachable.getEquippedSkills(IDENTITY).join());
-        assertThrows(CompletionException.class, () -> unreachable.equipSkill(IDENTITY, 1, "item").join());
+        assertThrows(CompletionException.class, () -> unreachable.equipSkill(IDENTITY, 1, "code9", "item").join());
     }
 
     @Test
@@ -108,7 +119,7 @@ class SQLiteSkillRoundTripTest {
         // kilobytes, so the column must not be a short VARCHAR.
         String payload = "A".repeat(16384);
 
-        database.equipSkill(IDENTITY, 3, payload).join();
+        database.equipSkill(IDENTITY, 3, "code10", payload).join();
 
         assertEquals(payload, database.getEquippedSkills(IDENTITY).join().get(3));
     }

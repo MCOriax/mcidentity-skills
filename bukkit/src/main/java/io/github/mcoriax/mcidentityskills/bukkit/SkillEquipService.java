@@ -9,14 +9,13 @@ import io.github.mcoriax.mcidentityskills.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.gui.SkillGuiLayout;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
+import io.github.mcoriax.mcidentityskills.bukkit.util.StoredSkillItem;
 import io.github.mcoriax.mcidentityskills.bukkit.util.PlayerItems;
 import io.github.mcoriax.mcidentityskills.bukkit.util.SkillMessages;
 import io.github.mcoriax.mcidentityskills.common.ProfessionMatcher;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -149,15 +148,14 @@ public final class SkillEquipService {
         offered.setAmount(1);
         String payload;
         try {
-            payload = ItemStackSerializer.serialize(offered);
-        } catch (IOException e) {
+            payload = StoredSkillItem.encode(offered);
+        } catch (IllegalStateException e) {
             LOGGER.log(Level.WARNING, "Skill item could not be serialised", e);
             return CompletableFuture.completedFuture(EquipResult.UNREADABLE_ITEM);
         }
 
         UUID playerUuid = worn.playerUuid();
-        // One at a time, because the check for the same skill in another slot
-        // only sees what is already stored.
+        String skillCode = EquippedSkillCodes.codeOf(skill);
         if (!equipping.add(playerUuid)) {
             return CompletableFuture.completedFuture(EquipResult.BUSY);
         }
@@ -165,9 +163,9 @@ public final class SkillEquipService {
                 .thenCompose(storage::getEquippedSkills)
                 .thenCompose(equipped -> equipped.containsKey(slot)
                         ? CompletableFuture.completedFuture(EquipResult.SLOT_OCCUPIED)
-                        : takeFromHand(player, equipped, EquippedSkillCodes.codeOf(skill), offered))
+                        : takeFromHand(player, equipped, skillCode, offered))
                 .thenCompose(result -> result == EquipResult.EQUIPPED
-                        ? store(player, slot, payload, offered)
+                        ? store(player, slot, skillCode, payload, offered)
                         : CompletableFuture.completedFuture(result))
                 .exceptionally(error -> {
                     LOGGER.log(Level.WARNING, "Equipped skills could not be read; nothing was equipped", error);
@@ -208,24 +206,37 @@ public final class SkillEquipService {
     }
 
     /**
-     * Stores an item already taken from the player, and gives it back when that failed.
+     * Stores an item already taken from the player, and gives it back when it is
+     * certain that it was not stored.
      */
-    private CompletableFuture<EquipResult> store(Player player, int slot, String payload, ItemStack offered) {
+    private CompletableFuture<EquipResult> store(Player player, int slot, String skillCode, String payload,
+                                                 ItemStack offered) {
+        UUID playerUuid = player.getUniqueId();
         return CompletableFuture.completedFuture(payload)
-                .thenCompose(item -> storage.equipSkill(player.getUniqueId(), slot, item))
-                .handle((stored, error) -> {
-                    if (error != null) {
-                        LOGGER.log(Level.WARNING, "A skill could not be stored; giving the item back", error);
-                        return EquipResult.STORAGE_FAILED;
-                    }
-                    return stored ? EquipResult.EQUIPPED : EquipResult.SLOT_OCCUPIED;
+                .thenCompose(item -> storage.equipSkill(playerUuid, slot, skillCode, item))
+                .exceptionallyCompose(error -> {
+                    LOGGER.log(Level.WARNING, "A skill could not be stored; reading the slot again", error);
+                    return afterFailedWrite(playerUuid, slot, payload);
                 })
                 .thenApply(result -> {
-                    if (result != EquipResult.EQUIPPED) {
+                    if (result == EquipResult.STORAGE_UNCLEAR) {
+                        LOGGER.severe("Nobody knows whether slot " + slot + " of " + playerUuid
+                                + " holds a skill item, so it was not given back. The item: " + payload);
+                    } else if (result != EquipResult.EQUIPPED) {
                         giveBack(player, offered, payload);
                     }
                     return result;
                 });
+    }
+
+    /** A write whose answer was lost may still have happened, and then the item must not exist twice. */
+    private CompletableFuture<EquipResult> afterFailedWrite(UUID playerUuid, int slot, String payload) {
+        return CompletableFuture.completedFuture(playerUuid).thenCompose(storage::getEquippedSkills).handle((equipped, error) -> {
+            if (error != null) {
+                return EquipResult.STORAGE_UNCLEAR;
+            }
+            return payload.equals(equipped.get(slot)) ? EquipResult.EQUIPPED : EquipResult.STORAGE_FAILED;
+        });
     }
 
     private void giveBack(Player player, ItemStack offered, String payload) {

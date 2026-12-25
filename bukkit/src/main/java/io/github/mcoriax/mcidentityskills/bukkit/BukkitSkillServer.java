@@ -4,14 +4,13 @@ import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
+import io.github.mcoriax.mcidentityskills.bukkit.util.StoredSkillItem;
 import io.github.mcoriax.mcidentityskills.bukkit.util.PlayerItems;
 import io.github.mcoriax.mcidentityskills.common.SkillServer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -89,8 +88,8 @@ public final class BukkitSkillServer implements SkillServer {
 
     private Optional<SkillData> read(int slot, String payload) {
         try {
-            return codec.read(ItemStackSerializer.deserialize(payload));
-        } catch (IOException | ClassNotFoundException | RuntimeException e) {
+            return codec.read(StoredSkillItem.decode(payload));
+        } catch (RuntimeException e) {
             LOGGER.log(Level.FINE, "Equipped skill in slot " + slot + " could not be decoded", e);
             return Optional.empty();
         }

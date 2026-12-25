@@ -33,15 +33,18 @@ public final class SkillStorageFactory {
             case "sqlite" -> new SQLiteDB(text(options, "file", "mcidentityskill.db"));
             case "mysql", "mariadb" -> new MySQLDB(text(options, "host", "localhost"),
                     number(options, "port", 3306), text(options, "database", DEFAULT_NAME),
-                    text(options, "username", "root"), text(options, "password", ""));
+                    text(options, "username", "root"), text(options, "password", ""),
+                    Boolean.parseBoolean(text(options, "ssl", "false")));
             case "postgresql", "postgres" -> new PostgreSQLDB(text(options, "host", "localhost"),
                     number(options, "port", 5432), text(options, "database", DEFAULT_NAME),
-                    text(options, "username", "postgres"), text(options, "password", ""));
+                    text(options, "username", "postgres"), text(options, "password", ""),
+                    Boolean.parseBoolean(text(options, "ssl", "false")));
             case "mongodb", "mongo" -> new MongoDB(text(options, "uri", "mongodb://localhost:27017"),
                     text(options, "database", DEFAULT_NAME));
             case "central", "central_server" -> new MCIdentitySkillCentralServer(text(options, "url", ""),
                     text(options, "token", ""), number(options, "timeout_seconds", 10));
-            default -> throw new IllegalArgumentException("Unknown database.type: " + type);
+            default -> throw new IllegalArgumentException("Unknown database.type: " + type
+                    + " (supported: sqlite, mysql, postgresql, mongodb, central)");
         };
     }
 
