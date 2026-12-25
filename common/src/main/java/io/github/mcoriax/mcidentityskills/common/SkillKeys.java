@@ -40,6 +40,11 @@ public final class SkillKeys {
      */
     public static final String COOLDOWN_SECONDS = "cooldown_seconds";
 
+    /**
+     * The seal that proves this plugin wrote the other values. Required.
+     */
+    public static final String SEAL = "seal";
+
     private SkillKeys() {
     }
 }

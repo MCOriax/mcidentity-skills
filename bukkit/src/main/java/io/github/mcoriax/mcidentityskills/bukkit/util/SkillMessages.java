@@ -28,7 +28,7 @@ public final class SkillMessages {
     public static void denied(CommandSender sender, SkillAccessResult result) {
         String required = ChatColor.WHITE + Messages.plain(result.requiredProfession()) + ChatColor.RED;
         CHAT.error(sender, switch (result.access()) {
-            case MALFORMED_SKILL_ITEM -> "This skill item is incomplete and cannot be used.";
+            case MALFORMED_SKILL_ITEM -> "This skill item is incomplete or was not made by this server, so it cannot be used.";
             case NO_ACTIVE_PROFESSION -> "You need an active " + required + " profession to use this skill.";
             case PROFESSION_MISMATCH -> "This skill belongs to the " + required
                     + " profession, but you are playing as " + ChatColor.WHITE
