@@ -9,7 +9,7 @@ related:
   - "[[storage-backends]]"
 source-paths:
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Safe Degradation
@@ -20,7 +20,7 @@ Anything that stops the plugin from proving a player may use a skill item denies
 action:
 
 * The active profession cannot be read from MCIdentity.
-* The item's PDC is missing a required key or holds an unparseable value.
+* The item's PDC is missing a required key or the seal, or holds an unparseable value.
 
 Never invent a permissive default. "Unknown" means "no".
 
@@ -37,13 +37,14 @@ Once a player is allowed, a failure to cast must not break the game thread:
 ## Storage never invents an answer
 
 A failed read or write reaches the caller. The menu does not open, an equip is refused and
-the player keeps the item, and the AI tools report an error. Never report a failed read as
+the player keeps the item (or the log does, see [[equipped-skills]]), and the AI tools report an error. Never report a failed read as
 "nothing equipped": that shows a taken slot as free. A failed schema initialization is
 logged and tried again until it succeeds ([[storage-backends]]).
 
 ## Startup
 
-An unknown `database.type` or a central URL that is not http or https disables the plugin
+An unknown `database.type`, a central URL that is not https (or http to this machine), or an item key
+that cannot be loaded disables the plugin
 with a severe log message.
 A missing or too old MCIdentity disables the plugin with a severe log message
 ([[hard-dependencies]]).

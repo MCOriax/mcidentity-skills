@@ -78,7 +78,7 @@ dependencies {
    }
    ```
 
-2. The signature is `CompletableFuture<Boolean> giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. No permission is checked.
+2. The signature is `CompletableFuture<Boolean> giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. This is the only way to make a skill item: it writes a seal, and an item without one is refused. No permission is checked.
 3. `SkillData(String skillCode, String profession, String displayName, String skillSkin, int cooldownSeconds)`:
    - `skillCode`: a MythicMobs skill or a custom skill id. Required.
    - `profession`: the MCIdentity profession code that may use it. Required.

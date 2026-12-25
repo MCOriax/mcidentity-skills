@@ -27,7 +27,7 @@ MCLibs and MCIdentity 6.0.0 are required plugins, compiled against and never sha
 - Decision 0001 no longer holds: there is no core scheduler type and no `Schedulers` registry here.
 - An MCIdentity older than 6.0.0 makes the plugin disable itself with one message.
 - The published classes that were copies are gone, so a plugin that used them moves to MCLibs.
-- `ItemStackSerializer` stays here, because MCLibs has no item serializer.
+- Items are stored through `StoredItems` of MCLibs.
 
 ## Evidence
 

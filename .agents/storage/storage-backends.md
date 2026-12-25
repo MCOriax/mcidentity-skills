@@ -9,7 +9,7 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Storage Backends
@@ -33,9 +33,11 @@ reads the settings block of that type:
   shutdown waits for queued writes.
 * Every method returns a `CompletableFuture`, which fails when the backend failed
   ([[safe-degradation]]). `StorageRetry` logs a failed schema step and tries again.
-* `equipSkill` stores only into a free slot and answers false for a taken one: an insert that
-  skips the primary key conflict in SQL, an upsert that conflicts on `_id` in MongoDB. The
-  central routes have no such request, so that client reads the slot first ([[known-issues#^central-slot-race|known issue]]).
+* `equipSkill` stores only into a free slot and only a skill in no other slot, and answers which
+  rule refused it: an insert that skips key conflicts in SQL (unique `(player_uuid, skill_code)`),
+  an upsert that conflicts on `_id` in MongoDB (`skill_codes` holds the codes), and `expect_empty`
+  with `skill_code` on the central route (409 `slot_taken` or `already_equipped`).
+* JDBC addresses come from `MCLibsProvider.mysqlUrl` and `postgresqlUrl` with the `ssl` setting.
 * Bind every value; never format a caller's string into SQL.
 * A contract or schema change lands in every backend, including the central client, in the
   same change. Drivers are `compileOnly`, and MCLibs provides them. A new one goes into the `plugin.yml` of

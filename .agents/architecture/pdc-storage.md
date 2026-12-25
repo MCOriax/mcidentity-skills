@@ -10,7 +10,7 @@ related:
 source-paths:
   - bukkit/
   - common/
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Storage Boundary
@@ -26,8 +26,9 @@ of the item at the moment of a check, never a copy.
 ## The database holds equipped slots
 
 `identity_equipped_skills` records which skill item a player has equipped in which slot:
-`player_uuid`, `slot_number`, `skill_item` (the whole item serialised to Base64 by
-`bukkit/util/ItemStackSerializer`), `updated_at`, primary key `(player_uuid, slot_number)`.
+`player_uuid`, `slot_number`, `skill_code`, `skill_item` (the whole item as text from
+`bukkit/util/StoredSkillItem`, on `StoredItems` of MCLibs), `updated_at`, primary key
+`(player_uuid, slot_number)`, unique `(player_uuid, skill_code)`. `skill_code` serves only that key.
 The equip rules are in [[equipped-skills]];
 the backends are in [[storage-backends]].
 

@@ -21,7 +21,7 @@ hold and use.
 | R5 | A player may use (cast) a skill item only under the same condition. |
 | R6 | Using an allowed skill item asks MythicMobs to cast its skill for that player. |
 | R7 | A denied action tells the player which profession the item requires. |
-| R8 | An item missing `profession` or `skill_code` is malformed and is always denied. |
+| R8 | An item missing `profession`, `skill_code` or a valid `seal` is malformed and is always denied. |
 | R9 | The plugin runs on SpigotMC, PaperMC, and Folia from one universal jar. |
 | R10 | A player wearing the base `player` profession may never equip or use a skill item, whatever profession the item asks for, and has no skill menu. |
 | R11 | A player's whole command surface is a bare `/skill`, which opens the menu they equip in. Every subcommand is administrative. |

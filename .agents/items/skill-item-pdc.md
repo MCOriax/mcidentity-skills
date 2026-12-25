@@ -9,7 +9,7 @@ related:
   - "[Add a PDC Field](../skills/add-pdc-field/SKILL.md)"
 source-paths:
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Skill Item PDC Layout
@@ -31,12 +31,15 @@ namespace never follows the plugin name ([[0007-fix-the-item-key-namespace]]).
 | `display_name` | `STRING` | no | Human facing name shown in messages; falls back to the skill code. |
 | `skill_skin` | `STRING` | no | Model ID used for the item's visual; falls back to the default skin. |
 | `cooldown_seconds` | `INTEGER` | no | Local re-use guard in seconds; `0` or absent leaves cooldown entirely to MythicMobs. |
+| `seal` | `STRING` | yes | HMAC-SHA-256 over all other values, from `SkillItemSeal` in `common`. |
 
 ## Rules
 
 * `skill_code` and `profession` are both mandatory. An item carrying one but not
   the other is **malformed**, and a malformed item is always denied — never
   treat a missing profession as "allowed for everyone".
+* An item without a valid `seal` is malformed too. The key comes from `SkillItemKeySource`:
+  `skill_items.key`, then `MCIDENTITY_SKILLS_ITEM_KEY`, then the file `item.key` in the data folder.
 * Read the PDC of the item in hand at the moment of the check; the read budget is in
   [[pdc-read-budget]].
 * Values are player-visible text, not trusted input. Normalize before comparing

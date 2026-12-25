@@ -18,6 +18,7 @@ one of these.
 | `display_name` | `STRING` | no | Human facing name shown in messages; falls back to the skill code. |
 | `skill_skin` | `STRING` | no | Model ID used for the item's visual; falls back to `default`. |
 | `cooldown_seconds` | `INTEGER` | no | Local re-use guard in seconds; absent or `0` leaves cooldown entirely to MythicMobs. |
+| `seal` | `STRING` | yes | HMAC-SHA-256 over the five values above. Only this plugin can write it. |
 
 ## Normalization
 
@@ -28,10 +29,18 @@ one of these.
 * Text values are capped at 128 characters and `cooldown_seconds` is clamped to
   between 0 and 86400.
 
+## The seal
+
+A player in creative mode can send any item data to the server. So the plugin writes a
+seal with a secret key on every item it makes, and refuses an item whose seal is missing or
+does not fit its values. Create skill items with `/skill give` or
+`MCIdentitySkillsProvider#giveSkillItem`; an item made with `/give` or an NBT editor does
+not work. The key is described in [Environment & Configuration](../environments/env.md#key-of-the-skill-items).
+
 ## Malformed items
 
 An item carrying **some** of these keys but missing `skill_code` or `profession`
-is malformed. Malformed items are always denied — never repaired, and never
+is malformed, and so is one without a valid `seal`. Malformed items are always denied — never repaired, and never
 treated as usable by everyone. A missing profession meaning "anyone may use
 this" would invert the restriction the plugin exists to enforce.
 

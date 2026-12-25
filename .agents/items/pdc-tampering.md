@@ -8,7 +8,7 @@ related:
   - "[[skill-item-pdc]]"
 source-paths:
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 
 # PDC Tampering
@@ -19,6 +19,8 @@ as untrusted input.
 
 ## Rules
 
+* **Only a sealed item counts.** `SkillItemCodec` writes and checks a `SkillItemSeal`
+  (HMAC-SHA-256 over every value). Never build a `SkillData` from an item another way.
 * **Validate before use.** Reject values that are blank, over-long, or of the
   wrong type. A malformed skill item is denied, never partially honoured.
 * **Never interpolate into a command.** A `skill_code` must never be pasted into

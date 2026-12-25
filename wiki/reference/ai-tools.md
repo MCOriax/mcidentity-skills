@@ -29,8 +29,8 @@ or the base profession, is told so instead of being shown an empty list. If the
 equipped skills cannot be read — storage unreachable, the plugin reloading — the
 tool says so as an error rather than claiming there are none.
 
-Cooldowns are this add-on's own re-use guard, which lives in memory and resets on
-restart; MythicMobs keeps its own cooldowns (see [MythicMobs](../information/mythicmobs.md)).
+Cooldowns are this add-on's own re-use guard, which lives in memory. It outlives a
+reconnect and resets on a server restart; MythicMobs keeps its own cooldowns (see [MythicMobs](../information/mythicmobs.md)).
 
 ## How the binding works
 
