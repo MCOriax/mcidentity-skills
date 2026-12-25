@@ -2,10 +2,9 @@ package io.github.mcoriax.mcidentityskills.bukkit;
 
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
-import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
+import io.github.mcoriax.mcidentityskills.bukkit.util.StoredSkillItem;
 import org.bukkit.inventory.ItemStack;
 
-import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
@@ -57,10 +56,10 @@ final class EquippedSkillCodes {
     boolean held(Map<Integer, String> equipped, String skillCode) {
         for (Map.Entry<Integer, String> entry : equipped.entrySet()) {
             try {
-                if (matches(ItemStackSerializer.deserialize(entry.getValue()), skillCode)) {
+                if (matches(StoredSkillItem.decode(entry.getValue()), skillCode)) {
                     return true;
                 }
-            } catch (IOException | ClassNotFoundException | RuntimeException e) {
+            } catch (RuntimeException e) {
                 LOGGER.log(Level.WARNING, "Equipped skill in slot " + entry.getKey()
                         + " could not be decoded; refusing the equip", e);
                 return true;

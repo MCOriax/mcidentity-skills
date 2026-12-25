@@ -9,7 +9,7 @@ related:
   - "[[pdc-storage]]"
 source-paths:
   - bukkit/
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Equipped Skills
@@ -25,14 +25,17 @@ Slots are stored per player in `identity_equipped_skills`
 * **An equipped skill is permanent.** A player may fill an empty slot but may never empty
   or replace a filled one.
 * **A skill is held once.** A player may not carry the same skill code in two slots
-  (`EquippedSkillCodes` does the comparison).
+  (`EquippedSkillCodes` compares before the item is taken, the unique key on
+  `(player_uuid, skill_code)` decides).
 * The profession restriction applies to every equip
   ([[profession-restriction]]).
-* One equip per player runs at a time (`EquipResult.BUSY`), because the held-once check only
-  sees what is stored.
+* One equip per player runs at a time (`EquipResult.BUSY`).
 * The item leaves the main hand on the player's thread before the insert and comes back
   when the insert was refused or failed. Never take it after the write: the player could
   have moved it.
+* After a failed insert the slot is read again. The item counts as equipped when the slot holds
+  it, comes back when it does not, and stays only in the log when the read fails too
+  (`EquipResult.STORAGE_UNCLEAR`), so it never exists twice.
 * The rules live in the service, not the menu, so the menu click, `/skill equip` and
   `MCIdentitySkillsProvider#equipHeldSkill` inherit them. Both callers share `util/EquipResultMessages`.
 * The insert never replaces a filled slot, so the rule also holds between two servers

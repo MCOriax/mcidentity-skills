@@ -37,7 +37,7 @@ public final class DescribeSkillItem {
 
         SkillData skill = service.codec().read(held).orElse(null);
         if (skill == null) {
-            CHAT.error(player, "This item carries skill data that could not be read. "
+            CHAT.error(player, "This item carries skill data that is broken or was not written by this server. "
                     + "It is treated as unusable.");
             return;
         }

@@ -4,7 +4,7 @@ import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskills.bukkit.SkillEquipService;
 import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
-import io.github.mcoriax.mcidentityskills.bukkit.util.ItemStackSerializer;
+import io.github.mcoriax.mcidentityskills.bukkit.util.StoredSkillItem;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -13,7 +13,6 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.io.IOException;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -131,8 +130,8 @@ public final class SkillMenu {
      */
     private static ItemStack decode(String payload, int skillSlot) {
         try {
-            return ItemStackSerializer.deserialize(payload);
-        } catch (IOException | ClassNotFoundException | RuntimeException e) {
+            return StoredSkillItem.decode(payload);
+        } catch (RuntimeException e) {
             LOGGER.log(Level.WARNING, "Equipped skill in slot " + skillSlot
                     + " could not be decoded", e);
             return pane(Material.YELLOW_STAINED_GLASS_PANE,

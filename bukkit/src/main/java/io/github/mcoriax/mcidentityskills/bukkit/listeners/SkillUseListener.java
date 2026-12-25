@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit.listeners;
 
 import io.github.mcoriax.mcidentityskills.bukkit.MCIdentitySkillService;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -36,12 +37,15 @@ public final class SkillUseListener implements Listener {
 
     /**
      * Handles a right-click with a skill item.
+     *
+     * <p>A click in the air always counts as cancelled, so another plugin's refusal
+     * is read from the item's own result.</p>
      * @param event The interaction.
      */
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
         // Only the main hand, so a single right-click is not processed twice.
-        if (event.getHand() != EquipmentSlot.HAND) {
+        if (event.getHand() != EquipmentSlot.HAND || event.useItemInHand() == Event.Result.DENY) {
             return;
         }
         if (event.getAction() != Action.RIGHT_CLICK_AIR

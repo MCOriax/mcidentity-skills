@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskills.api.db;
 
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
+
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -44,15 +46,17 @@ public interface IMCIdentitySkillDB {
     CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid);
 
     /**
-     * Stores a skill item in a slot that is still free. A filled slot is never changed.
+     * Stores a skill item in a slot that is still free, when the player holds the
+     * skill in no other slot. The storage decides both, so this holds between servers.
      *
      * @param playerUuid The UUID of the player.
      * @param slot       The slot number.
+     * @param skillCode  The lower-cased code of the skill.
      * @param skillItem  The Base64 serialised skill item.
-     * @return A future holding true when the item was stored, and false when the
-     *         slot already holds one.
+     * @return A future holding {@link EquipResult#EQUIPPED} when the item was stored,
+     *         otherwise {@link EquipResult#SLOT_OCCUPIED} or {@link EquipResult#DUPLICATE_SKILL}.
      */
-    CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem);
+    CompletableFuture<EquipResult> equipSkill(UUID playerUuid, int slot, String skillCode, String skillItem);
 
     /**
      * Releases the backend's connections and worker threads.

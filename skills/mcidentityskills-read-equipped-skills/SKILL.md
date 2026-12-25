@@ -27,7 +27,7 @@ softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
 
 ```groovy
 repositories {
-    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name ->
+    ['MCOriax/mcidentity-skills', 'MCEngine/mclibs'].each { name ->
         maven {
             url = "https://maven.pkg.github.com/${name}"
             credentials {
@@ -91,7 +91,7 @@ dependencies {
 | Signature | Returns |
 |---|---|
 | `CompletableFuture<Map<Integer, Optional<SkillData>>> getEquippedSkills(UUID playerUuid)` | Online or offline player. A slot in the map is taken; empty value means its item cannot be read |
-| `CompletableFuture<Map<Integer, String>> getEquippedItems(UUID playerUuid)` | The stored items as Base64 of a Bukkit `ItemStack` |
+| `CompletableFuture<Map<Integer, String>> getEquippedItems(UUID playerUuid)` | The stored items as text; `StoredItems.decode(text, 1)[0]` of MCLibs gives the `ItemStack` |
 | `long getSkillCooldownMillis(UUID playerUuid, String skillCode)` | The item's own cooldown left, from memory. MythicMobs cooldowns are not included |
 
 3. `SkillData(String skillCode, String profession, String displayName, String skillSkin, int cooldownSeconds)`; `displayName` and `skillSkin` may be `null`.

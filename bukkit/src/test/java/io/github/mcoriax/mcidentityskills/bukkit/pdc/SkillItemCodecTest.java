@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit.pdc;
 
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
+import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -39,7 +40,7 @@ class SkillItemCodecTest {
     @BeforeEach
     void setUp() {
         keys = new SkillItemKeys();
-        codec = new SkillItemCodec(keys);
+        codec = new SkillItemCodec(keys, new SkillItemSeal("k".repeat(32)));
         stored = new HashMap<>();
         item = itemBackedBy(stored);
     }
@@ -124,13 +125,16 @@ class SkillItemCodecTest {
     }
 
     @Test
-    @DisplayName("A crafted negative cooldown is clamped rather than trusted")
-    void testNegativeCooldownClamped() {
-        stored.put(keys.skillCode(), "quarry_sense");
-        stored.put(keys.profession(), "miner");
-        stored.put(keys.cooldownSeconds(), -500);
+    @DisplayName("An item whose values were written by a client is not a usable skill")
+    void testUnsealedItemRejected() {
+        codec.write(item, new SkillData("quarry_sense", "miner", null, null, 45));
+        stored.remove(keys.cooldownSeconds());
+        assertEquals(Optional.empty(), codec.read(item), "a changed value breaks the seal");
 
-        assertEquals(0, codec.read(item).orElseThrow().cooldownSeconds());
+        codec.write(item, SkillData.of("quarry_sense", "miner"));
+        stored.remove(keys.seal());
+        assertTrue(codec.isSkillItem(item));
+        assertEquals(Optional.empty(), codec.read(item), "an item without a seal");
     }
 
     @Test
@@ -184,9 +188,9 @@ class SkillItemCodecTest {
     @DisplayName("The keys keep the namespace existing skill items carry, whatever the plugin is called")
     void testKeysAreNamespaced() {
         for (NamespacedKey key : new NamespacedKey[] {keys.skillCode(), keys.profession(),
-                keys.displayName(), keys.skillSkin(), keys.cooldownSeconds()}) {
+                keys.displayName(), keys.skillSkin(), keys.cooldownSeconds(), keys.seal()}) {
             assertEquals("mcidentityskill", key.getNamespace());
-            assertTrue(Set.of("skill_code", "profession", "display_name", "skill_skin", "cooldown_seconds")
+            assertTrue(Set.of("skill_code", "profession", "display_name", "skill_skin", "cooldown_seconds", "seal")
                     .contains(key.getKey()), key.getKey() + " should be a documented key");
         }
     }

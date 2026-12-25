@@ -3,8 +3,10 @@ package io.github.mcoriax.mcidentityskills.bukkit;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
+import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemKeys;
+import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -35,7 +37,7 @@ import static org.mockito.Mockito.*;
 class SkillEquipServiceTest {
 
     private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-0000000000a1");
-    private static final UUID PLAYER_UUID = UUID.fromString("00000000-0000-0000-0000-0000000000b2");
+    private static final SkillItemSeal SEAL = new SkillItemSeal("k".repeat(32));
 
     /**
      * Builds a player the player source can be asked about.
@@ -118,7 +120,7 @@ class SkillEquipServiceTest {
      * @return The codec under test.
      */
     static SkillItemCodec codec() {
-        return new SkillItemCodec(new SkillItemKeys());
+        return new SkillItemCodec(new SkillItemKeys(), SEAL);
     }
 
     /**
@@ -136,6 +138,7 @@ class SkillEquipServiceTest {
         if (skillCode != null) {
             backing.put(keys.skillCode(), skillCode);
             backing.put(keys.profession(), "miner");
+            backing.put(keys.seal(), SEAL.of(SkillData.of(skillCode, "miner")));
         }
 
         PersistentDataContainer container = mock(PersistentDataContainer.class);

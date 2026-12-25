@@ -27,6 +27,7 @@ public final class SkillItemKeys {
     private final NamespacedKey displayName;
     private final NamespacedKey skillSkin;
     private final NamespacedKey cooldownSeconds;
+    private final NamespacedKey seal;
 
     /**
      * Creates the keys.
@@ -37,6 +38,7 @@ public final class SkillItemKeys {
         this.displayName = new NamespacedKey(NAMESPACE, SkillKeys.DISPLAY_NAME);
         this.skillSkin = new NamespacedKey(NAMESPACE, SkillKeys.SKILL_SKIN);
         this.cooldownSeconds = new NamespacedKey(NAMESPACE, SkillKeys.COOLDOWN_SECONDS);
+        this.seal = new NamespacedKey(NAMESPACE, SkillKeys.SEAL);
     }
 
     /**
@@ -72,5 +74,12 @@ public final class SkillItemKeys {
      */
     public NamespacedKey cooldownSeconds() {
         return cooldownSeconds;
+    }
+
+    /**
+     * @return The key holding the seal over the other values.
+     */
+    public NamespacedKey seal() {
+        return seal;
     }
 }

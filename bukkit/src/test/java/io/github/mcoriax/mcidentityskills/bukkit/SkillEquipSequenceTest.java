@@ -50,7 +50,7 @@ class SkillEquipSequenceTest {
         when(inventory.getItemInMainHand()).thenReturn(held);
         when(inventory.addItem(any(ItemStack.class))).thenReturn(new HashMap<>());
         when(storage.getEquippedSkills(PLAYER)).thenReturn(slots);
-        when(storage.equipSkill(any(), anyInt(), any())).thenReturn(CompletableFuture.completedFuture(true));
+        when(storage.equipSkill(any(), anyInt(), any(), any())).thenReturn(CompletableFuture.completedFuture(EquipResult.EQUIPPED));
         doAnswer(call -> {
             call.getArgument(1, Runnable.class).run();
             return null;
@@ -75,7 +75,7 @@ class SkillEquipSequenceTest {
 
         assertEquals(EquipResult.BUSY, second.join());
         assertEquals(EquipResult.EQUIPPED, first.join());
-        verify(storage, times(1)).equipSkill(any(), anyInt(), any());
+        verify(storage, times(1)).equipSkill(any(), anyInt(), any(), any());
         verify(held, times(1)).setAmount(0);
         assertEquals(EquipResult.EQUIPPED, service.equip(player, 2, held).join());
     }
@@ -83,7 +83,7 @@ class SkillEquipSequenceTest {
     @Test
     @DisplayName("A failed write gives the item back")
     void testFailedWriteGivesTheItemBack() {
-        when(storage.equipSkill(any(), anyInt(), any()))
+        when(storage.equipSkill(any(), anyInt(), any(), any()))
                 .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("down")));
         slots.complete(Map.of());
 
@@ -93,9 +93,36 @@ class SkillEquipSequenceTest {
     }
 
     @Test
+    @DisplayName("A write that happened although its answer was lost does not give the item back")
+    void testLostAnswer() {
+        Map<Integer, String> stored = new HashMap<>();
+        when(storage.getEquippedSkills(PLAYER)).thenReturn(CompletableFuture.completedFuture(stored));
+        when(storage.equipSkill(any(), anyInt(), any(), any())).thenAnswer(call -> {
+            stored.put(call.getArgument(1), call.getArgument(3));
+            return CompletableFuture.failedFuture(new IllegalStateException("timeout"));
+        });
+
+        assertEquals(EquipResult.EQUIPPED, equip(1).join());
+        verify(inventory, never()).addItem(any(ItemStack.class));
+    }
+
+    @Test
+    @DisplayName("When nobody can tell whether the write happened, the item is not given back")
+    void testUnclearWrite() {
+        when(storage.getEquippedSkills(PLAYER)).thenReturn(slots,
+                CompletableFuture.failedFuture(new IllegalStateException("down")));
+        when(storage.equipSkill(any(), anyInt(), any(), any()))
+                .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("timeout")));
+        slots.complete(Map.of());
+
+        assertEquals(EquipResult.STORAGE_UNCLEAR, equip(1).join());
+        verify(inventory, never()).addItem(any(ItemStack.class));
+    }
+
+    @Test
     @DisplayName("A slot another server filled meanwhile gives the item back")
     void testSlotFilledMeanwhileGivesTheItemBack() {
-        when(storage.equipSkill(eq(PLAYER), eq(1), any())).thenReturn(CompletableFuture.completedFuture(false));
+        when(storage.equipSkill(eq(PLAYER), eq(1), eq("quarry_sense"), any())).thenReturn(CompletableFuture.completedFuture(EquipResult.SLOT_OCCUPIED));
         slots.complete(Map.of());
 
         assertEquals(EquipResult.SLOT_OCCUPIED, equip(1).join());
@@ -108,7 +135,7 @@ class SkillEquipSequenceTest {
         slots.completeExceptionally(new IllegalStateException("down"));
 
         assertEquals(EquipResult.STORAGE_FAILED, equip(1).join());
-        verify(storage, never()).equipSkill(any(), anyInt(), any());
+        verify(storage, never()).equipSkill(any(), anyInt(), any(), any());
         verify(held, never()).setAmount(anyInt());
     }
 
@@ -120,7 +147,7 @@ class SkillEquipSequenceTest {
         slots.complete(Map.of());
 
         assertEquals(EquipResult.ITEM_MOVED, result.join());
-        verify(storage, never()).equipSkill(any(), anyInt(), any());
+        verify(storage, never()).equipSkill(any(), anyInt(), any(), any());
     }
 
     @Test

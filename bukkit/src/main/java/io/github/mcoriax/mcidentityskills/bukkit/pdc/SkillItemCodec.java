@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentityskills.bukkit.pdc;
 
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.common.ProfessionMatcher;
+import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -22,17 +23,21 @@ import java.util.Optional;
  * <p>Item data is untrusted input — anyone with NBT access can author it — so
  * reads are defensive. A value of the wrong type, an out-of-range number, or a
  * missing required key produces an empty read rather than a partially trusted
- * skill, and the caller denies the action.</p>
+ * skill, and the caller denies the action. So does a value without the
+ * {@link SkillItemSeal} this codec writes.</p>
  */
 public final class SkillItemCodec {
 
     private final SkillItemKeys keys;
+    private final SkillItemSeal seal;
 
     /**
      * @param keys The namespaced keys owned by this plugin.
+     * @param seal Proves that this plugin wrote an item.
      */
-    public SkillItemCodec(SkillItemKeys keys) {
+    public SkillItemCodec(SkillItemKeys keys, SkillItemSeal seal) {
         this.keys = Objects.requireNonNull(keys, "keys");
+        this.seal = Objects.requireNonNull(seal, "seal");
     }
 
     /**
@@ -59,7 +64,7 @@ public final class SkillItemCodec {
      *
      * @param item The item to read; may be null.
      * @return An Optional containing the parsed data, or empty when the item is
-     *         not a skill item or its data is malformed.
+     *         not a skill item, or its data is malformed or not sealed.
      */
     public Optional<SkillData> read(ItemStack item) {
         PersistentDataContainer container = containerOf(item);
@@ -79,8 +84,10 @@ public final class SkillItemCodec {
         Integer cooldown = container.get(keys.cooldownSeconds(), PersistentDataType.INTEGER);
 
         try {
-            return Optional.of(new SkillData(skillCode, profession, displayName, skillSkin,
-                    cooldown == null ? 0 : cooldown));
+            SkillData skill = new SkillData(skillCode, profession, displayName, skillSkin,
+                    cooldown == null ? 0 : cooldown);
+            return seal.matches(skill, container.get(keys.seal(), PersistentDataType.STRING))
+                    ? Optional.of(skill) : Optional.empty();
         } catch (IllegalArgumentException e) {
             // A crafted or truncated value: treat the item as malformed rather
             // than honouring part of it.
@@ -123,6 +130,7 @@ public final class SkillItemCodec {
         } else {
             container.remove(keys.cooldownSeconds());
         }
+        container.set(keys.seal(), PersistentDataType.STRING, seal.of(skill));
 
         item.setItemMeta(meta);
         return true;
@@ -150,6 +158,7 @@ public final class SkillItemCodec {
         container.remove(keys.displayName());
         container.remove(keys.skillSkin());
         container.remove(keys.cooldownSeconds());
+        container.remove(keys.seal());
 
         item.setItemMeta(meta);
         return true;

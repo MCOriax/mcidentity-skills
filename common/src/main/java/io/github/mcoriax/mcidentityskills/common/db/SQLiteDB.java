@@ -12,7 +12,7 @@ public class SQLiteDB extends AbstractSqlSkillDB {
      */
     public SQLiteDB(String file) {
         super(1, "org.sqlite.JDBC", "jdbc:sqlite:" + file, null, null, "TEXT",
-                "INSERT OR IGNORE INTO identity_equipped_skills (player_uuid, skill_item, slot_number) "
-                        + "VALUES (?, ?, ?)");
+                "INSERT OR IGNORE INTO identity_equipped_skills (player_uuid, skill_code, skill_item, slot_number) "
+                        + "VALUES (?, ?, ?, ?)");
     }
 }

@@ -9,6 +9,7 @@ import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemKeys;
 import io.github.mcoriax.mcidentityskills.api.SkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import io.github.mcoriax.mcidentityskills.common.SkillCooldowns;
 import io.github.mcoriax.mcidentityskills.common.SkillHandlers;
 import io.github.mcoriax.mcidentityskills.common.SkillServer;
@@ -46,7 +47,7 @@ class SkillMenuTest {
         when(player.getUniqueId()).thenReturn(new UUID(0, 1));
 
         new SkillMenu(new SkillEquipService(uuid -> Optional.of("miner"), storage,
-                new SkillItemCodec(new SkillItemKeys()), scheduler),
+                new SkillItemCodec(new SkillItemKeys(), new SkillItemSeal("k".repeat(32))), scheduler),
                 new MCIdentitySkillsProvider(storage, mock(SkillServer.class), mock(SkillAccessPolicy.class),
                         new SkillHandlers(Logger.getAnonymousLogger()), new SkillCooldowns(),
                         new AgentAccess(new AgentsSettings(null, null), Optional::empty)),

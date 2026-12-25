@@ -3,6 +3,7 @@ package io.github.mcoriax.mcidentityskills.common.central;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpServer;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +18,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -52,6 +52,11 @@ class MCIdentitySkillCentralServerTest {
     private volatile boolean refuse;
 
     /**
+     * The code of the 409 the stub answers a PUT with, or null for success.
+     */
+    private volatile String conflict;
+
+    /**
      * Client under test, pointed at the stub server.
      */
     private MCIdentitySkillCentralServer client;
@@ -68,7 +73,11 @@ class MCIdentitySkillCentralServerTest {
             String path = exchange.getRequestURI().getPath();
             requests.add(new CapturedRequest(exchange.getRequestMethod(), path, body));
             String response = respond(exchange.getRequestMethod(), path);
-            int status = refuse ? 400 : path.equals("/health") || !response.isEmpty() ? 200 : 204;
+            boolean refused = conflict != null && exchange.getRequestMethod().equals("PUT");
+            if (refused) {
+                response = "{\"code\":\"" + conflict + "\"}";
+            }
+            int status = refused ? 409 : refuse ? 400 : path.equals("/health") || !response.isEmpty() ? 200 : 204;
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(status, status == 204 ? -1 : bytes.length);
             if (status != 204) {
@@ -129,20 +138,25 @@ class MCIdentitySkillCentralServerTest {
         UUID identity = UUID.randomUUID();
         assertEquals(Map.of(1, "U0tJTEw="), client.getEquippedSkills(identity).get());
 
-        assertTrue(client.equipSkill(identity, 2, "U0tJTEwy").get());
+        assertEquals(EquipResult.EQUIPPED, client.equipSkill(identity, 2, "dash", "U0tJTEwy").get());
         CapturedRequest put = first("PUT");
         assertEquals("/v1/identities/" + identity + "/skills/2", put.path());
-        assertEquals("U0tJTEwy", JsonParser.parseString(put.body()).getAsJsonObject().get("skillItem").getAsString());
+        JsonObject body = JsonParser.parseString(put.body()).getAsJsonObject();
+        assertEquals("U0tJTEwy", body.get("skillItem").getAsString());
+        assertEquals("dash", body.get("skill_code").getAsString());
+        assertTrue(body.get("expect_empty").getAsBoolean());
     }
 
     /**
-     * A slot the server already holds is never written.
+     * The server decides whether the slot is free and the skill is not held yet.
      * @throws Exception On a transport failure.
      */
     @Test
-    void filledSlotIsNotWritten() throws Exception {
-        assertFalse(client.equipSkill(UUID.randomUUID(), 1, "U0tJTEwy").get());
-        assertTrue(requests.stream().noneMatch(r -> r.method().equals("PUT")));
+    void conflictsNameTheReason() throws Exception {
+        conflict = "slot_taken";
+        assertEquals(EquipResult.SLOT_OCCUPIED, client.equipSkill(UUID.randomUUID(), 1, "dash", "U0tJTEwy").get());
+        conflict = "already_equipped";
+        assertEquals(EquipResult.DUPLICATE_SKILL, client.equipSkill(UUID.randomUUID(), 1, "dash", "U0tJTEwy").get());
     }
 
     /**
@@ -152,6 +166,6 @@ class MCIdentitySkillCentralServerTest {
     void refusedRequestsFail() {
         refuse = true;
         assertThrows(ExecutionException.class, () -> client.getEquippedSkills(UUID.randomUUID()).get());
-        assertThrows(ExecutionException.class, () -> client.equipSkill(UUID.randomUUID(), 2, "U0tJTEwy").get());
+        assertThrows(ExecutionException.class, () -> client.equipSkill(UUID.randomUUID(), 2, "dash", "U0tJTEwy").get());
     }
 }

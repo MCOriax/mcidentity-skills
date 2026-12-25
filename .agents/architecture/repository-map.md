@@ -21,9 +21,9 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | Module | Holds |
 |---|---|
 | `api` | `IdentitySkill`, `ProfessionSource`, `SkillAccessPolicy`, `db/IMCIdentitySkillDB`, and the models `SkillData`, `SkillAccess`, `SkillAccessResult`, `EquipResult`, `ActiveProfession`. |
-| `common` | `MCIdentitySkillsProvider`, `SkillServer`, `SkillHandlers`, `SkillCooldowns`, `EquippedSkillReader`, `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `SkillStorageFactory`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
+| `common` | `MCIdentitySkillsProvider`, `SkillServer`, `SkillHandlers`, `SkillCooldowns`, `EquippedSkillReader`, `ProfessionMatcher`, `DefaultSkillAccessPolicy`, `SkillKeys`, `SkillItemSeal`, `SkillItemKeySource`, `SkillStorageFactory`, the backends under `db/` and `central/MCIdentitySkillCentralServer`. |
 | `tools` | MCAgents AI tools `GetMyEquippedSkillsTool` and `GetMySkillCooldownsTool` on `OwnSkillsTool`, and the `SkillToolPort` they read through. Shaded, not published. |
-| `bukkit` | `MCIdentitySkillsLifecycle`, `MCIdentitySkillService`, `BukkitSkillServer`, `SkillItemFactory`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/` (`SkillMenu`, `SkillGuiLayout`), `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `util/` (`ItemStackSerializer`, `SkillMessages`, `EquipResultMessages`), `bridge/mcagents/BukkitSkillToolPort`. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
+| `bukkit` | `MCIdentitySkillsLifecycle`, `MCIdentitySkillService`, `BukkitSkillServer`, `SkillItemFactory`, `SkillEquipService`, `EquippedSkillCodes`, `commands/` (`MCIdentitySkillCommand` and `subcommands/`), `gui/` (`SkillMenu`, `SkillGuiLayout`), `listeners/`, `event/`, `pdc/` (`SkillItemKeys`, `SkillItemCodec`), `mythic/MythicSkillCaster`, `util/` (`StoredSkillItem`, `SkillMessages`, `EquipResultMessages`), `bridge/mcagents/BukkitSkillToolPort`. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 
 Build and test commands are in [Build and Test MCIdentitySkills](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
@@ -35,7 +35,7 @@ Build and test commands are in [Build and Test MCIdentitySkills](../skills/build
 * Command: `/skill` opens the menu; admins use `info`, `equip`, `give` and `clear`. Nodes
   under `mcoriax.mcidentity.skill.*`.
 * AI tools: `get_my_equipped_skills`, `get_my_skill_cooldowns`.
-* Config: `config.yml` blocks `database`, `central_server` and `agents`.
+* Config: `config.yml` blocks `database`, `central_server`, `skill_items` and `agents`.
 
 ## Tests
 

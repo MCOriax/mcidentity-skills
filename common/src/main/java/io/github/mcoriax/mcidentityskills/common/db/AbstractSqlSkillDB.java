@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentityskills.common.db;
 
 import io.github.mcoriax.mcidentity.common.db.DatabaseWorker;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -42,8 +43,9 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
      * @param username       The database user, or null when the database has none.
      * @param password       The password, or null when the database has none.
      * @param itemColumnType The column type for a serialised item, which runs to kilobytes.
-     * @param insertSql      The dialect's insert that skips a taken slot, bound with
-     *                       player_uuid, skill_item and slot_number.
+     * @param insertSql      The dialect's insert that skips a taken slot and a skill
+     *                       already held, bound with player_uuid, skill_code,
+     *                       skill_item and slot_number.
      */
     AbstractSqlSkillDB(int poolSize, String driver, String url, String username, String password,
                        String itemColumnType, String insertSql) {
@@ -71,33 +73,41 @@ abstract class AbstractSqlSkillDB implements IMCIdentitySkillDB {
     public CompletableFuture<Void> initializeSchema() {
         return worker.writeOrThrow(() -> update(
                 "CREATE TABLE IF NOT EXISTS identity_equipped_skills (player_uuid VARCHAR(36) NOT NULL, "
-                        + "slot_number INT NOT NULL, skill_item " + itemColumnType + " NOT NULL, "
+                        + "slot_number INT NOT NULL, skill_code VARCHAR(128) NOT NULL, "
+                        + "skill_item " + itemColumnType + " NOT NULL, "
                         + "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, "
-                        + "PRIMARY KEY (player_uuid, slot_number))"),
+                        + "PRIMARY KEY (player_uuid, slot_number), UNIQUE (player_uuid, skill_code))"),
                 "Failed to initialize the skill database schema");
     }
 
     @Override
     public CompletableFuture<Map<Integer, String>> getEquippedSkills(UUID playerUuid) {
-        return worker.read(null, () -> {
-            Map<Integer, String> slots = new HashMap<>();
-            try (Connection connection = openConnection();
-                 PreparedStatement statement = connection.prepareStatement(
-                         "SELECT slot_number, skill_item FROM identity_equipped_skills WHERE player_uuid = ?")) {
-                statement.setString(1, playerUuid.toString());
-                try (ResultSet rows = statement.executeQuery()) {
-                    while (rows.next()) {
-                        slots.put(rows.getInt("slot_number"), rows.getString("skill_item"));
-                    }
+        return worker.read(null, () -> readSlots(playerUuid));
+    }
+
+    private Map<Integer, String> readSlots(UUID playerUuid) throws SQLException {
+        Map<Integer, String> slots = new HashMap<>();
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "SELECT slot_number, skill_item FROM identity_equipped_skills WHERE player_uuid = ?")) {
+            statement.setString(1, playerUuid.toString());
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    slots.put(rows.getInt("slot_number"), rows.getString("skill_item"));
                 }
             }
-            return slots;
-        });
+        }
+        return slots;
     }
 
     @Override
-    public CompletableFuture<Boolean> equipSkill(UUID playerUuid, int slot, String skillItem) {
-        return worker.read(false, () -> update(insertSql, playerUuid.toString(), skillItem, slot) > 0);
+    public CompletableFuture<EquipResult> equipSkill(UUID playerUuid, int slot, String skillCode, String skillItem) {
+        return worker.read(null, () -> {
+            if (update(insertSql, playerUuid.toString(), skillCode, skillItem, slot) > 0) {
+                return EquipResult.EQUIPPED;
+            }
+            return readSlots(playerUuid).containsKey(slot) ? EquipResult.SLOT_OCCUPIED : EquipResult.DUPLICATE_SKILL;
+        });
     }
 
     @Override

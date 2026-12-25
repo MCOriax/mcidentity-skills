@@ -7,6 +7,7 @@ import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
+import io.github.mcengine.mclibs.common.MCLibsProvider;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
@@ -25,6 +26,8 @@ import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemKeys;
 import io.github.mcoriax.mcidentityskills.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentityskills.bukkit.tabcompleter.MCIdentitySkillTabCompleter;
 import io.github.mcoriax.mcidentityskills.common.DefaultSkillAccessPolicy;
+import io.github.mcoriax.mcidentityskills.common.SkillItemKeySource;
+import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import io.github.mcoriax.mcidentityskills.common.SkillStorageFactory;
 import io.github.mcoriax.mcidentityskills.tools.GetMyEquippedSkillsTool;
 import io.github.mcoriax.mcidentityskills.tools.GetMySkillCooldownsTool;
@@ -36,7 +39,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.logging.Level;
 
 /**
  * The plugin class on every server: wires the services at startup and closes
@@ -55,6 +60,7 @@ final class MCIdentitySkillsLifecycle {
     private final JavaPlugin plugin;
 
     private static final String MYTHICMOBS = "MythicMobs";
+    private static final String ITEM_KEY_VARIABLE = "MCIDENTITY_SKILLS_ITEM_KEY";
 
     private IMCIdentitySkillDB storage;
     private StorageRetry storageRetry;
@@ -79,7 +85,8 @@ final class MCIdentitySkillsLifecycle {
                 ? "global (MCAgents)" : agents.settings().model(Modality.TEXT)));
 
         PlatformScheduler scheduler = PlatformSchedulers.create(plugin);
-        if (!startStorage(scheduler)) {
+        SkillItemSeal seal = itemSeal();
+        if (seal == null || !startStorage(scheduler)) {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
@@ -89,7 +96,7 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        startServices(scheduler, identity, agents);
+        startServices(scheduler, identity, agents, seal);
         plugin.getLogger().info("MCIdentitySkillsPlugin has been enabled!");
     }
 
@@ -120,14 +127,26 @@ final class MCIdentitySkillsLifecycle {
         }
     }
 
+    /** Without the key no skill item can be checked, so the plugin must not run. */
+    private SkillItemSeal itemSeal() {
+        try {
+            return new SkillItemSeal(SkillItemKeySource.load(
+                    MCLibsProvider.centralSetting(plugin.getConfig().getString("skill_items.key"),
+                            ITEM_KEY_VARIABLE, System::getenv),
+                    plugin.getDataFolder().toPath().resolve("item.key")));
+        } catch (IOException | IllegalArgumentException e) {
+            plugin.getLogger().log(Level.SEVERE, "The key of the skill items could not be loaded. Disabling...", e);
+            return null;
+        }
+    }
+
     private boolean startStorage(PlatformScheduler scheduler) {
         String type = plugin.getConfig().getString("database.type", "sqlite");
         try {
             storage = SkillStorageFactory.create(type,
                     DatabaseOptions.read(plugin.getConfig(), plugin.getDataFolder(), type, "mcidentityskill.db"));
         } catch (IllegalArgumentException e) {
-            plugin.getLogger().severe(e.getMessage()
-                    + " (supported: sqlite, mysql, postgresql, mongodb, central). Disabling...");
+            plugin.getLogger().severe(e.getMessage() + ". Disabling...");
             return false;
         }
         storageRetry = new StorageRetry(scheduler, plugin.getLogger(), type, "prepared the equipped skills",
@@ -136,13 +155,14 @@ final class MCIdentitySkillsLifecycle {
         return true;
     }
 
-    private void startServices(PlatformScheduler scheduler, MCIdentityProvider identity, AgentAccess agents) {
+    private void startServices(PlatformScheduler scheduler, MCIdentityProvider identity, AgentAccess agents,
+                               SkillItemSeal seal) {
         if (!plugin.getServer().getPluginManager().isPluginEnabled(MYTHICMOBS)) {
             plugin.getLogger().warning("Optional plugin " + MYTHICMOBS + " was not found. The plugin stays enabled,"
                     + " but only custom skills from other plugins can be cast until it is installed.");
         }
         ProfessionSource professions = identity::getActiveProfession;
-        SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys());
+        SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys(), seal);
         MythicSkillCaster caster = new MythicSkillCaster(plugin.getLogger(),
                 () -> plugin.getServer().getPluginManager().isPluginEnabled(MYTHICMOBS));
         SkillEquipService equips = new SkillEquipService(professions, storage, codec, scheduler);

@@ -1,7 +1,7 @@
 # Environment & Configuration
 
-The plugin reads its settings from `config.yml` only. Environment variables are used by
-the build.
+The plugin reads its settings from `config.yml`. One of them, the key of the skill items,
+may come from an environment variable. The other variables here are used by the build.
 
 ## Build and release environment variables
 
@@ -22,8 +22,27 @@ Written to `plugins/MCIdentitySkills/config.yml` on first start.
 `database.type` selects where equipped skills are stored: `sqlite` (default), `mysql`,
 `postgresql`, `mongodb` or `central`. Each type except `central` reads the block of its own
 name under `database`; `central` reads `central_server`. An unknown type, or a
-`central_server.url` that does not start with `http://` or `https://`, disables the plugin
+`central_server.url` that is not `https` (or `http` to this machine), disables the plugin
 with a message. See [Equipped Skill Storage](../reference/equipped-skill-storage.md).
+
+`database.mysql.ssl` and `database.postgresql.ssl` are `false` by default: the connection is
+encrypted when the server can. `true` also refuses a server without a valid certificate.
+
+## Key of the skill items
+
+Every skill item carries a [seal](../reference/pdc.md#the-seal) made with a secret key, so nobody
+can make a skill item in creative mode. The plugin takes the first key it finds:
+
+1. `skill_items.key` in `config.yml`
+2. the environment variable `MCIDENTITY_SKILLS_ITEM_KEY`
+3. `plugins/MCIdentitySkills/item.key`, a random key the plugin makes on the first start
+
+One server needs no setup. On a network where players take items or slots from server to server,
+**every server needs the same key**: copy the text of one `item.key` into the setting or the
+variable of each server. A key has at least 32 characters; a shorter one disables the plugin.
+
+Keep the key secret, and back it up with the world. After a change of the key every older skill
+item is refused, and older equipped skills are shown but not readable for tools and other plugins.
 
 ## AI agent model and key
 

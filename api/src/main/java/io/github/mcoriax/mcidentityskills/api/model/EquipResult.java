@@ -26,6 +26,11 @@ public enum EquipResult {
     BUSY,
     /** The slots could not be read or written. The player keeps the item. */
     STORAGE_FAILED,
+    /**
+     * Storage failed in the middle of the write, so nobody knows whether the slot
+     * holds the item. It is not given back; the server log holds it.
+     */
+    STORAGE_UNCLEAR,
 
     /**
      * The player is not online.

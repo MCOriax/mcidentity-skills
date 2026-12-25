@@ -32,4 +32,19 @@ class PlayerItemsTest {
 
         verify(world).dropItem(player.getLocation(), item);
     }
+
+    @Test
+    @DisplayName("A dead player gets the item on the ground, not in an inventory the respawn empties")
+    void testDeadPlayer() {
+        ItemStack item = mock(ItemStack.class);
+        World world = mock(World.class);
+        Player player = mock(Player.class);
+        when(player.isDead()).thenReturn(true);
+        when(player.getWorld()).thenReturn(world);
+
+        PlayerItems.give(player, item);
+
+        verify(world).dropItem(player.getLocation(), item);
+        verify(player, never()).getInventory();
+    }
 }

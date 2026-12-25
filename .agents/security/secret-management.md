@@ -9,7 +9,7 @@ related:
 source-paths:
   - bukkit/
   - gradle.properties
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Secret Management
@@ -17,7 +17,9 @@ updated: 2026-12-22
 * Database credentials and `central_server.token` live in `config.yml` and are read at
   enable time by MCIdentity's `DatabaseOptions`. Never hardcode them and never commit a filled-in
   config.
-* Never log a connection string, a password or a bearer token.
+* The key of the skill item seal comes from `skill_items.key`, `MCIDENTITY_SKILLS_ITEM_KEY` or the
+  generated `item.key` in the data folder ([[skill-item-pdc]]).
+* Never log a connection string, a password, a token or a key.
 * Build and publish credentials are `GITHUB_ACTOR` and `GITHUB_TOKEN`, read from the
   environment ([[gradle-multi-project-rules]]).
 * A secret never goes into a constant or a PDC value. Environment variables are documented

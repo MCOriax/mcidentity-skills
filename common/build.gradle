@@ -2,8 +2,8 @@
 // MCLibs the shared code, so nothing is shaded.
 dependencies {
     api project(':api')
-    compileOnly 'io.github.mcoriax:mcidentity-common:7.2.0'
-    compileOnly 'io.github.mcengine:plugin-libs-common:0.5.0'
+    compileOnly 'io.github.mcoriax:mcidentity-common:7.4.1'
+    compileOnly 'io.github.mcengine:mclibs-common:0.8.0'
     compileOnly 'com.google.code.gson:gson:2.15.0'
     compileOnly 'org.mongodb:mongodb-driver-sync:5.17.0'
 
