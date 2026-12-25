@@ -8,10 +8,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * In-memory re-use guard for skill items that declare their own cooldown.
  *
- * <p>Cooldowns are deliberately not persisted. MythicMobs owns real skill
- * cooldowns; the optional {@code cooldown_seconds} on an item is a light guard
- * against click-spam, and losing it on restart is the correct behaviour for
- * something that lives entirely in RAM.</p>
+ * <p>A running cooldown outlives a disconnect, so a player cannot reconnect to
+ * end it. A server restart ends it: MythicMobs owns real skill cooldowns.</p>
  *
  * <p>Entries are keyed by player and skill code, so two different skill items
  * never share a timer. Access is concurrent because Folia dispatches players on
@@ -55,18 +53,24 @@ public final class SkillCooldowns {
         if (seconds <= 0) {
             return;
         }
-        expiryByPlayer
-                .computeIfAbsent(playerUuid, uuid -> new ConcurrentHashMap<>())
-                .put(skillCode.toLowerCase(Locale.ROOT), System.currentTimeMillis() + seconds * 1000L);
+        expiryByPlayer.compute(playerUuid, (uuid, running) -> {
+            Map<String, Long> expiries = running == null ? new ConcurrentHashMap<>() : running;
+            expiries.put(skillCode.toLowerCase(Locale.ROOT), System.currentTimeMillis() + seconds * 1000L);
+            return expiries;
+        });
     }
 
     /**
-     * Drops every cooldown held for a player, called when they disconnect so the
-     * map does not grow with the session count.
+     * Forgets the cooldowns of a player that are over, called when they disconnect
+     * so the map does not grow with the session count.
      * @param playerUuid The player.
      */
-    public void clear(UUID playerUuid) {
-        expiryByPlayer.remove(playerUuid);
+    public void clearExpired(UUID playerUuid) {
+        long now = System.currentTimeMillis();
+        expiryByPlayer.computeIfPresent(playerUuid, (uuid, expiries) -> {
+            expiries.values().removeIf(expiry -> expiry <= now);
+            return expiries.isEmpty() ? null : expiries;
+        });
     }
 
     /**

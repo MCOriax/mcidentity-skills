@@ -94,12 +94,12 @@ public final class SkillEquipListener implements Listener {
     }
 
     /**
-     * Drops the player's cooldown entries when they disconnect.
+     * Forgets the player's finished cooldowns when they disconnect.
      * @param event The quit event.
      */
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        service.cooldowns().clear(event.getPlayer().getUniqueId());
+        service.cooldowns().clearExpired(event.getPlayer().getUniqueId());
     }
 
     /**
