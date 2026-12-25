@@ -20,7 +20,7 @@ install. It runs on every supported platform; the scheduler comes from MCLibs.
 
 1. `./gradlew build`, or `./gradlew :bukkit:shadowJar` for the jar alone. The jar
    is `build/libs/MCIdentitySkills-{version}.jar`.
-2. The target server needs MCLibs 0.7.0 and MCIdentity 7.0.0 or newer; MythicMobs is needed for casts
+2. The target server needs MCLibs 0.8.0 and MCIdentity 7.0.0 or newer; MythicMobs is needed for casts
    ([[hard-dependencies]]).
 
 ## Checks before shipping

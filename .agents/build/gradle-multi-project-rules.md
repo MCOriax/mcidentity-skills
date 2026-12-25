@@ -34,7 +34,7 @@ updated: 2026-12-24
 ## Repositories and credentials
 
 `packageRepositories` adds the GitHub Packages registries of `MCOriax/mcidentity` and
-`MCEngine/plugin-libs`, which read `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs them. MythicMobs
+`MCEngine/mclibs`, which read `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs them. MythicMobs
 (`io.lumine:Mythic-Dist`) comes from the Lumine repository declared in `bukkit`.
 
 ## Scoping

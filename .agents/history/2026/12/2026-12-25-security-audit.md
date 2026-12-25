@@ -16,4 +16,5 @@ date: 2026-12-25
 - A right click in the air never cast a skill, because Bukkit reports it as cancelled. `SkillUseListener` now reads the result of the item.
 - A reconnect ended every cooldown. Only finished cooldowns are forgotten on quit.
 - MySQL ran without TLS, and no database call had a time limit. The addresses come from MCLibs, with the new key `ssl`; MongoDB has a 30 second read limit.
-- Compiles against MCLibs 0.7.0, which a server now needs. It signs central requests with an issued key and refuses `http` to another machine.
+- Compiles against MCLibs 0.8.0, which a server now needs. It signs central requests with an issued key and refuses `http` to another machine.
+- The MCLibs libraries are named `mclibs-*` from 0.8.0 on, because the owner renames the repository to `mclibs`.

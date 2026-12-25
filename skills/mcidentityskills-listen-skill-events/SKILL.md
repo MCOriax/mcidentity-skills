@@ -27,7 +27,7 @@ softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
 
 ```groovy
 repositories {
-    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name ->
+    ['MCOriax/mcidentity-skills', 'MCEngine/mclibs'].each { name ->
         maven {
             url = "https://maven.pkg.github.com/${name}"
             credentials {
