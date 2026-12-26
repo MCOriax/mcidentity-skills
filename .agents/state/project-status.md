@@ -40,4 +40,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-shared-platform-token|Shared Platform Token]]
+- [[2026-12-26-open-core-license|Open Core License]]
