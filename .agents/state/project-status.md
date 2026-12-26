@@ -34,10 +34,10 @@ updated: 2026-12-26
 ## Versions and Environment
 
 - Project version 0.18.0: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.10.0 and MCIdentity 7.4.1: the module build files.
+- Compiled against MCLibs 0.13.0 and MCIdentity 7.4.1: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.6.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-26-item-key-setting|Item Key Setting]]
+- [[2026-12-26-shared-platform-token|Shared Platform Token]]
