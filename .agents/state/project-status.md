@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the mcidentity-skills repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Project Status
@@ -23,20 +23,21 @@ updated: 2026-12-25
 - Shared code from MCLibs and MCIdentity: complete, see [[0006-shared-code-from-mclibs]]
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 - `/skill version check` and one check after every server start, through `PluginVersions` of MCLibs.
+- `/skill ask` and `/skill chat`, and settings in the database of MCLibs: complete, see [[0010-settings-from-mclibs]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-25 |
+| Build and tests | `./gradlew build` | passed | 2026-12-26 |
 
 ## Versions and Environment
 
 - Project version 0.16.0: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.8.0 and MCIdentity 7.4.1: the module build files.
+- Compiled against MCLibs 0.9.0 and MCIdentity 7.4.1: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-25-security-audit|Security Audit]]
+- [[2026-12-26-settings-and-ask|Settings in the Database, Ask and Chat]]

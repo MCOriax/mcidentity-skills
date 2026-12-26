@@ -27,7 +27,7 @@ updated: 2026-12-24
 | `api/` | Pure Java contracts and models. Published. |
 | `common/` | `MCIdentitySkillsProvider` (the one API file), custom skills, cooldowns, profession matching, access policy, storage backends, central client. Published. |
 | `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
-| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
+| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. Holds `plugin.yml` and `settings.yml`, and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins, one job each. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |

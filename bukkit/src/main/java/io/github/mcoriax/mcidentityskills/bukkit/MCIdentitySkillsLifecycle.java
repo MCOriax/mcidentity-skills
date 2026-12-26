@@ -2,10 +2,12 @@ package io.github.mcoriax.mcidentityskills.bukkit;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
 import io.github.mcengine.mclibs.api.agent.Modality;
+import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcengine.mclibs.common.MCLibsProvider;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
@@ -79,7 +81,7 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        plugin.saveDefaultConfig();
+        PluginSettings.load(plugin);
         AgentAccess agents = AgentsConfig.access(plugin);
         plugin.getLogger().info("AI agent model: " + (agents.settings().globalModel(Modality.TEXT)
                 ? "global (MCAgents)" : agents.settings().model(Modality.TEXT)));
@@ -178,6 +180,7 @@ final class MCIdentitySkillsLifecycle {
         command.setExecutor(new MCIdentitySkillCommand(skills, caster, provider, menu, scheduler));
         command.setTabCompleter(new MCIdentitySkillTabCompleter());
         PluginVersions.enable(plugin, "skill", Permissions.VERSION);
+        AgentCommands.enable(plugin, "skill", "mcoriax.mcidentity.skill.command");
         register(new SkillGuiListener(provider, codec, menu, scheduler));
         register(new SkillEquipListener(skills));
         register(new SkillUseListener(skills));
