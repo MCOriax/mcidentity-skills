@@ -43,7 +43,7 @@ a populated data container runs to kilobytes.
 
 ## Backends
 
-Selected with `database.type` in `config.yml`, matching the set the core plugin
+Selected with `database.type` in the settings, matching the set the core plugin
 and the other add-ons offer:
 
 - **SQLite** (default) — a zero-configuration local file.
