@@ -130,5 +130,5 @@ skill items a player carries: the way to find them is to look at the items.
 once after every server start, and writes the result to the server log. A `/reload` does not
 repeat it. The command needs `mcoriax.mcidentity.skill.command.version`, which operators have by default.
 
-The repository is private, so the check needs a GitHub token that may read it. Put it in
-the setting `version_check.token`, or in the environment variable `GITHUB_TOKEN`.
+The repository is private, so the check needs a GitHub token that may read it. Set it
+once for all plugins with `/mclibs token set github global`, or in the environment variable `GITHUB_TOKEN`.

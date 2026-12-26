@@ -78,9 +78,3 @@ agents:
   rerank: global
   transcription: global
   audio: global
-
-# Version check: once after every server start, and with /skill version check. The
-# repository of this plugin is private, so the check needs a GitHub token that may read
-# it. Left blank, the environment variable GITHUB_TOKEN is used.
-version_check:
-  token: ""
