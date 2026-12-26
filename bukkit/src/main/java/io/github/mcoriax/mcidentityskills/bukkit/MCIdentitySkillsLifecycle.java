@@ -8,6 +8,7 @@ import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
+import io.github.mcengine.mclibs.common.settings.SettingsStoreException;
 import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcengine.mclibs.common.MCLibsProvider;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
@@ -41,7 +42,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -81,13 +81,13 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        PluginSettings.load(plugin);
+        PluginSettings settings = PluginSettings.load(plugin);
         AgentAccess agents = AgentsConfig.access(plugin);
         plugin.getLogger().info("AI agent model: " + (agents.settings().globalModel(Modality.TEXT)
                 ? "global (MCAgents)" : agents.settings().model(Modality.TEXT)));
 
         PlatformScheduler scheduler = PlatformSchedulers.create(plugin);
-        SkillItemSeal seal = itemSeal();
+        SkillItemSeal seal = itemSeal(settings);
         if (seal == null || !startStorage(scheduler)) {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
@@ -130,13 +130,13 @@ final class MCIdentitySkillsLifecycle {
     }
 
     /** Without the key no skill item can be checked, so the plugin must not run. */
-    private SkillItemSeal itemSeal() {
+    private SkillItemSeal itemSeal(PluginSettings settings) {
         try {
             return new SkillItemSeal(SkillItemKeySource.load(
                     MCLibsProvider.centralSetting(plugin.getConfig().getString("skill_items.key"),
                             ITEM_KEY_VARIABLE, System::getenv),
-                    plugin.getDataFolder().toPath().resolve("item.key")));
-        } catch (IOException | IllegalArgumentException e) {
+                    key -> settings.set("skill_items.key", key)));
+        } catch (IllegalArgumentException | SettingsStoreException e) {
             plugin.getLogger().log(Level.SEVERE, "The key of the skill items could not be loaded. Disabling...", e);
             return null;
         }

@@ -44,11 +44,12 @@ central_server:
 
 # Every skill item carries a seal, so a player in creative mode cannot make one.
 skill_items:
-  # The secret key of the seal, at least 32 characters. Left blank, the environment variable
-  # MCIDENTITY_SKILLS_ITEM_KEY is used, and without it a random key kept in item.key in the
-  # folder of the plugin. When players take skill items from server to server, all servers need
-  # the same key: put the text of one item.key here. Servers that share their settings then have
-  # it, others need it one by one. A new key makes every older skill item unusable.
+  # The secret key of the seal, at least 32 characters. Leave it blank: the environment variable
+  # MCIDENTITY_SKILLS_ITEM_KEY is used, and without it a random key is made once and saved here,
+  # encrypted. Servers that share their settings then have the same key. Other servers between which
+  # players take skill items need the same key: set it on each of them with
+  # /mclibs settings secret MCIdentitySkills skill_items.key
+  # A new key makes every older skill item unusable.
   key: ""
 
 # -----------------------------------------------------------------------------

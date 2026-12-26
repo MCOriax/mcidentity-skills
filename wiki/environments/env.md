@@ -25,8 +25,9 @@ There are two ways to change a setting:
 * **Ask the AI:** `/skill chat` or `/skill ask <text>`, such as "keep the equipped skills in MySQL". This needs MCAgents and
   MCAgentsChat, and the node `mcoriax.mcidentity.skill.command.settings`, which operators have. The AI never gets a password, token or key:
   you type it in the chat when you are asked, and it goes straight into the database, encrypted.
-* **By hand:** write only the keys you want to change into a new `plugins/MCIdentitySkills/config.yml` and restart. The plugin
-  moves them into the database and renames the file to `config.yml.moved`. An old `config.yml` moves the same way.
+* **By command:** `/mclibs settings set MCIdentitySkills <setting> <value>`, in the game or in the console, for operators. `/mclibs settings get
+  MCIdentitySkills` shows every setting. A password, token or key is set with `/mclibs settings secret MCIdentitySkills <setting>`: you type it
+  after the command, when you are asked.
 
 A change counts after a restart. [Settings of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md)
 explains how servers share settings, the key file, and settings of one server only.
@@ -50,13 +51,15 @@ can make a skill item in creative mode. The plugin takes the first key it finds:
 
 1. `skill_items.key` in the settings
 2. the environment variable `MCIDENTITY_SKILLS_ITEM_KEY`
-3. `plugins/MCIdentitySkills/item.key`, a random key the plugin makes on the first start
+
+Without one, the plugin makes a random key on the first start and saves it in the settings, encrypted.
 
 One server needs no setup. On a network where players take items or slots from server to server,
-**every server needs the same key**: copy the text of one `item.key` into the setting or the
-variable of each server. A key has at least 32 characters; a shorter one disables the plugin.
+**every server needs the same key**. Servers that share the database of MCLibs have it already.
+On the others, type the same key after `/mclibs settings secret MCIdentitySkills skill_items.key`, or use the
+variable. A key has at least 32 characters; a shorter one disables the plugin.
 
-Keep the key secret, and back it up with the world. After a change of the key every older skill
+Keep the key secret, and back up the database of MCLibs and its `settings.key` with the world. After a change of the key every older skill
 item is refused, and older equipped skills are shown but not readable for tools and other plugins.
 
 ## AI agent model and key
