@@ -40,6 +40,18 @@ subcommand does anything. Tab completion and the help text list only the
 subcommands the sender holds the node for, and a click in the menu is refused
 for a player whose `command.gui` node was revoked while the menu was open.
 
+## Ask the AI
+
+| Command | Permission | What it does |
+| --- | --- | --- |
+| `/skill ask <text>` | `mcoriax.mcidentity.skill.command.ask` | Asks the AI one question or gives it one task. |
+| `/skill chat [text]` | `mcoriax.mcidentity.skill.command.chat` | Starts a conversation. Write in the chat, and type `exit` to end it. |
+
+These need MCAgents and MCAgentsChat. The AI gets only the tools of this plugin that you may use yourself, so an answer
+costs few tokens. It asks before it changes something, as your `/agents mode` says. Wait for an answer before you send
+the next message. Everyone has both permissions.
+Changing settings also needs `mcoriax.mcidentity.skill.command.settings`, which operators have.
+
 ## Permissions
 
 | Node | Default | Grants |
@@ -53,9 +65,8 @@ for a player whose `command.gui` node was revoked while the menu was open.
 | `mcoriax.mcidentity.skill.admin` | `op` | Every administrative command at once (`info`, `equip`, `give`, `clear`, `version`) |
 | `mcoriax.mcidentity.skill.*` | `op` | Every command in this plugin |
 
-`mcoriax.mcidentity.skill.command.gui` is the only node a player holds. Revoking
-it takes the plugin away from that player entirely; there is nothing smaller to
-revoke, because there is nothing else they can run.
+Of the nodes above, a player holds only `mcoriax.mcidentity.skill.command.gui`. Revoking
+it takes the skill menu away from that player.
 
 ## The base `player` profession
 
@@ -120,4 +131,4 @@ once after every server start, and writes the result to the server log. A `/relo
 repeat it. The command needs `mcoriax.mcidentity.skill.command.version`, which operators have by default.
 
 The repository is private, so the check needs a GitHub token that may read it. Put it in
-`version_check.token` of `config.yml`, or in the environment variable `GITHUB_TOKEN`.
+the setting `version_check.token`, or in the environment variable `GITHUB_TOKEN`.

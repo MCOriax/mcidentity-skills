@@ -41,10 +41,10 @@ thread that owns the player, so the tools are safe on Folia.
 
 ## Permissions
 
-Every tool has a permission node. MCAgents 6.9.0 and later only offer a player the
+Every tool has a permission node. MCAgents offers a player the
 tools they are OP for or hold the node of, so nobody spends tokens on a tool they cannot
-use, and they check the node again when the tool runs. The server caller is never
-restricted. Older MCAgents versions ignore the nodes.
+use, and it checks the node again when the tool runs. The server caller is never
+restricted.
 
 | Tool | Node | Default |
 |---|---|---|

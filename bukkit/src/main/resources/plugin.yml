@@ -30,7 +30,7 @@ softdepend:
 commands:
   skill:
     description: Open the skill menu, and administer profession restricted skill items
-    usage: "/skill (admin: /skill <info|equip|give|clear|version check>)"
+    usage: "/skill (admin: /skill <info|equip|give|clear|ask|chat|version check>)"
 
 permissions:
   mcoriax.mcidentity.skill.tool.*:
@@ -52,6 +52,8 @@ permissions:
       mcoriax.mcidentity.skill.tool.*: true
       mcoriax.mcidentity.skill.command.gui: true
       mcoriax.mcidentity.skill.admin: true
+      mcoriax.mcidentity.skill.command.ask: true
+      mcoriax.mcidentity.skill.command.chat: true
 
   mcoriax.mcidentity.skill.admin:
     description: Grants every administrative skill command
@@ -62,6 +64,7 @@ permissions:
       mcoriax.mcidentity.skill.command.give: true
       mcoriax.mcidentity.skill.command.clear: true
       mcoriax.mcidentity.skill.command.version: true
+      mcoriax.mcidentity.skill.command.settings: true
 
   mcoriax.mcidentity.skill.command.gui:
     description: Open the skill menu with /skill. The only player facing node
@@ -85,4 +88,16 @@ permissions:
 
   mcoriax.mcidentity.skill.command.version:
     description: Check for a newer version with /skill version check
+    default: op
+
+  mcoriax.mcidentity.skill.command.ask:
+    description: Ask the AI about MCIdentitySkills with /skill ask. Needs MCAgentsChat.
+    default: true
+
+  mcoriax.mcidentity.skill.command.chat:
+    description: Talk to the AI about MCIdentitySkills with /skill chat. Needs MCAgentsChat.
+    default: true
+
+  mcoriax.mcidentity.skill.command.settings:
+    description: Let the AI read and change the settings of MCIdentitySkills for you.
     default: op

@@ -9,12 +9,12 @@ related:
 source-paths:
   - bukkit/
   - gradle.properties
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Secret Management
 
-* Database credentials and `central_server.token` live in `config.yml` and are read at
+* Database credentials and `central_server.token` live in `settings.yml` and are read at
   enable time by MCIdentity's `DatabaseOptions`. Never hardcode them and never commit a filled-in
   config.
 * The key of the skill item seal comes from `skill_items.key`, `MCIDENTITY_SKILLS_ITEM_KEY` or the

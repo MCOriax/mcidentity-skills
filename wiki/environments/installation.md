@@ -4,7 +4,7 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3` or `26.4` API line.
-* **MCLibs 0.8.0 or newer** and **MCIdentity 7.0.0 or newer** — hard dependencies. On
+* **MCLibs 0.9.0 or newer** and **MCIdentity 7.0.0 or newer** — hard dependencies. On
   an older MCIdentity the plugin logs an error and disables itself.
 * **MythicMobs** — optional, but needed to cast skills. Without it the plugin
   loads and writes its config, and every skill cast is refused.
@@ -18,8 +18,7 @@ No database server is required: equipped skills go to a local SQLite file unless
 
 1. Place `MCIdentitySkills-<version>.jar` into the server's `plugins/` folder,
    alongside MCIdentity and MythicMobs.
-2. Restart the server. The plugin writes `plugins/MCIdentitySkills/config.yml`
-   and uses a SQLite file.
+2. Restart the server. The plugin runs at once and uses a SQLite file.
 
 The same universal jar runs on all three platforms; the server type is detected
 at enable time.

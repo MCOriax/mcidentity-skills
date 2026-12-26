@@ -26,9 +26,15 @@ Container, and every skill item is bound to exactly one profession.
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Put the jar from `build/libs/` into `plugins/` with MCLibs 0.8.0 or newer
+Put the jar from `build/libs/` into `plugins/` with MCLibs 0.9.0 or newer
 and MCIdentity 7.0.0 or newer, and restart. See
 [Installation](wiki/environments/installation.md).
+
+## Ask the AI
+
+`/skill ask <text>` asks the AI one question, and `/skill chat` starts a conversation. The AI gets only the tools of MCIdentitySkills that you
+may use, so an answer costs few tokens. Operators can change settings this way too. It needs MCAgents and MCAgentsChat. See
+[Ask the AI](wiki/reference/commands.md#ask-the-ai) and [the settings](wiki/environments/env.md).
 
 ## Documentation
 

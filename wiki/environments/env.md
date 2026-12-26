@@ -1,6 +1,6 @@
 # Environment & Configuration
 
-The plugin reads its settings from `config.yml`. One of them, the key of the skill items,
+MCLibs keeps the settings of this plugin. One of them, the key of the skill items,
 may come from an environment variable. The other variables here are used by the build.
 
 ## Build and release environment variables
@@ -15,9 +15,24 @@ GITHUB_TOKEN=your_github_token
 Credentials are read from the environment only. Never hardcode them, and never
 commit them.
 
-## config.yml
+## Settings
 
-Written to `plugins/MCIdentitySkills/config.yml` on first start.
+MCIdentitySkills has no `config.yml`. MCLibs keeps the settings of every plugin in one database, and all servers that
+share this database have the same settings. Without any setup, MCIdentitySkills runs on the defaults below.
+
+There are two ways to change a setting:
+
+* **Ask the AI:** `/skill chat` or `/skill ask <text>`, such as "keep the equipped skills in MySQL". This needs MCAgents and
+  MCAgentsChat, and the node `mcoriax.mcidentity.skill.command.settings`, which operators have. The AI never gets a password, token or key:
+  you type it in the chat when you are asked, and it goes straight into the database, encrypted.
+* **By hand:** write only the keys you want to change into a new `plugins/MCIdentitySkills/config.yml` and restart. The plugin
+  moves them into the database and renames the file to `config.yml.moved`. An old `config.yml` moves the same way.
+
+A change counts after a restart. [Settings of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md)
+explains how servers share settings, the key file, and settings of one server only.
+
+When MCLibs uses a shared database that MCIdentitySkills supports, MCIdentitySkills keeps its data there too. Set `database.type` only when MCIdentitySkills should use
+another one.
 
 `database.type` selects where equipped skills are stored: `sqlite` (default), `mysql`,
 `postgresql`, `mongodb` or `central`. Each type except `central` reads the block of its own
@@ -33,7 +48,7 @@ encrypted when the server can. `true` also refuses a server without a valid cert
 Every skill item carries a [seal](../reference/pdc.md#the-seal) made with a secret key, so nobody
 can make a skill item in creative mode. The plugin takes the first key it finds:
 
-1. `skill_items.key` in `config.yml`
+1. `skill_items.key` in the settings
 2. the environment variable `MCIDENTITY_SKILLS_ITEM_KEY`
 3. `plugins/MCIdentitySkills/item.key`, a random key the plugin makes on the first start
 
@@ -46,7 +61,7 @@ item is refused, and older equipped skills are shown but not readable for tools 
 
 ## AI agent model and key
 
-The `agents` block chooses the AI model and the OpenRouter API key MCIdentitySkills's agent
+The `agents` block chooses the AI model and the API key MCIdentitySkills's agent
 work runs on:
 
 ```yaml
@@ -63,10 +78,8 @@ agents:
   audio: global
 ```
 
-Every key ships as `global`, which reads the same key from
-`plugins/MCAgents/config.yml` at runtime, so the whole server shares one key and one
-model per modality. Any other value is used as written: an OpenRouter model id such as
-`openrouter/free` for a modality, or an OpenRouter API key for `token`. A blank value
+Every key ships as `global`, which reads the same key from the settings of MCAgents at runtime, so the whole server shares one key and one
+model per modality. Any other value is used as written: a model such as `openrouter/free`, or `{provider}:{model}` for another provider of MCAgents, for a modality, or an API key for `token`. A blank value
 counts as `global`. Without MCAgents a `global` value is empty.
 
 Other plugins read the resolved pair from `MCIdentitySkillsProvider#getAgentsModel()` and

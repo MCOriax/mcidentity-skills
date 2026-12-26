@@ -41,7 +41,7 @@ public final class MCIdentitySkillsProvider {
      * @param policy    the profession restriction
      * @param handlers  the custom skills
      * @param cooldowns the running cooldowns
-     * @param agents    the {@code agents} block of config.yml
+     * @param agents    the {@code agents} block of the settings
      */
     public MCIdentitySkillsProvider(IMCIdentitySkillDB storage, SkillServer server, SkillAccessPolicy policy,
                                     SkillHandlers handlers, SkillCooldowns cooldowns, AgentAccess agents) {
@@ -159,7 +159,7 @@ public final class MCIdentitySkillsProvider {
     }
 
     /**
-     * Gets the {@code agents} block of config.yml as it is written.
+     * Gets the {@code agents} block of the settings as it is written.
      *
      * @return The settings; {@code global} values are not resolved.
      */
@@ -178,7 +178,7 @@ public final class MCIdentitySkillsProvider {
     }
 
     /**
-     * Gets the OpenRouter API key the agent work of this plugin spends: {@code agents.token}, or the
+     * Gets the API key the agent work of this plugin spends: {@code agents.token}, or the
      * one of MCAgents when it is {@code global}. Never log or show it.
      *
      * @return The key, blank when it is global and MCAgents has none.

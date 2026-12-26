@@ -45,26 +45,26 @@ central_server:
 # Every skill item carries a seal, so a player in creative mode cannot make one.
 skill_items:
   # The secret key of the seal, at least 32 characters. Left blank, the environment variable
-  # MCIDENTITY_SKILLS_ITEM_KEY is used, and without it a random key kept in item.key beside
-  # this file. When players take skill items from server to server, all servers need the same
-  # key: copy the text of one item.key here or into the variable on each. A new key makes
-  # every older skill item unusable.
+  # MCIDENTITY_SKILLS_ITEM_KEY is used, and without it a random key kept in item.key in the
+  # folder of the plugin. When players take skill items from server to server, all servers need
+  # the same key: put the text of one item.key here. Servers that share their settings then have
+  # it, others need it one by one. A new key makes every older skill item unusable.
   key: ""
 
 # -----------------------------------------------------------------------------
 #  AI agent
 # -----------------------------------------------------------------------------
-#  The OpenRouter API key and models this plugin's agent work runs on.
+#  The API key and models this plugin's agent work runs on.
 #
-#  'token' is the OpenRouter API key; the other nine keys name the model for
+#  'token' is the API key; the other nine keys name the model for
 #  each modality: text, image, video, speech, decisions, embeddings, rerank,
 #  transcription and audio.
 #
 #  'global' uses the value MCAgents is configured with — the same key under
-#  'agents' in plugins/MCAgents/config.yml — read at runtime, so the whole
+#  'agents' in the settings of MCAgents — read at runtime, so the whole
 #  server shares one key and one model per modality. 'token' may instead hold
-#  an OpenRouter API key of this plugin's own, and any modality an OpenRouter
-#  model id such as 'openrouter/free'.
+#  an API key of this plugin's own, and any modality a model such as
+#  'openrouter/free', or '{provider}:{model}' for another provider of MCAgents.
 # -----------------------------------------------------------------------------
 agents:
   token: global
