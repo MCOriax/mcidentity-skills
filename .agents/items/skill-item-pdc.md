@@ -39,7 +39,7 @@ namespace never follows the plugin name ([[0007-fix-the-item-key-namespace]]).
   the other is **malformed**, and a malformed item is always denied — never
   treat a missing profession as "allowed for everyone".
 * An item without a valid `seal` is malformed too. The key comes from `SkillItemKeySource`:
-  `skill_items.key`, then `MCIDENTITY_SKILLS_ITEM_KEY`, then the file `item.key` in the data folder.
+  `skill_items.key`, then `MCIDENTITY_SKILLS_ITEM_KEY`, then a random key that is saved in the setting.
 * Read the PDC of the item in hand at the moment of the check; the read budget is in
   [[pdc-read-budget]].
 * Values are player-visible text, not trusted input. Normalize before comparing

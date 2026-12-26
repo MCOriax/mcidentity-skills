@@ -17,8 +17,8 @@ updated: 2026-12-26
 * Database credentials and `central_server.token` live in `settings.yml` and are read at
   enable time by MCIdentity's `DatabaseOptions`. Never hardcode them and never commit a filled-in
   config.
-* The key of the skill item seal comes from `skill_items.key`, `MCIDENTITY_SKILLS_ITEM_KEY` or the
-  generated `item.key` in the data folder ([[skill-item-pdc]]).
+* The key of the skill item seal comes from `skill_items.key` or `MCIDENTITY_SKILLS_ITEM_KEY`. Without
+  one, a random key is saved in the setting, encrypted ([[skill-item-pdc]]).
 * Never log a connection string, a password, a token or a key.
 * Build and publish credentials are `GITHUB_ACTOR` and `GITHUB_TOKEN`, read from the
   environment ([[gradle-multi-project-rules]]).
