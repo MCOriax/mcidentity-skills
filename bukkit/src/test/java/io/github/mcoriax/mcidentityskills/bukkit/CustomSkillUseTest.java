@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.mythic.MythicSkillCaster;
@@ -15,9 +16,12 @@ import org.bukkit.plugin.PluginManager;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.any;
@@ -36,6 +40,7 @@ class CustomSkillUseTest {
     private final MCIdentitySkillsProvider provider;
     private final SkillHandlers handlers = mock(SkillHandlers.class);
     private final MythicSkillCaster caster = mock(MythicSkillCaster.class);
+    private final List<String> written = new ArrayList<>();
     private final MCIdentitySkillService service;
 
     CustomSkillUseTest() {
@@ -48,7 +53,8 @@ class CustomSkillUseTest {
         Server server = mock(Server.class);
         when(plugin.getServer()).thenReturn(server);
         when(server.getPluginManager()).thenReturn(mock(PluginManager.class));
-        service = new MCIdentitySkillService(plugin, codec, provider, handlers, new SkillCooldowns(), caster);
+        service = new MCIdentitySkillService(plugin, codec, provider, handlers, new SkillCooldowns(), caster,
+                PluginLog.to(entry -> written.add(entry.type() + " " + entry.attributes())));
     }
 
     private boolean use() {
@@ -56,6 +62,18 @@ class CustomSkillUseTest {
             bukkit.when(org.bukkit.Bukkit::isPrimaryThread).thenReturn(true);
             return service.tryUse(player, item);
         }
+    }
+
+    @Test
+    void everyUseIsWrittenButAClickDuringTheCooldownIsNot() {
+        when(provider.checkSkill(any(), any())).thenReturn(SkillAccessResult.professionMismatch("miner", "farmer"),
+                SkillAccessResult.allowed("miner"));
+        when(caster.cast(player, skill)).thenReturn(false, true);
+        for (int i = 0; i < 4; i++) {
+            use();
+        }
+        assertEquals(List.of("skill.used {skill=dash, result=refused}", "skill.used {skill=dash, result=failed}",
+                "skill.used {skill=dash, result=done}"), written);
     }
 
     @Test

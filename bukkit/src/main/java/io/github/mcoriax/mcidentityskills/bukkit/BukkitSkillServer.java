@@ -1,6 +1,9 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcengine.mclibs.common.log.LogContext;
+import io.github.mcengine.mclibs.common.log.LogDraft;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
@@ -32,12 +35,15 @@ public final class BukkitSkillServer implements SkillServer {
     private final SkillItemCodec codec;
     private final SkillItemFactory factory;
     private final SkillEquipService equips;
+    private final PluginLog log;
 
-    public BukkitSkillServer(PlatformScheduler scheduler, SkillItemCodec codec, SkillEquipService equips) {
+    public BukkitSkillServer(PlatformScheduler scheduler, SkillItemCodec codec, SkillEquipService equips,
+                             PluginLog log) {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.codec = Objects.requireNonNull(codec, "codec");
         this.factory = new SkillItemFactory(codec);
         this.equips = Objects.requireNonNull(equips, "equips");
+        this.log = Objects.requireNonNull(log, "log");
     }
 
     @Override
@@ -79,9 +85,13 @@ public final class BukkitSkillServer implements SkillServer {
         if (player == null) {
             return CompletableFuture.completedFuture(false);
         }
+        // The item is given in the thread of the player, and still belongs to who asked for it.
+        LogContext now = LogContext.current();
         return onPlayer(player, () -> {
             Optional<ItemStack> item = factory.create(skill);
             item.ifPresent(created -> PlayerItems.give(player, created));
+            now.run(() -> log.record(LogDraft.audit("skill.given").player(playerUuid).with("skill", skill.skillCode())
+                    .with("result", item.isPresent() ? "done" : "failed")));
             return item.isPresent();
         }, () -> false);
     }
