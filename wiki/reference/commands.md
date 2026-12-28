@@ -52,6 +52,22 @@ costs few tokens. It asks before it changes something, as your `/agents mode` sa
 the next message. Everyone has both permissions.
 Changing settings also needs `mcoriax.mcidentity.skill.command.settings`, which operators have.
 
+## Event and audit log
+
+MCIdentitySkills writes what happens to the log of MCLibs. `/skill log events` shows it, and `/skill log audit` shows who changed what.
+Both need `mcoriax.mcidentity.skill.command.log`, which operators have. Whoever has it can also ask the AI, with `/skill ask`.
+
+| Entry | Log | What it says |
+| --- | --- | --- |
+| `skill.used` | event | A player used a skill, and whether it was cast, refused, cancelled by another plugin or failed. A click during the cooldown is not written. |
+| `skill.equipped` | event | A skill went into a slot, or why it did not. |
+| `skill.given` | audit | A skill item was given to a player. |
+
+Every use of a command, every menu a player opens, every use of an AI tool, each changed setting, failed and slow
+database calls, warnings, the start and the stop are written too. The log never holds chat, passwords, tokens, keys,
+addresses, coordinates or items. [The log of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/logs.md)
+explains the filters and how long entries are kept.
+
 ## Permissions
 
 | Node | Default | Grants |

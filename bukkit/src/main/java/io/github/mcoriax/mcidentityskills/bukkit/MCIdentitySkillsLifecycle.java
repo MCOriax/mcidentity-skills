@@ -5,6 +5,7 @@ import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
@@ -31,6 +32,7 @@ import io.github.mcoriax.mcidentityskills.bukkit.tabcompleter.MCIdentitySkillTab
 import io.github.mcoriax.mcidentityskills.common.DefaultSkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.common.SkillItemKeySource;
 import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
+import io.github.mcoriax.mcidentityskills.common.SkillLogEntries;
 import io.github.mcoriax.mcidentityskills.common.SkillStorageFactory;
 import io.github.mcoriax.mcidentityskills.tools.GetMyEquippedSkillsTool;
 import io.github.mcoriax.mcidentityskills.tools.GetMySkillCooldownsTool;
@@ -145,8 +147,9 @@ final class MCIdentitySkillsLifecycle {
     private boolean startStorage(PlatformScheduler scheduler) {
         String type = plugin.getConfig().getString("database.type", "sqlite");
         try {
-            storage = SkillStorageFactory.create(type,
-                    DatabaseOptions.read(plugin.getConfig(), plugin.getDataFolder(), type, "mcidentityskill.db"));
+            storage = PluginLogs.of(plugin).observe(IMCIdentitySkillDB.class, SkillStorageFactory.create(type,
+                    DatabaseOptions.read(plugin.getConfig(), plugin.getDataFolder(), type, "mcidentityskill.db")),
+                    SkillLogEntries::describe);
         } catch (IllegalArgumentException e) {
             plugin.getLogger().severe(e.getMessage() + ". Disabling...");
             return false;
@@ -171,9 +174,10 @@ final class MCIdentitySkillsLifecycle {
         SkillHandlers handlers = new SkillHandlers(plugin.getLogger());
         SkillCooldowns cooldowns = new SkillCooldowns();
         MCIdentitySkillsProvider provider = new MCIdentitySkillsProvider(storage,
-                new BukkitSkillServer(scheduler, codec, equips), new DefaultSkillAccessPolicy(professions),
+                new BukkitSkillServer(scheduler, codec, equips, PluginLogs.of(plugin)), new DefaultSkillAccessPolicy(professions),
                 handlers, cooldowns, agents);
-        MCIdentitySkillService skills = new MCIdentitySkillService(plugin, codec, provider, handlers, cooldowns, caster);
+        MCIdentitySkillService skills = new MCIdentitySkillService(plugin, codec, provider, handlers, cooldowns, caster,
+                PluginLogs.of(plugin));
         SkillMenu menu = new SkillMenu(equips, provider, scheduler);
 
         PluginCommand command = plugin.getCommand("skill");
@@ -181,6 +185,7 @@ final class MCIdentitySkillsLifecycle {
         command.setTabCompleter(new MCIdentitySkillTabCompleter());
         PluginVersions.enable(plugin, "skill", Permissions.VERSION);
         AgentCommands.enable(plugin, "skill", "mcoriax.mcidentity.skill.command");
+        PluginLogs.enable(plugin, "skill", "mcoriax.mcidentity.skill.command");
         register(new SkillGuiListener(provider, codec, menu, scheduler));
         register(new SkillEquipListener(skills));
         register(new SkillUseListener(skills));

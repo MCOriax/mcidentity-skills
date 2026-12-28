@@ -24,6 +24,7 @@ updated: 2026-12-28
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 - `/skill version check` and one check after every server start, through `PluginVersions` of MCLibs.
 - `/skill ask` and `/skill chat`, and settings in the database of MCLibs: complete, see [[0010-settings-from-mclibs]]
+- `/skill log`, and every change in the event and audit log of MCLibs: complete, see [[2026-12-28-event-and-audit-log]]
 
 ## Build and Test Health
 
@@ -34,10 +35,10 @@ updated: 2026-12-28
 ## Versions and Environment
 
 - Project version 0.18.3: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.13.0 and MCIdentity 7.4.1: the module build files.
+- Compiled against MCLibs 0.14.0 and MCIdentity 7.4.1: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.6.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-28-command-visibility|Command Visibility]]
+- [[2026-12-28-event-and-audit-log|Event and Audit Log]]

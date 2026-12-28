@@ -33,7 +33,7 @@ commands:
     # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
     usage: /skill help
     # Any one of them is enough. The server hides the command from a player who has none.
-    permission: mcoriax.mcidentity.skill.command.gui;mcoriax.mcidentity.skill.command.info;mcoriax.mcidentity.skill.command.equip;mcoriax.mcidentity.skill.command.give;mcoriax.mcidentity.skill.command.clear;mcoriax.mcidentity.skill.command.version;mcoriax.mcidentity.skill.command.ask;mcoriax.mcidentity.skill.command.chat
+    permission: mcoriax.mcidentity.skill.command.gui;mcoriax.mcidentity.skill.command.info;mcoriax.mcidentity.skill.command.equip;mcoriax.mcidentity.skill.command.give;mcoriax.mcidentity.skill.command.clear;mcoriax.mcidentity.skill.command.version;mcoriax.mcidentity.skill.command.ask;mcoriax.mcidentity.skill.command.chat;mcoriax.mcidentity.skill.command.log
 
 permissions:
   mcoriax.mcidentity.skill.tool.*:
@@ -68,6 +68,7 @@ permissions:
       mcoriax.mcidentity.skill.command.clear: true
       mcoriax.mcidentity.skill.command.version: true
       mcoriax.mcidentity.skill.command.settings: true
+      mcoriax.mcidentity.skill.command.log: true
 
   mcoriax.mcidentity.skill.command.gui:
     description: Open the skill menu with /skill. The only player facing node
@@ -103,4 +104,7 @@ permissions:
 
   mcoriax.mcidentity.skill.command.settings:
     description: Let the AI read and change the settings of MCIdentitySkills for you.
+    default: op
+  mcoriax.mcidentity.skill.command.log:
+    description: Read the event log and the audit log of MCIdentitySkills with /skill log, also through the AI.
     default: op

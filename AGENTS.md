@@ -41,6 +41,7 @@ updated: 2026-12-24
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).
 - Nothing blocks a game or region thread. See [Threading and Async Work](.agents/threading/folia-threading-model.md).
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Every change is written to the log of MCLibs: `SkillLogEntries` says what a call of `IMCIdentitySkillDB` changed. Give a new storage function that changes something a case there, with a test, and never log a secret, chat text, a place or an item.
 
 ## External Integrations
 

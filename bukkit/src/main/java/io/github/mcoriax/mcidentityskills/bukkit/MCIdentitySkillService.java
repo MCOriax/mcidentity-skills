@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
+import io.github.mcengine.mclibs.common.log.LogDraft;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccess;
 import io.github.mcoriax.mcidentityskills.api.model.SkillAccessResult;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
@@ -40,6 +42,7 @@ public final class MCIdentitySkillService {
     private final MCIdentitySkillsProvider provider;
     private final SkillHandlers handlers;
     private final MythicSkillCaster caster;
+    private final PluginLog log;
     private final SkillCooldowns cooldowns;
 
     /**
@@ -49,16 +52,18 @@ public final class MCIdentitySkillService {
      * @param handlers The custom skills.
      * @param cooldowns The running cooldowns.
      * @param caster Hands allowed skills to MythicMobs.
+     * @param log Where every use of a skill is written.
      */
     public MCIdentitySkillService(Plugin plugin, SkillItemCodec codec,
                                   MCIdentitySkillsProvider provider, SkillHandlers handlers,
-                                  SkillCooldowns cooldowns, MythicSkillCaster caster) {
+                                  SkillCooldowns cooldowns, MythicSkillCaster caster, PluginLog log) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.codec = Objects.requireNonNull(codec, "codec");
         this.provider = Objects.requireNonNull(provider, "provider");
         this.handlers = Objects.requireNonNull(handlers, "handlers");
         this.cooldowns = Objects.requireNonNull(cooldowns, "cooldowns");
         this.caster = Objects.requireNonNull(caster, "caster");
+        this.log = Objects.requireNonNull(log, "log");
     }
 
     /**
@@ -180,6 +185,9 @@ public final class MCIdentitySkillService {
 
         if (!evaluation.isAllowed()) {
             SkillMessages.denied(player, evaluation.result());
+            if (evaluation.skill() != null) {
+                used(player, evaluation.skill(), "refused");
+            }
             return false;
         }
 
@@ -194,12 +202,14 @@ public final class MCIdentitySkillService {
 
         MCIdentitySkillUseEvent event = new MCIdentitySkillUseEvent(player, item, skill);
         if (!passes(player, event)) {
+            used(player, skill, "cancelled");
             return false;
         }
 
         boolean cast = handlers.has(skill.skillCode())
                 ? handlers.cast(player.getUniqueId(), skill)
                 : caster.cast(player, skill);
+        used(player, skill, cast ? "done" : "failed");
         if (!cast) {
             CHAT.error(player, "That skill could not be cast right now.");
             return false;
@@ -207,6 +217,11 @@ public final class MCIdentitySkillService {
 
         cooldowns.start(player.getUniqueId(), skill.skillCode(), skill.cooldownSeconds());
         return true;
+    }
+
+    private void used(Player player, SkillData skill, String result) {
+        log.record(LogDraft.activity("skill.used").player(player.getUniqueId()).with("skill", skill.skillCode())
+                .with("result", result));
     }
 
     /**
