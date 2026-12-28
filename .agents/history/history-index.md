@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for the mcidentity-skills repository.
 tags:
   - agents/history
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-28: [[2026-12-28-command-visibility|Command Visibility]]
 - 2026-12-26: [[2026-12-26-open-core-license|Open Core License]]
 - 2026-12-26: [[2026-12-26-shared-platform-token|Shared Platform Token]]
 - 2026-12-26: [[2026-12-26-item-key-setting|Item Key Setting]]

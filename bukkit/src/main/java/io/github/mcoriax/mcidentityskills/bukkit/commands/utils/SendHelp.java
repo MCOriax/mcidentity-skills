@@ -25,10 +25,8 @@ public final class SendHelp {
      */
     public static void execute(CommandSender sender) {
         CHAT.info(sender, "Skill items store their data on the item itself.");
-        sender.sendMessage(ChatColor.GRAY + "  /skill"
-                + ChatColor.DARK_GRAY + " — open your skill menu, then click an empty"
-                + " slot while holding a skill item to equip it");
-
+        line(sender, Permissions.GUI, "/skill",
+                "open your skill menu, then click an empty slot while holding a skill item to equip it");
         line(sender, Permissions.INFO, "/skill info", "show what the item in your hand stores");
         line(sender, Permissions.EQUIP, "/skill equip <slot>", "equip the held skill permanently into a slot");
         line(sender, Permissions.GIVE, "/skill give <player> <skill> <profession> [cooldown]",
@@ -38,7 +36,7 @@ public final class SendHelp {
     }
 
     /**
-     * Sends one administrative help line, only to a sender holding its node.
+     * Sends one help line, only to a sender holding its node.
      * @param sender      The recipient.
      * @param node        The node the subcommand checks.
      * @param usage       The command syntax.
