@@ -34,8 +34,8 @@ updated: 2027-01-01
 
 ## Versions and Environment
 
-- Project version 0.20.0: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.14.0 and MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0: the module build files.
+- Project version 0.21.0: `project-version` in `gradle.properties`.
+- Compiled against MCLibs 0.15.0 and MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.6.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 

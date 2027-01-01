@@ -37,7 +37,7 @@ writes, creates or drops it.
 
 ## Rules
 
-* Never move a skill definition field into a table or into `settings.yml`.
+* Never move a skill definition field into a table or into `DefaultSettings`.
 * Never cache parsed skill data against a player; the item can change between ticks.
 * This plugin touches only `identity_equipped_skills`, never a table owned by the core
   plugin or another add-on.

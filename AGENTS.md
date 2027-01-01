@@ -18,7 +18,7 @@ updated: 2026-12-24
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.6.0 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.20.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.21.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
@@ -27,7 +27,7 @@ updated: 2026-12-24
 | `api/` | Pure Java contracts and models. Published. |
 | `common/` | `MCIdentitySkillsProvider` (the one API file), custom skills, cooldowns, profession matching, access policy, storage backends, central client. Published. |
 | `tools/` | MCAgents AI tools on the MCLibs agent contract. Bundled, not published. |
-| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. Holds `plugin.yml` and `settings.yml`, and builds the server jar. |
+| `bukkit/` | The plugin on every server: plugin class, commands, GUI, PDC codec, MythicMobs bridge. Published. Holds `plugin.yml` and the setting defaults (`DefaultSettings`), and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins, one job each. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |

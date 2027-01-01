@@ -8,7 +8,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.github.mcoriax:mcidentity-professions-bukkit:0.1.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
 
     // MythicMobs owns every skill behaviour this plugin triggers. It is an
     // optional runtime dependency (softdepend in plugin.yml) and is never bundled.
