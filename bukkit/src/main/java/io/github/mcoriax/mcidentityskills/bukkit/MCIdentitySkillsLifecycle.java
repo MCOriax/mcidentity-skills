@@ -83,7 +83,7 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        PluginSettings settings = PluginSettings.load(plugin);
+        PluginSettings settings = PluginSettings.load(plugin, DefaultSettings.YAML);
         AgentAccess agents = AgentsConfig.access(plugin);
         plugin.getLogger().info("AI agent model: " + (agents.settings().globalModel(Modality.TEXT)
                 ? "global (MCAgents)" : agents.settings().model(Modality.TEXT)));

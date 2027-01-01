@@ -15,7 +15,7 @@ updated: 2026-12-26
 # Storage Backends
 
 All persistence goes through `api/db/IMCIdentitySkillDB`, created by `SkillStorageFactory`
-in `common`. `database.type` in `settings.yml` selects one; MCIdentity's `DatabaseOptions`
+in `common`. The setting `database.type` selects one; MCIdentity's `DatabaseOptions`
 reads the settings block of that type:
 
 | Type | Class |
