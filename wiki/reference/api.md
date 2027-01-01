@@ -26,14 +26,14 @@ Declare them `compileOnly` and add `MCIdentitySkills` to your `plugin.yml` `depe
 // build.gradle
 dependencies {
     // MCIdentitySkills — provided by the server at runtime, so compileOnly only.
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.20.0'
 }
 ```
 
 The API types arrive with `mcidentity-skills-common`. Compiling against
-`mcidentity-skills-bukkit` also needs the MCLibs and MCIdentity libraries.
+`mcidentity-skills-bukkit` also needs the MCLibs, MCIdentity and MCIdentityProfessions libraries.
 
 ## Provider functions
 
@@ -53,7 +53,7 @@ The API types arrive with `mcidentity-skills-common`. Compiling against
 | `SkillData` | `api` | What a skill item stores. A record, validated on construction: an instance always has a skill code and a profession. |
 | `SkillAccess` | `api` | The outcome of a check. Exactly one constant allows; every other denies. `BASE_PROFESSION` is the denial for a player wearing the base `player` profession, which owns no skills at all. |
 | `SkillAccessResult` | `api` | The outcome plus the required and active professions, so you can write your own message. |
-| `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentity. |
+| `ProfessionSource` | `api` | Supplies a player's active profession. The whole of what this plugin reads from MCIdentityProfessions. |
 | `SkillAccessPolicy` | `api` | Decides whether a player may equip or use a skill item. |
 | `DefaultSkillAccessPolicy` | `common` | The profession restriction itself, in pure Java. |
 | `IdentitySkill` | `api` | A custom skill: `id()` and `cast(UUID, SkillData)`. |

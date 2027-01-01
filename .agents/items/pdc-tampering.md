@@ -27,7 +27,7 @@ as untrusted input.
   a console command string, a permission node, or a config path. Pass it to the
   MythicMobs API as a parameter only.
 * **Never trust a profession claim to grant.** The item's profession is matched
-  against MCIdentity's authoritative session value; the item can only narrow
+  against MCIdentityProfessions' authoritative session value; the item can only narrow
   access, never widen it.
 * **Bound numeric fields.** Cooldowns and similar numbers are clamped to a sane
   range rather than used raw.

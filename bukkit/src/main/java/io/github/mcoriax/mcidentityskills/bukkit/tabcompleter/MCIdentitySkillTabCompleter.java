@@ -63,7 +63,7 @@ public final class MCIdentitySkillTabCompleter implements TabCompleter {
             return matching(names, args[1]);
         }
 
-        // Skill IDs come from MythicMobs and professions from MCIdentity; both
+        // Skill IDs come from MythicMobs and professions from MCIdentityProfessions; both
         // are free-form here rather than completed, so a typo surfaces as a
         // warning at creation time instead of being hidden by a short list.
         return List.of();

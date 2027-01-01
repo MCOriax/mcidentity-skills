@@ -9,7 +9,7 @@ import java.io.InputStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests that the plugin class can be loaded next to an MCIdentity older than 7.0.0.
+ * Tests that the plugin class can be loaded next to an MCIdentity older than 9.0.0.
  *
  * <p>The enable-time check can only refuse an old core with a clear message if the
  * plugin class gets as far as {@code onEnable}. A class that names a core type in a

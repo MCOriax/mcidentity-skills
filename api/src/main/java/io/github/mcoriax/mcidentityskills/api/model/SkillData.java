@@ -12,7 +12,7 @@ package io.github.mcoriax.mcidentityskills.api.model;
  * that a skill code or a profession is present.</p>
  *
  * @param skillCode       The MythicMobs skill ID cast when the item is used.
- * @param profession      The MCIdentity profession system code allowed to hold
+ * @param profession      The MCIdentityProfessions profession system code allowed to hold
  *                        and cast the item.
  * @param displayName     Human facing name shown in messages; may be null when
  *                        the item has none.

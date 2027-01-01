@@ -1,7 +1,7 @@
 # MCIdentitySkills
 
-A standalone add-on that adds profession-restricted skill items on top of the core
-[MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
+A standalone add-on that adds profession-restricted skill items on top of
+[MCIdentityProfessions](https://github.com/MCOriax/mcidentity-professions) and the MCIdentity core, supporting
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
 Two decisions define the plugin: a skill's data lives on the item's Persistent Data
@@ -26,8 +26,8 @@ Container, and every skill item is bound to exactly one profession.
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Put the jar from `build/libs/` into `plugins/` with MCLibs 0.14.0 or newer
-and MCIdentity 7.0.0 or newer, and restart. See
+Put the jar from `build/libs/` into `plugins/` with MCLibs 0.14.0 or newer,
+MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer, and restart. See
 [Installation](wiki/environments/installation.md).
 
 ## Ask the AI

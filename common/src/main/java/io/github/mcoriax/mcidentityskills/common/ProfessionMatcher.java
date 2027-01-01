@@ -7,7 +7,7 @@ import java.util.Locale;
  * profession.
  *
  * <p>Matching is case-insensitive and ignores surrounding whitespace, because
- * profession system codes are authored by hand — in MCIdentity's profession YAML
+ * profession system codes are authored by hand — in the MCIdentityProfessions settings
  * files and in this plugin's item creation command — and the two spellings must
  * still line up.</p>
  *

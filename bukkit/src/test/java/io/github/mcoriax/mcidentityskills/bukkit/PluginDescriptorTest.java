@@ -86,6 +86,6 @@ class PluginDescriptorTest {
         YamlConfiguration descriptor = resource("plugin.yml");
 
         assertEquals(MCIdentitySkillsPlugin.class.getName(), descriptor.getString("main"));
-        assertEquals(List.of("MCLibs", "MCIdentity"), descriptor.getStringList("depend"));
+        assertEquals(List.of("MCLibs", "MCIdentity", "MCIdentityProfessions"), descriptor.getStringList("depend"));
     }
 }

@@ -6,13 +6,13 @@ import java.util.UUID;
 /**
  * Supplies the profession of a player's currently worn profession.
  *
- * <p>This is the whole of what MCIdentitySkills reads from the core MCIdentity
+ * <p>This is the whole of what MCIdentitySkills reads from the MCIdentityProfessions
  * plugin. Keeping it behind a pure Java interface lets the restriction logic be
- * tested without a running server, and keeps the core plugin's types out of the
+ * tested without a running server, and keeps that plugin's types out of the
  * {@code api} and {@code common} modules.</p>
  *
  * <p>Implementations must be cheap enough to call inside an event handler: the
- * live binding is a synchronous, RAM-only read from MCIdentity's session cache,
+ * live binding is a synchronous, RAM-only read from MCIdentityProfessions' session cache,
  * never a database query.</p>
  */
 @FunctionalInterface

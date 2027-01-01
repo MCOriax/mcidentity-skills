@@ -21,7 +21,7 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
 * Never block a game or region thread: no sleep, no `join()` or `get()` on a future, no
   lock held across a call into MythicMobs, no polling to wait for MythicMobs.
 * The restriction check has no I/O. The PDC read is in memory and the profession lookup is
-  a synchronous RAM read from MCIdentity; never add an awaited database call to it.
+  a synchronous RAM read from MCIdentityProfessions; never add an awaited database call to it.
 * Event handlers already run on the owning region thread, so a check inside a listener
   needs no hop. Deferred item, inventory or player work, such as writing back after a
   database future completes, hops with `PlatformScheduler#runForEntity`.
