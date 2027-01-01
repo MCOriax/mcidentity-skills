@@ -40,7 +40,7 @@ Compiles all four modules, runs the JUnit 5 suites and produces the server jar.
 ## Verification
 
 - `./gradlew build` ends with `BUILD SUCCESSFUL`.
-- `build/libs/` holds one jar with `plugin.yml` and `settings.yml` and the modules `api`, `common`, `tools` and `bukkit`, and no MCLibs or MCIdentity class.
+- `build/libs/` holds one jar with `plugin.yml` and the modules `api`, `common`, `tools` and `bukkit`, and no MCLibs or MCIdentity class.
 
 ## Troubleshooting
 
