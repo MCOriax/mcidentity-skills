@@ -14,7 +14,7 @@ import java.util.UUID;
  * The profession restriction, and the only place it is decided.
  *
  * <p>A player may equip or use a skill item only while the profession of their
- * currently worn MCIdentity profession matches the profession stored in the
+ * currently worn MCIdentityProfessions profession matches the profession stored in the
  * item's persistent data container. Listeners and commands ask this policy and
  * apply the answer; none of them re-implement the comparison.</p>
  *
@@ -32,7 +32,7 @@ public final class DefaultSkillAccessPolicy implements SkillAccessPolicy {
 
     /**
      * @param professionSource Supplies the player's active profession; in
-     *                         production this is bound to the live MCIdentity
+     *                         production this is bound to the live MCIdentityProfessions
      *                         plugin.
      */
     public DefaultSkillAccessPolicy(ProfessionSource professionSource) {

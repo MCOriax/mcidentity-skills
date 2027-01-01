@@ -18,7 +18,7 @@ Produces an item whose PDC carries a MythicMobs skill code and exactly one profe
 ## Prerequisites
 
 - A skill code: a MythicMobs skill ID, or the id of a custom skill another plugin registers.
-- A profession system code registered in MCIdentity, spelled as in its profession YAML.
+- A profession system code registered in MCIdentityProfessions, spelled as in its settings.
 
 ## Steps
 

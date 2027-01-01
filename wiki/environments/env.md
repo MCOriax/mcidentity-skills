@@ -6,7 +6,7 @@ may come from an environment variable. The other variables here are used by the 
 ## Build and release environment variables
 
 ```text
-# Credentials for the GitHub Maven registry. Every build reads the MCIdentity
+# Credentials for the GitHub Maven registry. Every build reads the MCIdentityProfessions, MCIdentity
 # artifacts from it; publishing the api, common, and bukkit jars writes to it.
 GITHUB_ACTOR=your_github_username
 GITHUB_TOKEN=your_github_token

@@ -74,7 +74,7 @@ class SkillEquipServiceTest {
     }
 
     @Test
-    @DisplayName("The base profession is refused whatever casing MCIdentity reports it in")
+    @DisplayName("The base profession is refused whatever casing MCIdentityProfessions reports it in")
     void testBaseProfessionRefusedAfterNormalization() {
         IMCIdentitySkillDB storage = mock(IMCIdentitySkillDB.class);
         SkillEquipService service = new SkillEquipService(wearing("  PLAYER "), storage, codec(), mock(PlatformScheduler.class));

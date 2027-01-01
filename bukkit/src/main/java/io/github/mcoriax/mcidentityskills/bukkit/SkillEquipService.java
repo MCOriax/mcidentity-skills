@@ -93,7 +93,7 @@ public final class SkillEquipService {
      *
      * @param player The player.
      * @return The worn profession, keyed by the player's UUID, or empty when
-     *         MCIdentity reports none.
+     *         MCIdentityProfessions reports none.
      */
     public Optional<ActiveProfession> activeProfession(Player player) {
         if (player == null) {

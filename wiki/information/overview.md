@@ -12,15 +12,15 @@
 | **Website** | [mcengine.github.io/mcoriax/extension/skills](https://mcengine.github.io/mcoriax/extension/skills/) |
 
 A standalone add-on plugin that adds profession-restricted skill items on top of
-the core [MCIdentity](https://github.com/MCOriax/mcidentity) plugin. It supports
+[MCIdentityProfessions](https://github.com/MCOriax/mcidentity-professions), on the [MCIdentity](https://github.com/MCOriax/mcidentity) core. It supports
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
 ## What the plugin does
 
 `MCIdentitySkills` owns everything about **skill items**: how they are created, how
 their data is carried, and who is allowed to hold and cast them. It is
-deliberately narrow — the core `MCIdentity` plugin keeps identity, stats, and
-session management, and this add-on adds nothing to that data model.
+deliberately narrow — the core `MCIdentity` plugin keeps identity, stats and
+sessions, `MCIdentityProfessions` the professions, and this add-on adds nothing to that data model.
 
 ## The two decisions that define the plugin
 
@@ -33,7 +33,7 @@ worlds and its data travels with it. See [PDC layout](../reference/pdc.md).
 **2. A skill item is bound to one profession.**
 
 The PDC of every skill item carries a `profession` string. A player may only
-equip or use the item when the MCIdentity profession they currently wear
+equip or use the item when the MCIdentityProfessions profession they currently wear
 matches it. See
 [Profession Restriction](profession-restriction.md).
 

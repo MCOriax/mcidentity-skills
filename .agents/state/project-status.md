@@ -3,13 +3,13 @@ name: Project Status
 description: Current state of the mcidentity-skills repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-28
+updated: 2027-01-01
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> `mcidentity-skills` is at version 0.19.0. It builds the MCIdentitySkills plugin. It adds profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player and custom skills from other plugins, to the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar.
+> `mcidentity-skills` is at version 0.20.0. It builds the MCIdentitySkills plugin. It adds profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player and custom skills from other plugins, to MCIdentityProfessions and the MCIdentity core on SpigotMC, PaperMC and Folia from one universal jar.
 
 ## Implemented Capabilities
 
@@ -30,15 +30,15 @@ updated: 2026-12-28
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-28 |
+| Build and tests | `./gradlew build` | not run with Gradle on Java 25 since 0.20.0 | 2027-01-01 |
 
 ## Versions and Environment
 
-- Project version 0.19.0: `project-version` in `gradle.properties`.
-- Compiled against MCLibs 0.14.0 and MCIdentity 7.4.1: the module build files.
+- Project version 0.20.0: `project-version` in `gradle.properties`.
+- Compiled against MCLibs 0.14.0 and MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0: the module build files.
 - Convention plugin `io.github.mcengine.build-logic` 0.6.0: `build.gradle`.
 - Java 25 toolchain through the convention plugin ([[gradle-multi-project-rules]]).
 
 ## Last Change
 
-- [[2026-12-28-event-and-audit-log|Event and Audit Log]]
+- [[2027-01-01-professions-add-on|Depend on MCIdentityProfessions]]

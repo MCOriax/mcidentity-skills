@@ -1,6 +1,6 @@
 ---
 name: Profession Restriction
-description: How a skill item's profession is matched against the holder's active MCIdentity profession.
+description: How a skill item's profession is matched against the holder's active MCIdentityProfessions profession.
 tags:
   - agents/domain
   - area/access
@@ -15,13 +15,13 @@ updated: 2026-12-05
 # Profession Restriction
 
 The plugin's central rule: **a player may equip or use a skill item only while
-the profession of their currently worn MCIdentity profession matches the
+the profession of their currently worn MCIdentityProfessions profession matches the
 `profession` stored in the item's PDC.**
 
 ## Matching
 
 * Comparison is case-insensitive and ignores surrounding whitespace, because
-  profession system codes are authored by hand in MCIdentity's profession YAML
+  profession system codes are authored by hand in the MCIdentityProfessions settings
   files and in the `/skill` command.
 * Comparison is otherwise **exact**. There is no wildcard, no `any`, no prefix
   match, and no list of alternates. A skill item belongs to exactly one

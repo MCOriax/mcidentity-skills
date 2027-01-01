@@ -19,7 +19,7 @@ updated: 2026-12-25
 Anything that stops the plugin from proving a player may use a skill item denies the
 action:
 
-* The active profession cannot be read from MCIdentity.
+* The active profession cannot be read from MCIdentityProfessions.
 * The item's PDC is missing a required key or the seal, or holds an unparseable value.
 
 Never invent a permissive default. "Unknown" means "no".

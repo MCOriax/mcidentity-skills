@@ -4,7 +4,7 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3` or `26.4` API line.
-* **MCLibs 0.14.0 or newer** and **MCIdentity 7.0.0 or newer** — hard dependencies. On
+* **MCLibs 0.14.0 or newer**, **MCIdentity 9.0.0 or newer** and **MCIdentityProfessions 0.1.0 or newer** — hard dependencies. On
   an older MCIdentity the plugin logs an error and disables itself.
 * **MythicMobs** — optional, but needed to cast skills. Without it the plugin
   loads and writes its config, and every skill cast is refused.
@@ -17,7 +17,7 @@ No database server is required: equipped skills go to a local SQLite file unless
 ## Installing
 
 1. Place `MCIdentitySkills-<version>.jar` into the server's `plugins/` folder,
-   alongside MCIdentity and MythicMobs.
+   alongside MCIdentity, MCIdentityProfessions and MythicMobs.
 2. Restart the server. The plugin runs at once and uses a SQLite file.
 
 The same universal jar runs on all three platforms; the server type is detected
@@ -28,7 +28,7 @@ Upgrading from MCIdentitySkill 0.9.1 or older: follow the
 
 ## What happens if a dependency is missing
 
-Without **MCLibs** or **MCIdentity** the server does not load the plugin, and an older
+Without **MCLibs**, **MCIdentity** or **MCIdentityProfessions** the server does not load the plugin, and an older
 MCIdentity makes it log a severe message and disable itself. It never falls back to
 allowing skill items without a profession check.
 
@@ -44,7 +44,7 @@ warning. Every skill cast is refused until MythicMobs is installed.
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
 needed. The universal jar is `build/libs/MCIdentitySkills-<version>.jar`.
 
-The build compiles against the published MCIdentity and MCLibs libraries from GitHub
+The build compiles against the published MCIdentity, MCIdentityProfessions and MCLibs libraries from GitHub
 Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token
 with `read:packages`). Offline, run `./gradlew publishToMavenLocal` in the
-MCIdentity and MCLibs checkouts first and add `mavenLocal()` through a Gradle init script.
+MCIdentity, MCIdentityProfessions and MCLibs checkouts first and add `mavenLocal()` through a Gradle init script.

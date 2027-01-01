@@ -6,5 +6,5 @@ plugins {
 
 mcengineBuild {
     pluginName = 'MCIdentitySkills'
-    packageRepositories = ['MCOriax/mcidentity', 'MCEngine/mclibs']
+    packageRepositories = ['MCOriax/mcidentity-professions', 'MCOriax/mcidentity', 'MCEngine/mclibs']
 }

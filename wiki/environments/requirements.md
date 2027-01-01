@@ -4,8 +4,8 @@ What `MCIdentitySkills` must do, and what it must deliberately not do.
 
 ## Purpose
 
-`MCIdentitySkills` is a standalone add-on to the core
-[MCIdentity](https://github.com/MCOriax/mcidentity) plugin. It adds **skill
+`MCIdentitySkills` is a standalone add-on to
+[MCIdentityProfessions](https://github.com/MCOriax/mcidentity-professions), on the MCIdentity core. It adds **skill
 items**: items that cast a MythicMobs skill and that only one profession may
 hold and use.
 
@@ -16,8 +16,8 @@ hold and use.
 | R1 | A skill item stores all of its data in the `ItemStack` Persistent Data Container. |
 | R2 | The PDC of every skill item carries a `profession` string. |
 | R3 | The PDC of every skill item carries a `skill_code` naming a MythicMobs skill. |
-| R4 | A player may equip a skill item only while their active MCIdentity profession matches the item's `profession`. |
-| R4a | The plugin requires MCLibs, and MCIdentity `7.0.0` or newer, and disables itself with an error at startup when an older core is installed. |
+| R4 | A player may equip a skill item only while their active MCIdentityProfessions profession matches the item's `profession`. |
+| R4a | The plugin requires MCLibs, and MCIdentity `9.0.0` and MCIdentityProfessions `0.1.0` or newer, and disables itself with an error at startup when an older core is installed. |
 | R5 | A player may use (cast) a skill item only under the same condition. |
 | R6 | Using an allowed skill item asks MythicMobs to cast its skill for that player. |
 | R7 | A denied action tells the player which profession the item requires. |
@@ -40,7 +40,7 @@ hold and use.
 
 ## Out of scope
 
-* Stats, EXP, professions themselves, and the worn profession — all
-  owned by the core MCIdentity plugin.
+* Stats, EXP, owned by the core MCIdentity plugin; professions and the worn
+  profession by MCIdentityProfessions.
 * Damage, targeting, particles, and effect timing — all owned by MythicMobs.
 * Any persistence of who owns which skill. The item is the record.
