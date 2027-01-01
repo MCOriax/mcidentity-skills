@@ -3,14 +3,14 @@
 The plugin's central rule:
 
 > A player may equip or use a skill item only while the profession of their
-> currently worn MCIdentity profession matches the `profession` stored in the
+> currently worn MCIdentityProfessions profession matches the `profession` stored in the
 > item's persistent data container.
 
 ## Matching
 
 Comparison is **case-insensitive** and ignores surrounding whitespace, because
-profession system codes are authored by hand — in MCIdentity's profession YAML
-files and in the `/skill give` command — and the two spellings must still line
+profession system codes are authored by hand — in the MCIdentityProfessions settings
+ and in the `/skill give` command — and the two spellings must still line
 up.
 
 It is otherwise **exact**. There is no wildcard, no `any`, no prefix match, and
@@ -82,7 +82,7 @@ action:
 
 * The item's data is missing or unreadable.
 * The player has no worn profession cached.
-* The active profession cannot be read from MCIdentity.
+* The active profession cannot be read from MCIdentityProfessions.
 * The worn profession is the base `player` profession.
 
 There is no permissive default and no way to switch the restriction off. A build

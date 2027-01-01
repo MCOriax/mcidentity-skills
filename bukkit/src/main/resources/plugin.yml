@@ -7,12 +7,13 @@ author: MCOriax
 website: https://github.com/MCOriax/mcidentity-skills
 description: A universal skill add-on plugin for SpigotMC, PaperMC, and Folia
 
-# MCLibs holds the code this plugin shares with others. MCIdentity owns the
-# worn profession a skill item is checked against; 7.0.0 or newer is required,
-# and an older one makes this plugin disable itself.
+# MCLibs holds the code this plugin shares with others. MCIdentityProfessions owns
+# the worn profession a skill item is checked against; it needs MCIdentity 9.0.0 or
+# newer, and an older one makes this plugin disable itself.
 depend:
   - MCLibs
   - MCIdentity
+  - MCIdentityProfessions
 
 # Optional. MythicMobs owns every skill behaviour; without it the plugin still
 # enables and writes its data folder, and every cast is refused with a warning.

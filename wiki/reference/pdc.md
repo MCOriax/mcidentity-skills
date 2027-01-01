@@ -14,7 +14,7 @@ one of these.
 | Key | Type | Required | Meaning |
 |---|---|---|---|
 | `skill_code` | `STRING` | yes | The MythicMobs skill ID cast when the item is used. |
-| `profession` | `STRING` | yes | The MCIdentity profession system code allowed to hold and cast the item. |
+| `profession` | `STRING` | yes | The MCIdentityProfessions profession system code allowed to hold and cast the item. |
 | `display_name` | `STRING` | no | Human facing name shown in messages; falls back to the skill code. |
 | `skill_skin` | `STRING` | no | Model ID used for the item's visual; falls back to `default`. |
 | `cooldown_seconds` | `INTEGER` | no | Local re-use guard in seconds; absent or `0` leaves cooldown entirely to MythicMobs. |

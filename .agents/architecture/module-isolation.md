@@ -40,6 +40,6 @@ Strict architectural constraint on module boundaries.
 * If core logic seems to need a Minecraft type, invert the dependency: expose a
   pure abstraction from `api` and implement it in `bukkit`. The active
   profession lookup is the reference example: `common` depends on the
-  `ProfessionSource` interface, and `bukkit` binds it to the live MCIdentity
+  `ProfessionSource` interface, and `bukkit` binds it to the live MCIdentityProfessions
   plugin.
 * Threading concerns belong to the MCLibs `PlatformScheduler`, not to `common`.

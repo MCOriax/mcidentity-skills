@@ -11,14 +11,14 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mcidentity-skills` builds MCIdentitySkills, an add-on to the MCIdentity core plugin. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
+`mcidentity-skills` builds MCIdentitySkills, an add-on to MCIdentityProfessions and the MCIdentity core. It ships profession-restricted skill items that cast MythicMobs skills, and ten permanent equip slots per player, on SpigotMC, PaperMC and Folia from one universal jar.
 
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.6.0 (`build.gradle`), which also builds the shaded jar
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.19.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.20.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
@@ -46,7 +46,7 @@ updated: 2026-12-24
 ## External Integrations
 
 - MCLibs, hard dependency: shared code, never copied or shaded. See [Decision 0006](.agents/decisions/0006-shared-code-from-mclibs.md).
-- MCIdentity core, hard dependency (7.0.0 or newer): [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MCIdentityProfessions (0.1.0 or newer) and the MCIdentity core (9.0.0 or newer), hard dependencies: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MythicMobs, soft dependency that owns every skill effect except custom skills other plugins register: [MythicMobs Integration](.agents/integrations/mythicmobs-integration.md).
 - MCAgents and the other soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 

@@ -20,7 +20,7 @@ public final class SkillKeys {
     public static final String SKILL_CODE = "skill_code";
 
     /**
-     * The MCIdentity profession system code allowed to hold and cast the item.
+     * The MCIdentityProfessions profession system code allowed to hold and cast the item.
      * Required.
      */
     public static final String PROFESSION = "profession";

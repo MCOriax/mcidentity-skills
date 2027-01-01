@@ -14,7 +14,7 @@ import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcengine.mclibs.common.MCLibsProvider;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry;
-import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
+import io.github.mcoriax.mcidentityprofessions.common.MCIdentityProfessionsProvider;
 import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.db.IMCIdentitySkillDB;
 import io.github.mcoriax.mcidentityskills.bukkit.bridge.mcagents.BukkitSkillToolPort;
@@ -57,9 +57,9 @@ import java.util.logging.Level;
 final class MCIdentitySkillsLifecycle {
 
     /**
-     * A class only MCIdentity 7.0.0 and newer have.
+     * A class only MCIdentity 9.0.0 and newer have.
      */
-    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.common.MCIdentityProvider";
+    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.api.display.IdentityDisplay";
 
     private final JavaPlugin plugin;
 
@@ -79,7 +79,7 @@ final class MCIdentitySkillsLifecycle {
     /** Starts the plugin. */
     void start() {
         if (!coreSupported(plugin.getClass().getClassLoader())) {
-            plugin.getLogger().severe("MCIdentity 7.0.0 or newer is required. Update MCIdentity. Disabling...");
+            plugin.getLogger().severe("MCIdentity 9.0.0 or newer is required. Update MCIdentity. Disabling...");
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
@@ -94,13 +94,14 @@ final class MCIdentitySkillsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        MCIdentityProvider identity = plugin.getServer().getServicesManager().load(MCIdentityProvider.class);
-        if (identity == null) {
-            plugin.getLogger().severe("MCIdentity is not enabled. Disabling...");
+        MCIdentityProfessionsProvider worn =
+                plugin.getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
+        if (worn == null) {
+            plugin.getLogger().severe("MCIdentityProfessions is not enabled. Disabling...");
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        startServices(scheduler, identity, agents, seal);
+        startServices(scheduler, worn, agents, seal);
         plugin.getLogger().info("MCIdentitySkillsPlugin has been enabled!");
     }
 
@@ -120,7 +121,7 @@ final class MCIdentitySkillsLifecycle {
      * Whether the installed MCIdentity has the classes this plugin uses.
      *
      * @param loader The class loader to look through.
-     * @return True on MCIdentity 7.0.0 or newer.
+     * @return True on MCIdentity 9.0.0 or newer.
      */
     static boolean coreSupported(ClassLoader loader) {
         try {
@@ -160,13 +161,13 @@ final class MCIdentitySkillsLifecycle {
         return true;
     }
 
-    private void startServices(PlatformScheduler scheduler, MCIdentityProvider identity, AgentAccess agents,
+    private void startServices(PlatformScheduler scheduler, MCIdentityProfessionsProvider worn, AgentAccess agents,
                                SkillItemSeal seal) {
         if (!plugin.getServer().getPluginManager().isPluginEnabled(MYTHICMOBS)) {
             plugin.getLogger().warning("Optional plugin " + MYTHICMOBS + " was not found. The plugin stays enabled,"
                     + " but only custom skills from other plugins can be cast until it is installed.");
         }
-        ProfessionSource professions = identity::getActiveProfession;
+        ProfessionSource professions = worn::getActiveProfession;
         SkillItemCodec codec = new SkillItemCodec(new SkillItemKeys(), seal);
         MythicSkillCaster caster = new MythicSkillCaster(plugin.getLogger(),
                 () -> plugin.getServer().getPluginManager().isPluginEnabled(MYTHICMOBS));

@@ -113,7 +113,7 @@ there is no inverse.
 |---|---|
 | `<player>` | An online player to receive the item. |
 | `<skill>` | The MythicMobs skill ID to cast. |
-| `<profession>` | The MCIdentity profession system code allowed to use it. Stored lower-cased. |
+| `<profession>` | The MCIdentityProfessions profession system code allowed to use it. Stored lower-cased. |
 | `[cooldown]` | Optional local re-use guard in seconds. Omit or pass `0` to leave cooldown entirely to MythicMobs. |
 
 What does not fit into the player's inventory is dropped at their feet. Problems are

@@ -29,7 +29,7 @@ public enum SkillAccess {
     MALFORMED_SKILL_ITEM,
 
     /**
-     * The player has no active MCIdentity session cached, so there is no
+     * The player has no active MCIdentityProfessions session cached, so there is no
      * profession to match against.
      */
     NO_ACTIVE_PROFESSION,

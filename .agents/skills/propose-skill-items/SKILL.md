@@ -29,7 +29,7 @@ Produces item definitions as data. Behaviour is authored in MythicMobs, not in t
 
 ## Verification
 
-- Each proposal has all five fields and a profession that exists in MCIdentity.
+- Each proposal has all five fields and a profession that exists in MCIdentityProfessions.
 
 ## Related
 
