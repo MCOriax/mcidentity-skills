@@ -1,5 +1,8 @@
 package io.github.mcoriax.mcidentityskills.tools;
 
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
+import io.github.mcoriax.mcidentityskills.api.model.SkillData;
+import java.util.Optional;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -31,6 +34,15 @@ public interface SkillToolPort {
      *         {@link State#UNAVAILABLE} instead.
      */
     CompletableFuture<Loadout> loadout(UUID playerUuid);
+
+    /** The online player with this exact name or UUID. */
+    Optional<UUID> findOnline(String nameOrUuid);
+
+    /** Gives a player a new skill item; false when it could not be made or the player left. */
+    CompletableFuture<Boolean> give(UUID playerUuid, SkillData skill);
+
+    /** Equips the skill item in the player's hand. */
+    CompletableFuture<EquipResult> equipHeld(UUID playerUuid, int slot);
 
     /**
      * Why a loadout does or does not carry skills.

@@ -1,5 +1,7 @@
 // Pure Java: no server type may appear here.
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-api:0.15.0'
-    compileOnly 'io.github.mcengine:mclibs-common:0.15.0'
+    compileOnly project(':api')
+    testImplementation project(':api')
+    compileOnly 'io.github.mcengine:mclibs-api:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-common:0.16.0'
 }

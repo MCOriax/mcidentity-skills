@@ -10,6 +10,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
+import io.github.mcoriax.mcidentityskills.api.model.EquipResult;
+import java.util.Optional;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -52,6 +54,29 @@ public final class BukkitSkillToolPort implements SkillToolPort {
     public boolean isOnlinePlayer(UUID playerUuid) {
         Player player = playerUuid == null ? null : Bukkit.getPlayer(playerUuid);
         return player != null && player.isOnline();
+    }
+
+    @Override
+    public Optional<UUID> findOnline(String nameOrUuid) {
+        Player player = Bukkit.getPlayerExact(nameOrUuid);
+        if (player == null) {
+            try {
+                player = Bukkit.getPlayer(UUID.fromString(nameOrUuid));
+            } catch (IllegalArgumentException e) {
+                return Optional.empty();
+            }
+        }
+        return Optional.ofNullable(player).map(Player::getUniqueId);
+    }
+
+    @Override
+    public CompletableFuture<Boolean> give(UUID playerUuid, SkillData skill) {
+        return provider.giveSkillItem(playerUuid, skill);
+    }
+
+    @Override
+    public CompletableFuture<EquipResult> equipHeld(UUID playerUuid, int slot) {
+        return provider.equipHeldSkill(playerUuid, slot);
     }
 
     @Override
