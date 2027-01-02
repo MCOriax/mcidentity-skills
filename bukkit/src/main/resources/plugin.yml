@@ -114,7 +114,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.skill.command.settings:
-    description: Let the AI read and change the settings of MCIdentitySkills for you.
+    description: Let the AI read and change the settings of MCIdentitySkills for you, asked with /skill ask.
     default: op
   mcoriax.mcidentity.skill.command.log:
     description: Read the event log and the audit log of MCIdentitySkills with /skill log, also through the AI.
