@@ -57,8 +57,9 @@ restricted.
 
 | Tool | Arguments | Does |
 |---|---|---|
+| `get_player_equipped_skills` | `player`, a name or a UUID, also offline | Lists the skills the player has equipped. It only reads. |
 | `give_skill_item` | `player`, `skill`, `profession`, optional `cooldown` | Gives an online player a skill item, as `/skill give` does. |
 | `equip_held_skill` | `slot` | Equips the skill item the calling player holds, as `/skill equip` does. It is permanent. |
 
-The node of each is `mcoriax.mcidentity.skill.tool.<name>`, default `op`, and each call waits for a confirmation.
+The node of each is `mcoriax.mcidentity.skill.tool.<name>`, default `op`, and each call that changes something waits for a confirmation.
 `give_skill_item` is in the `reward` category, so another plugin can give a skill item as a reward.

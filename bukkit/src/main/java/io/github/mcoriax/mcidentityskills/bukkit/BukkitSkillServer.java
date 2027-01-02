@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
+import io.github.mcengine.mclibs.bukkit.message.PlayerAlerts;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.common.log.LogContext;
 import io.github.mcengine.mclibs.common.log.LogDraft;
@@ -36,9 +38,11 @@ public final class BukkitSkillServer implements SkillServer {
     private final SkillItemFactory factory;
     private final SkillEquipService equips;
     private final PluginLog log;
+    private final PlayerAlerts alerts;
 
     public BukkitSkillServer(PlatformScheduler scheduler, SkillItemCodec codec, SkillEquipService equips,
-                             PluginLog log) {
+                             PluginLog log, PlayerAlerts alerts) {
+        this.alerts = Objects.requireNonNull(alerts, "alerts");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.codec = Objects.requireNonNull(codec, "codec");
         this.factory = new SkillItemFactory(codec);
@@ -92,6 +96,10 @@ public final class BukkitSkillServer implements SkillServer {
             item.ifPresent(created -> PlayerItems.give(player, created));
             now.run(() -> log.record(LogDraft.audit("skill.given").player(playerUuid).with("skill", skill.skillCode())
                     .with("result", item.isPresent() ? "done" : "failed")));
+            if (item.isPresent()) {
+                alerts.good(playerUuid, "skill_received", "You got a skill item for the profession "
+                        + Messages.plain(skill.profession()) + ": " + Messages.plain(skill.skillCode()) + ".");
+            }
             return item.isPresent();
         }, () -> false);
     }

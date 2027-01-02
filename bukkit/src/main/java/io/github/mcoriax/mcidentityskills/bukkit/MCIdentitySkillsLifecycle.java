@@ -6,7 +6,9 @@ import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
+import io.github.mcengine.mclibs.bukkit.agent.PlayerLookupTool;
 import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.bukkit.message.PlayerAlerts;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
@@ -30,6 +32,7 @@ import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemCodec;
 import io.github.mcoriax.mcidentityskills.bukkit.pdc.SkillItemKeys;
 import io.github.mcoriax.mcidentityskills.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentityskills.bukkit.tabcompleter.MCIdentitySkillTabCompleter;
+import io.github.mcoriax.mcidentityskills.bukkit.util.SkillMessages;
 import io.github.mcoriax.mcidentityskills.common.DefaultSkillAccessPolicy;
 import io.github.mcoriax.mcidentityskills.common.SkillItemKeySource;
 import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
@@ -178,7 +181,8 @@ final class MCIdentitySkillsLifecycle {
         SkillHandlers handlers = new SkillHandlers(plugin.getLogger());
         SkillCooldowns cooldowns = new SkillCooldowns();
         MCIdentitySkillsProvider provider = new MCIdentitySkillsProvider(storage,
-                new BukkitSkillServer(scheduler, codec, equips, PluginLogs.of(plugin)), new DefaultSkillAccessPolicy(professions),
+                new BukkitSkillServer(scheduler, codec, equips, PluginLogs.of(plugin),
+                        new PlayerAlerts(plugin, SkillMessages.CHAT)), new DefaultSkillAccessPolicy(professions),
                 handlers, cooldowns, agents);
         MCIdentitySkillService skills = new MCIdentitySkillService(plugin, codec, provider, handlers, cooldowns, caster,
                 PluginLogs.of(plugin));
@@ -199,6 +203,9 @@ final class MCIdentitySkillsLifecycle {
         List<AgentTool> tools = new ArrayList<>(SkillChangeTools.all(port));
         tools.add(new GetMyEquippedSkillsTool(port));
         tools.add(new GetMySkillCooldownsTool(port));
+        tools.add(PlayerLookupTool.of(plugin.getServer(), "get_player_equipped_skills",
+                "List the skills one player has equipped.", "mcidentity_skill",
+                "mcoriax.mcidentity.skill.tool.get_player_equipped_skills", port::describe));
         AgentServices.register(plugin, tools);
         plugin.getServer().getServicesManager().register(MCIdentitySkillsProvider.class, provider, plugin,
                 ServicePriority.Normal);

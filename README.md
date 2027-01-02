@@ -26,7 +26,7 @@ Container, and every skill item is bound to exactly one profession.
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Put the jar from `build/libs/` into `plugins/` with MCLibs 0.16.0 or newer,
+Put the jar from `build/libs/` into `plugins/` with MCLibs 0.20.0 or newer,
 MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer, and restart. See
 [Installation](wiki/environments/installation.md).
 

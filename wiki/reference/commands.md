@@ -52,6 +52,15 @@ costs few tokens. It asks before it changes something, as your `/agents mode` sa
 the next message. Everyone has both permissions.
 Changing settings also needs `mcoriax.mcidentity.skill.command.settings`, which operators have.
 
+## Chat alerts
+
+MCIdentitySkills tells players in the chat what happened to them. Each alert is a setting that you can turn off, with
+`/mclibs settings set MCIdentitySkills alerts.<name> false` or by asking the AI. It counts at once.
+
+| Setting | The player is told |
+| --- | --- |
+| `alerts.skill_received` | They were given a skill item, by an operator or as a reward. |
+
 ## Event and audit log
 
 MCIdentitySkills writes what happens to the log of MCLibs. `/skill log events` shows it, and `/skill log audit` shows who changed what.

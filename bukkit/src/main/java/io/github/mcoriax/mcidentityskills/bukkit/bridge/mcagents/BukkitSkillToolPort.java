@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityskills.bukkit.bridge.mcagents;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentityskills.api.ProfessionSource;
 import io.github.mcoriax.mcidentityskills.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentityskills.api.model.SkillData;
@@ -17,6 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 /**
  * Implements the skill tools' port against the running plugin.
@@ -77,6 +79,28 @@ public final class BukkitSkillToolPort implements SkillToolPort {
     @Override
     public CompletableFuture<EquipResult> equipHeld(UUID playerUuid, int slot) {
         return provider.equipHeldSkill(playerUuid, slot);
+    }
+
+    /**
+     * Writes the equipped skills of any player for an operator, also of an offline one.
+     *
+     * @param player The player.
+     * @return A future with one line for each filled slot.
+     */
+    public CompletableFuture<String> describe(UUID player) {
+        return provider.getEquippedSkills(player).thenApply(equipped -> equipped.isEmpty() ? "No skill is equipped."
+                : new TreeMap<>(equipped).entrySet().stream()
+                        .map(entry -> line(describe(player, entry.getKey(), entry.getValue().orElse(null))))
+                        .collect(Collectors.joining("\n")));
+    }
+
+    private static String line(EquippedSkill skill) {
+        if (!skill.readable()) {
+            return "- " + skill.slotLabel() + ": an item that could not be read";
+        }
+        return "- " + skill.slotLabel() + ": " + (skill.displayName() == null ? "" : Messages.plain(skill.displayName()) + ", ")
+                + "skill " + skill.skillCode() + ", profession " + skill.profession()
+                + (skill.cooldownSeconds() > 0 ? ", cooldown " + skill.cooldownSeconds() + " seconds" : "");
     }
 
     @Override
