@@ -25,6 +25,21 @@ class SkillToolsTest {
      * A port with one online player wearing a two-skill loadout.
      */
     static final class FakePort implements SkillToolPort {
+
+        @Override
+        public java.util.Optional<UUID> findOnline(String nameOrUuid) {
+            return java.util.Optional.empty();
+        }
+
+        @Override
+        public CompletableFuture<Boolean> give(UUID playerUuid, io.github.mcoriax.mcidentityskills.api.model.SkillData skill) {
+            return CompletableFuture.completedFuture(false);
+        }
+
+        @Override
+        public CompletableFuture<io.github.mcoriax.mcidentityskills.api.model.EquipResult> equipHeld(UUID playerUuid, int slot) {
+            return CompletableFuture.completedFuture(null);
+        }
         private final AtomicInteger reads = new AtomicInteger();
 
         @Override
@@ -91,6 +106,21 @@ class SkillToolsTest {
     @Test
     void failingPortBecomesAnErrorString() {
         SkillToolPort broken = new SkillToolPort() {
+
+        @Override
+        public java.util.Optional<UUID> findOnline(String nameOrUuid) {
+            return java.util.Optional.empty();
+        }
+
+        @Override
+        public CompletableFuture<Boolean> give(UUID playerUuid, io.github.mcoriax.mcidentityskills.api.model.SkillData skill) {
+            return CompletableFuture.completedFuture(false);
+        }
+
+        @Override
+        public CompletableFuture<io.github.mcoriax.mcidentityskills.api.model.EquipResult> equipHeld(UUID playerUuid, int slot) {
+            return CompletableFuture.completedFuture(null);
+        }
             @Override
             public boolean isOnlinePlayer(UUID playerUuid) {
                 return true;

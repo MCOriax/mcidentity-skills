@@ -1,7 +1,7 @@
 # AI Tools (MCAgents)
 
 When the [MCAgents](https://github.com/MCPaimon/mcagents) plugin is installed,
-MCIdentitySkills registers two read-only tools with it, so a player can ask the AI
+MCIdentitySkills registers AI tools with it, so a player can ask the AI
 about their own skills in plain language.
 
 MCAgents is **optional**. It is declared as a `softdepend`: without it the add-on
@@ -10,12 +10,12 @@ but the tools cannot be bound to it, one warning is logged and the add-on carrie
 
 ## Who can use them
 
-Every player, with no permission node. The tools only ever report the caller's own
+Every player may use the two read tools. They only ever report the caller's own
 data and take no arguments, so there is no way to point them at another player.
 
-A call that does not come from an online player — the console, the server, a guild
-account, an offline or unknown UUID — is refused with an error. Nothing either tool
-does changes any data.
+A read call that does not come from an online player — the console, the server, a guild
+account, an offline or unknown UUID — is refused with an error. Neither read tool
+changes any data. The tools that change something are under [Operator tools](#operator-tools).
 
 ## Tools
 
@@ -52,3 +52,13 @@ restricted.
 | `get_my_skill_cooldowns` | `mcoriax.mcidentity.skill.tool.get_my_skill_cooldowns` | `true` |
 
 `mcoriax.mcidentity.skill.tool.*` grants every tool with a `true` default; deny one node to hide that tool from a player.
+
+## Operator tools
+
+| Tool | Arguments | Does |
+|---|---|---|
+| `give_skill_item` | `player`, `skill`, `profession`, optional `cooldown` | Gives an online player a skill item, as `/skill give` does. |
+| `equip_held_skill` | `slot` | Equips the skill item the calling player holds, as `/skill equip` does. It is permanent. |
+
+The node of each is `mcoriax.mcidentity.skill.tool.<name>`, default `op`, and each call waits for a confirmation.
+`give_skill_item` is in the `reward` category, so another plugin can give a skill item as a reward.

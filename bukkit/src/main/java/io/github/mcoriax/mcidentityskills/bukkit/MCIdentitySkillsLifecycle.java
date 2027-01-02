@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentityskills.bukkit;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentTool;
 import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
@@ -35,6 +36,7 @@ import io.github.mcoriax.mcidentityskills.common.SkillItemSeal;
 import io.github.mcoriax.mcidentityskills.common.SkillLogEntries;
 import io.github.mcoriax.mcidentityskills.common.SkillStorageFactory;
 import io.github.mcoriax.mcidentityskills.tools.GetMyEquippedSkillsTool;
+import io.github.mcoriax.mcidentityskills.tools.SkillChangeTools;
 import io.github.mcoriax.mcidentityskills.tools.GetMySkillCooldownsTool;
 import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
 import io.github.mcoriax.mcidentityskills.common.SkillCooldowns;
@@ -44,6 +46,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -193,7 +196,10 @@ final class MCIdentitySkillsLifecycle {
         register(new SkillPlaceListener(skills));
 
         BukkitSkillToolPort port = new BukkitSkillToolPort(plugin, professions, provider);
-        AgentServices.register(plugin, List.of(new GetMyEquippedSkillsTool(port), new GetMySkillCooldownsTool(port)));
+        List<AgentTool> tools = new ArrayList<>(SkillChangeTools.all(port));
+        tools.add(new GetMyEquippedSkillsTool(port));
+        tools.add(new GetMySkillCooldownsTool(port));
+        AgentServices.register(plugin, tools);
         plugin.getServer().getServicesManager().register(MCIdentitySkillsProvider.class, provider, plugin,
                 ServicePriority.Normal);
     }

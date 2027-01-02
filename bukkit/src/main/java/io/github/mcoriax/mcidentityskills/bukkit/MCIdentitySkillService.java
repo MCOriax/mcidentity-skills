@@ -111,6 +111,21 @@ public final class MCIdentitySkillService {
     }
 
     /**
+     * Strips the skill data of a held item and writes that to the log.
+     * @param player The holder.
+     * @param item   The skill item.
+     * @return False when the item cannot store skill data.
+     */
+    public boolean clear(Player player, ItemStack item) {
+        String skill = codec.read(item).map(SkillData::skillCode).orElse(null);
+        boolean cleared = codec.clear(item);
+        if (cleared) {
+            log.record(LogDraft.audit("skill.cleared").player(player.getUniqueId()).with("skill", skill));
+        }
+        return cleared;
+    }
+
+    /**
      * Whether an item carries this plugin's persistent data keys at all.
      * @param item The item to inspect; may be null.
      * @return True when the item claims to be a skill item.

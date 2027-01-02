@@ -43,7 +43,7 @@ public final class ClearSubcommand implements SkillSubcommand {
             return;
         }
 
-        if (service.codec().clear(held)) {
+        if (service.clear(player, held)) {
             CHAT.success(player, "Removed the skill data from the item in your hand.");
         } else {
             CHAT.error(player, "That item cannot store skill data.");

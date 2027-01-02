@@ -62,6 +62,7 @@ Both need `mcoriax.mcidentity.skill.command.log`, which operators have. Whoever 
 | `skill.used` | event | A player used a skill, and whether it was cast, refused, cancelled by another plugin or failed. A click during the cooldown is not written. |
 | `skill.equipped` | event | A skill went into a slot, or why it did not. |
 | `skill.given` | audit | A skill item was given to a player. |
+| `skill.cleared` | audit | `/skill clear` stripped a skill item. |
 
 Every use of a command, every menu a player opens, every use of an AI tool, each changed setting, failed and slow
 database calls, warnings, the start and the stop are written too. The log never holds chat, passwords, tokens, keys,

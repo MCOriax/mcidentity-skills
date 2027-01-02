@@ -5,7 +5,7 @@ api-version: '1.20'
 folia-supported: true
 author: MCOriax
 website: https://github.com/MCOriax/mcidentity-skills
-description: A universal skill add-on plugin for SpigotMC, PaperMC, and Folia
+description: Skill items for MCIdentity professions that cast MythicMobs skills. Players equip them permanently into skill slots from the /skill menu; operators give and strip skill items.
 
 # MCLibs holds the code this plugin shares with others. MCIdentityProfessions owns
 # the worn profession a skill item is checked against; it needs MCIdentity 9.0.0 or
@@ -67,6 +67,8 @@ permissions:
       mcoriax.mcidentity.skill.command.equip: true
       mcoriax.mcidentity.skill.command.give: true
       mcoriax.mcidentity.skill.command.clear: true
+      mcoriax.mcidentity.skill.tool.give_skill_item: true
+      mcoriax.mcidentity.skill.tool.equip_held_skill: true
       mcoriax.mcidentity.skill.command.version: true
       mcoriax.mcidentity.skill.command.settings: true
       mcoriax.mcidentity.skill.command.log: true
@@ -91,6 +93,14 @@ permissions:
     description: Strip skill data from an item with /skill clear
     default: op
 
+  mcoriax.mcidentity.skill.tool.give_skill_item:
+    description: Let the AI give a skill item to a player.
+    default: op
+
+  mcoriax.mcidentity.skill.tool.equip_held_skill:
+    description: Let the AI equip the skill item you hold.
+    default: op
+
   mcoriax.mcidentity.skill.command.version:
     description: Check for a newer version with /skill version check
     default: op
@@ -104,7 +114,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.skill.command.settings:
-    description: Let the AI read and change the settings of MCIdentitySkills for you.
+    description: Let the AI read and change the settings of MCIdentitySkills for you, asked with /skill ask.
     default: op
   mcoriax.mcidentity.skill.command.log:
     description: Read the event log and the audit log of MCIdentitySkills with /skill log, also through the AI.
