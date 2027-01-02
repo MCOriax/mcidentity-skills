@@ -54,6 +54,7 @@ permissions:
     default: op
     children:
       mcoriax.mcidentity.skill.tool.*: true
+      mcoriax.mcidentity.skill.tool.get_player_equipped_skills: true
       mcoriax.mcidentity.skill.command.gui: true
       mcoriax.mcidentity.skill.admin: true
       mcoriax.mcidentity.skill.command.ask: true
@@ -93,6 +94,9 @@ permissions:
     description: Strip skill data from an item with /skill clear
     default: op
 
+  mcoriax.mcidentity.skill.tool.get_player_equipped_skills:
+    description: Let the AI list the equipped skills of any player.
+    default: op
   mcoriax.mcidentity.skill.tool.give_skill_item:
     description: Let the AI give a skill item to a player.
     default: op
